@@ -86,7 +86,7 @@ SCENES = [
     Scene(
         "sign_in",
         "Sign in at the organization page",
-        "After activation, sign in at R Two C dash Tracker dot com, slash, your organization designator. The organization directory can also take you there. Use the same approved Google or Microsoft identity, or your R Two C password. The administration page shows the organization name, designator, and signed-in administrator, so you can verify that you are working in the correct organization before making changes. From Administration home you can open Organization Configuration, Flight Records, Members and roles, Enrollment authorizations, and the Audit trail.",
+        "After activation, sign in at R Two C dash Tracker dot com. Add a slash and your organization designator. The organization directory can also take you there. Use the same approved Google or Microsoft identity, or your R Two C password. The administration page shows the organization name, designator, and signed-in administrator, so you can verify that you are working in the correct organization before making changes. From Administration home you can open Organization Configuration, Flight Records, Members and roles, Enrollment authorizations, and the Audit trail.",
         32.0,
     ),
     Scene(
