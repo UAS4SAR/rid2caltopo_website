@@ -82,7 +82,7 @@ test("renders the RID2Caltopo landing page and app-icon metadata", async () => {
   assert.match(html, /Buy DS110 from GearFocus/);
   // Stock status changes; the page must not state it as fact.
   assert.doesNotMatch(html, /out of stock|back in stock|sold out|in stock now/i);
-  assert.match(html, /A bridge is not required for DJI Enterprise drones running the DJI Pilot 2 app\. Stream the controller(?:&rsquo;|&#x27;|’)s video to RID2Caltopo and the app takes the drone(?:&rsquo;|&#x27;|’)s position from the video\./);
+  assert.match(html, /A bridge is not required for DJI Enterprise drones running the DJI Pilot 2 app\. Stream the controller(?:&rsquo;|&#x27;|’)s video to RID2Caltopo and the app takes the drone(?:&rsquo;|&#x27;|’)s position from the video stream\./);
   assert.doesNotMatch(html, /Enterprise 2/);
   assert.match(
     html,
@@ -796,11 +796,24 @@ test("shows written tutorials for the newly captioned videos and withholds the o
   assert.doesNotMatch(html, /\bbeta\b/i);
 });
 
-test("describes 2.6.1 as an upcoming release rather than a requirement", async () => {
+test("describes 2.6.1 as the current release, with no 'upcoming' or arrival caveats", async () => {
   const html = await (await render("rid2caltopo.com")).text();
-  assert.match(html, /coming in an upcoming release \(2\.6\.1\)/);
+  assert.match(html, /available in the current release \(2\.6\.1\)/);
+  assert.doesNotMatch(html, /upcoming release|coming in an upcoming|coming in 2\.6\.1|arrives? in 2\.6\.1/i);
   assert.doesNotMatch(html, /requires version 2\.6\.1/i);
   assert.doesNotMatch(html, /2\.6\.1 or later/i);
+});
+
+test("track-publishing copy says tracks are written to CalTopo maps in real time", async () => {
+  const strip = (h) => h.replace(/<script[\s\S]*?<\/script>/g, "").replace(/<style[\s\S]*?<\/style>/g, "").replace(/<[^>]+>/g, " ").replace(/\s+/g, " ");
+  const home = strip(await (await render("rid2caltopo.com")).text());
+  assert.match(home, /RID2Caltopo records tracks locally and can write tracks to CalTopo incident maps in real time\./);
+  assert.match(home, /Publish tracks to CalTopo maps in real time/);
+  assert.doesNotMatch(home, /maps you can edit/);
+  const caps = strip(await (await render("rid2caltopo.com", "/capabilities")).text());
+  assert.match(caps, /Real-time track publishing to CalTopo maps/);
+  assert.match(caps, /publish tracks to CalTopo maps in real time/);
+  assert.doesNotMatch(caps, /maps you can edit/);
 });
 
 test("ships no TestFlight QR code, link, or tester language anywhere in the site source", async () => {
