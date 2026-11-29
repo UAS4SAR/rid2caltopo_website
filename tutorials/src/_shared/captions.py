@@ -54,6 +54,7 @@ _FORBIDDEN = [
     (re.compile(r"\bbeta\b", re.I), "beta"),
     (re.compile(r"testflight|tester|test team", re.I), "TestFlight/tester wording"),
     (re.compile(r"\baircraft\b", re.I), "the word 'aircraft' (the site says 'drone')"),
+    (re.compile(r"btrx|double[- ]?tap", re.I), "unreleased BTRX / double-tap wording"),
 ]
 
 

@@ -677,8 +677,13 @@ def ensure_narration(scene, audio_path: Path, rate: int | None = None) -> list[t
 
 
 def scene_length(scene, audio_seconds: float) -> float:
-    """Scene length follows the audio: start delay + narration + a hold before the next scene."""
-    return max(scene.min_duration, NARRATION_DELAY + audio_seconds + pacing.SCENE_TAIL)
+    """Scene length follows the audio: start delay + narration + a hold before the next scene.
+
+    The scene's min_duration (its animation time) can extend the hold by at most
+    pacing.MAX_EXTRA_HOLD seconds, so a short narration never leaves long dead air.
+    """
+    natural = NARRATION_DELAY + audio_seconds + pacing.SCENE_TAIL
+    return max(natural, min(scene.min_duration, natural + pacing.MAX_EXTRA_HOLD))
 
 
 def render_scene(index: int, scene: Scene, duration: float, audio: Path,
