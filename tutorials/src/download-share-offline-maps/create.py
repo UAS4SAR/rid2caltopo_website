@@ -1,7 +1,9 @@
 from PIL import Image, ImageDraw, ImageFont
 from pathlib import Path
-import subprocess, json, math, os
+import subprocess, json, math, os, sys
 HERE=Path(__file__).resolve().parent
+sys.path.insert(0, str(HERE.parent/'_shared'))
+import captions
 # Rendered output (slides, narration, segments, mp4, poster, vtt) goes to tutorials/build/<slug>/ (git-ignored).
 p=Path(os.environ.get("TUTORIAL_BUILD_DIR", HERE.parents[1]/"build"))/"download-share-offline-maps"
 p.mkdir(parents=True, exist_ok=True)
@@ -43,13 +45,12 @@ for i,(title,items,narration) in enumerate(slides):
  d.rounded_rectangle((60,684,1220,690),radius=3,fill='#d8d0c6'); d.rounded_rectangle((60,684,60+int(1160*(i+1)/len(slides)),690),radius=3,fill=orange)
  png=p/f'slide-{i}.png'; audio=p/f'speech-{i}.aiff'; segment=p/f'segment-{i}.mp4'; im.save(png)
  subprocess.run(['say','-v','Samantha','-r','165','-o',str(audio),narration],check=True)
- dur=float(subprocess.check_output(['ffprobe','-v','error','-show_entries','format=duration','-of','default=nw=1:nk=1',str(audio)])); dur=math.ceil((dur+1.2)*10)/10
+ dur=float(subprocess.check_output(['ffprobe','-v','error','-show_entries','format=duration','-of','default=nw=1:nk=1',str(audio)])); alen=dur; dur=math.ceil((dur+1.2)*10)/10
  subprocess.run(['ffmpeg','-y','-loglevel','error','-loop','1','-i',str(png),'-i',str(audio),'-t',str(dur),'-vf','format=yuv420p','-r','24','-c:v','libx264','-preset','veryfast','-crf','23','-c:a','aac','-b:a','128k','-af','apad',str(segment)],check=True)
- segments.append(segment); cues.append((offset,offset+dur-0.3,narration)); offset+=dur
+ segments.append(segment); cues+=captions.scene_cues(offset+0.05, offset+alen+0.05, narration); offset+=dur
 (p/'concat.txt').write_text(''.join(f"file '{s}'\n" for s in segments))
 subprocess.run(['ffmpeg','-y','-loglevel','error','-f','concat','-safe','0','-i',str(p/'concat.txt'),'-c','copy','-movflags','+faststart',str(out/'download-share-offline-maps.mp4')],check=True)
 Image.open(p/'slide-0.png').save(out/'download-share-offline-maps-poster.jpg',quality=88)
-def ts(seconds):
- m=int(seconds//60); s=seconds-m*60; return f'00:{m:02}:{s:06.3f}'
-(out/'download-share-offline-maps.vtt').write_text('WEBVTT\n\n'+''.join(f'{ts(a)} --> {ts(b)}\n{n}\n\n' for a,b,n in cues))
+captions.write_vtt(out/'download-share-offline-maps.vtt', cues)
+captions.write_transcript(out/'download-share-offline-maps.transcript.txt', [n for _,_,n in slides])
 print(f'Created {offset:.1f} seconds')

@@ -48,11 +48,15 @@ from render_video import (  # noqa: E402
     draw_wrapped,
     duration_of,
     ease,
+    scene_cue_window,
     fade_value,
     fit_cover,
     round_rect,
     run,
 )
+
+sys.path.insert(0, str(SRC / "_shared"))
+import captions  # noqa: E402
 
 
 @dataclass(frozen=True)
@@ -557,15 +561,21 @@ def main() -> None:
     scenes_dir.mkdir(parents=True, exist_ok=True)
     map_image = Image.open(MAP_IMAGE).convert("RGB")
     scene_files: list[Path] = []
+    cues = []
+    offset = 0.0
     for index, scene in enumerate(SCENES):
         audio = narration_dir / f"{index:02d}_{scene.slug}.aiff"
         output = scenes_dir / f"{index:02d}_{scene.slug}.mp4"
         print(f"Narrating {index + 1}/{len(SCENES)}: {scene.title}", flush=True)
         make_narration(scene, audio)
-        duration = max(scene.min_duration, duration_of(audio) + 1.5)
+        audio_seconds = duration_of(audio)
+        duration = max(scene.min_duration, audio_seconds + 1.5)
         print(f"Rendering {scene.slug}: {duration:.1f}s", flush=True)
         render_scene(index, scene, duration, audio, map_image, output)
         scene_files.append(output)
+        start, end = scene_cue_window(offset, duration, audio_seconds)
+        cues += captions.scene_cues(start, end, scene.narration, strict=False)
+        offset += duration
     concat = OUT / "concat.txt"
     concat.write_text("".join(f"file '{path.as_posix()}'\n" for path in scene_files))
     final = OUT / "prepare-mutual-aid-package.mp4"
@@ -575,6 +585,7 @@ def main() -> None:
     ])
     poster = OUT / "prepare-mutual-aid-package-poster.jpg"
     scene_title(2.0, SCENES[0].min_duration, map_image).convert("RGB").save(poster, quality=92)
+    captions.write_vtt(OUT / "prepare-mutual-aid-package.vtt", cues)
     print(final)
     print(poster)
 

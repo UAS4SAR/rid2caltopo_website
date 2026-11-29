@@ -45,10 +45,15 @@ from render_video import (  # noqa: E402
     draw_wrapped,
     duration_of,
     ease,
+    ensure_narration,
+    scene_cue_window,
     fade_value,
     round_rect,
     run,
 )
+
+sys.path.insert(0, str(SRC / "_shared"))
+import captions  # noqa: E402
 
 
 @dataclass(frozen=True)
@@ -63,7 +68,7 @@ SCENES = [
     Scene(
         "title",
         "Administer your organization",
-        "This field guide introduces an organization's R Two C Tracker administration page and the setup process for a new site administrator. It covers account activation, privacy and retention, service status, usage oversight, member roles, device enrollment, and flight records. Use demonstration information during training and keep real credentials and invitation links private.",
+        "This field guide introduces an organization's R Two C Tracker administration site and the setup process for a new site administrator. It covers account activation, organization configuration, privacy and retention, service status, member roles, device enrollment, and flight records. Use demonstration information during training and keep real credentials and invitation links private.",
         22.0,
     ),
     Scene(
@@ -75,56 +80,62 @@ SCENES = [
     Scene(
         "activate",
         "Activate the administrator account",
-        "The activation page displays the organization designator and the exact invited email address. Continue with that Google account, or create an R Two C Tracker password of at least twelve characters. Activation confirms that you are authorized to enable the organization's account in the open-ended beta. During beta testing, each organization receives a generous platform-funded usage allowance.",
-        27.0,
+        "The activation page displays the organization designator and the exact invited email address. Verify that address with Google or Microsoft, whichever the page offers, or create an R Two C Tracker password of at least twelve characters. Activation confirms that you are authorized to enable the organization's account.",
+        24.0,
     ),
     Scene(
         "sign_in",
         "Sign in at the organization page",
-        "After activation, sign in at R Two C Tracker dot com, slash, your organization designator. The organization directory can also take you there. Use the same approved Google identity or your R Two C password. The administration page shows the organization name, designator, and signed-in administrator so you can verify that you are working in the correct tenant before making changes.",
-        23.0,
-    ),
-    Scene(
-        "privacy",
-        "Set privacy and retention",
-        "Begin with Privacy and Retention. The organization owner chooses whether flight records are restricted to authenticated users or publicly visible, sets the notification email, and defines retention periods for flight records and raw logs. Restricted visibility is the safer default. These are organization-owned policies, and the platform administrator cannot view the organization's flight records or logs.",
-        24.0,
+        "After activation, sign in at R Two C dash Tracker dot com, slash, your organization designator. The organization directory can also take you there. Use the same approved Google or Microsoft identity, or your R Two C password. The administration page shows the organization name, designator, and signed-in administrator, so you can verify that you are working in the correct organization before making changes. From Administration home you can open Organization Configuration, Flight Records, Members and roles, Enrollment authorizations, and the Audit trail.",
+        32.0,
     ),
     Scene(
         "status",
         "Review service status and usage",
-        "The Service Status panel shows the organization's beta status, provisioning, usage allowance, and attributed usage. R Two C Tracker does not accept payments during beta testing. Organization owners and billing administrators should review usage before and during an operational period, then decide who receives the video requester role and coordinate when streaming is appropriate for the team's priorities and available allowance.",
-        24.0,
+        "On Administration home, the Service Status panel shows the organization's account state, provisioning, and plan. Organization owners and billing administrators also see streaming utilization in viewer-hours and the historical account activity. Review them before and during an operational period, then decide who receives the video requester role and coordinate when streaming serves the team's priorities. For plan and billing questions, see the managed pilot page on the R I D Two Cal Topo website, or contact U A S four S A R.",
+        34.0,
+    ),
+    Scene(
+        "config",
+        "Review and publish the organization configuration",
+        "Open Organization Configuration. A config administrator can pull the verified Cal Topo credentials and drone list from a connected R I D Two Cal Topo device. Nothing is distributed until you review and approve it. Check the added, removed, and changed drones and the Drone Ownership setting, add optional release notes, and select Approve and publish. Published history lets you restore an earlier configuration.",
+        30.0,
+    ),
+    Scene(
+        "privacy",
+        "Set privacy and retention",
+        "On the same page, Privacy and Retention lets the organization owner choose whether flight records are restricted to authenticated users or publicly visible, set the notification email, and define retention periods for flight records and raw logs. Restricted visibility is the safer default. These are organization-owned policies, and the platform administrator cannot view the organization's flight records or logs.",
+        26.0,
     ),
     Scene(
         "members",
         "Invite members and delegate roles",
-        "Use Members and Delegated Roles to add approved personnel. Enter the member's name and exact email address, then grant only the roles required for the job. Billing administrators monitor usage and service status. User administrators manage members and enrollment campaigns. Records administrators manage flight records, records viewers have read access, and video requesters may request pilot-authorized streams. Pending members activate by signing in with the exact invited Google address.",
-        29.0,
+        "Open Members and roles to add approved personnel. Enter the member's name and exact email address, then grant only the roles required for the job. Billing administrators monitor usage and service status. Config administrators manage organization configuration. User administrators manage members and enrollment. Records administrators manage flight records, records viewers have read access, and video requesters may request pilot-authorized streams. Pending members activate by signing in with the exact invited address, using Google or Microsoft. A member record can also hold pilot qualifications, including the R P I C callsign.",
+        36.0,
     ),
     Scene(
         "enrollment",
         "Create device-enrollment QR codes",
-        "Create an enrollment campaign when RID Two Cal Topo field devices need organization access. Give the campaign a clear operational label, choose a short validity period, and limit the number of device enrollments. The resulting Q R code contains a signed, expiring, and revocable enrollment capability. It does not contain administrator passwords, F A A credentials, or an unrestricted tracker upload secret. Revoke the campaign when distribution is complete or if the code may have escaped your control.",
-        29.0,
+        "On Administration home, create the drone-team enrollment Q R code for field devices. Choose an access mode: closed, where a newly enrolled device also needs an authorized member to sign in, or open, where anyone holding the current code can enroll. Set a clear label, a short validity period, and a limit on device enrollments. The code contains a signed, expiring, and revocable enrollment capability. It does not contain administrator passwords, F A A credentials, or an unrestricted tracker upload secret. Only one code is active at a time, so replacing it supersedes earlier copies. Revoke the code if it may have escaped your control. Enrollment authorizations manages tablets and lost-device reauthentication.",
+        44.0,
     ),
     Scene(
         "records",
         "Manage flight records",
-        "Organization owners and records administrators can open Flight Records and Migration. Use it to review incident and training flights, export organization records, import a legacy archive, or backfill weather and metadata from a full administrator C S V. Treat exports as organization records, store them according to policy, and verify the organization and date range before importing or sharing them.",
+        "Organization owners and records administrators can open Flight Records. Use it to review incident and training flights, export organization records, import a legacy archive, and archive or restore records. Treat exports as organization records, store them according to policy, and verify the organization and date range before importing or sharing them.",
         23.0,
     ),
     Scene(
         "operations",
         "Use operational access deliberately",
-        "The administration page controls who can manage the organization, but field authority stays with the field team. Site administrators decide who receives the video requester role and should coordinate when streaming serves the operation and fits the team's available allowance. A requester may ask to view an active stream, but video does not leave the field device until the pilot approves that request in RID Two Cal Topo. Review roles before each operational period and remove access that is no longer needed.",
-        24.0,
+        "The administration site controls who can manage the organization, but field authority stays with the field team. Site administrators decide who receives the video requester role and should coordinate when streaming serves the operation. A requester may ask to view an active stream, but video does not leave the field device until the pilot approves that request in R I D Two Cal Topo. Review roles before each operational period and remove access that is no longer needed. The audit trail records administrative and operational events.",
+        28.0,
     ),
     Scene(
         "checklist",
         "New administrator checklist",
-        "Before the first operation, confirm the organization identity and notification email. Review privacy and retention. Check beta status, allowance usage, and recent activity. Add named members with least-privilege roles, and give the video requester role only to people responsible for coordinating streams. Create a short-lived enrollment campaign for the correct devices, then revoke it when enrollment is complete. Finally, verify that flight-record and video access match your organization's policy. Your R Two C Tracker site is now ready for controlled field use.",
-        27.0,
+        "Before the first operation, confirm the organization identity and notification email. Review privacy and retention. Check the service status, streaming utilization, and recent account activity. Publish the organization configuration after reviewing it. Add named members with least-privilege roles, and give the video requester role only to people responsible for coordinating streams. Create a short-lived enrollment code for the correct devices, then revoke it when enrollment is complete. Finally, verify that flight-record and video access match your organization's policy. Your R Two C Tracker site is now ready for controlled field use.",
+        32.0,
     ),
 ]
 
@@ -170,17 +181,18 @@ def field(draw: ImageDraw.ImageDraw, x: int, y: int, width: int, label: str, val
     draw.text((x + 14, y + 46), value, font=F_SMALL_B, fill=INK, anchor="lm")
 
 
-def admin_shell(draw: ImageDraw.ImageDraw, title: str, active: str) -> None:
+def admin_shell(draw: ImageDraw.ImageDraw, title: str, active: str | None) -> None:
     round_rect(draw, (55, 145, 1225, 650), 20, "#EEF3F6", "#9DB0BC", 2)
     round_rect(draw, (75, 165, 1205, 245), 14, NAVY)
     draw.text((105, 195), "NCSSAR ADMINISTRATION", font=F_H2, fill=WHITE)
     draw.text((105, 228), "Nevada County Sheriff's Search and Rescue", font=F_SMALL, fill="#DCEAF0")
-    panels = ["Privacy", "Service status", "Members", "Enrollment", "Flight records"]
+    draw.text((1185, 205), title.upper(), font=F_TINY, fill=ORANGE, anchor="ra")
+    panels = ["Organization\nConfiguration", "Flight\nRecords", "Members\n& roles", "Enrollment\nauthorizations", "Audit\ntrail"]
     for idx, label in enumerate(panels):
         x = 85 + idx * 220
-        selected = label == active
-        round_rect(draw, (x, 275, x + 200, 330), 9, "#FFF0E5" if selected else WHITE, ORANGE if selected else "#CED9DF", 2)
-        draw.text((x + 100, 302), label, font=F_SMALL_B, fill=INK, anchor="mm")
+        selected = active is not None and label.replace("\n", " ") == active
+        round_rect(draw, (x, 275, x + 200, 335), 9, "#FFF0E5" if selected else WHITE, ORANGE if selected else "#CED9DF", 2)
+        draw.text((x + 100, 305), label, font=F_SMALL_B, fill=INK, anchor="mm", align="center")
 
 
 def scene_title(t: float, duration: float) -> Image.Image:
@@ -232,11 +244,11 @@ def scene_activate(t: float, duration: float) -> Image.Image:
     field(d, 100, 270, 300, "Organization", "NCSSAR")
     field(d, 430, 270, 300, "Invited email", "admin@example.org")
     round_rect(d, (100, 390, 730, 452), 10, "#E8F4F7", "#95B6C3", 2)
-    d.text((415, 421), "CONTINUE WITH THE INVITED GOOGLE ACCOUNT", font=F_SMALL_B, fill=NAVY, anchor="mm")
+    d.text((415, 421), "CONTINUE WITH GOOGLE OR MICROSOFT", font=F_SMALL_B, fill=NAVY, anchor="mm")
     d.text((415, 478), "or", font=F_SMALL, fill=MUTED, anchor="mm")
     round_rect(d, (100, 505, 730, 575), 10, WHITE, "#C6D1D7", 2)
     d.text((125, 540), "Create an R2C password  •  12+ characters", font=F_SMALL_B, fill=INK, anchor="lm")
-    notes = ["Exact invited identity", "Activation authorizes the account", "Platform-funded beta allowance"]
+    notes = ["Exact invited identity", "Google, Microsoft, or R2C password", "Activation authorizes the account"]
     for idx, note in enumerate(notes):
         y = 255 + idx * 105
         check(d, 865, y, ease((t - idx * .35) / .8) > .45)
@@ -253,11 +265,11 @@ def scene_sign_in(t: float, duration: float) -> Image.Image:
     round_rect(d, (105, 230, 555, 545), 18, NAVY)
     d.text((145, 270), "ORGANIZATION LOGIN", font=F_TINY, fill=ORANGE)
     d.text((145, 325), "NCSSAR", font=F_H1, fill=WHITE)
-    d.text((145, 380), "Google identity", font=F_BODY_B, fill=CREAM)
+    d.text((145, 380), "Google or Microsoft", font=F_BODY_B, fill=CREAM)
     d.text((145, 425), "or R2C password", font=F_BODY_B, fill=CREAM)
     round_rect(d, (145, 475, 510, 525), 9, ORANGE)
     d.text((327, 500), "SIGN IN", font=F_SMALL_B, fill=WHITE, anchor="mm")
-    d.text((635, 245), "VERIFY YOUR TENANT", font=F_TINY, fill=ORANGE)
+    d.text((635, 245), "VERIFY YOUR ORGANIZATION", font=F_TINY, fill=ORANGE)
     values = [
         ("Organization", "Nevada County Sheriff's Search and Rescue"),
         ("Designator", "NCSSAR"),
@@ -275,8 +287,8 @@ def scene_sign_in(t: float, duration: float) -> Image.Image:
 def scene_privacy(t: float, duration: float) -> Image.Image:
     im = base_frame()
     d = ImageDraw.Draw(im, "RGBA")
-    add_header(d, 4, "Set privacy and retention")
-    admin_shell(d, "Privacy and retention", "Privacy")
+    add_header(d, 6, "Set privacy and retention")
+    admin_shell(d, "Privacy & retention", "Organization Configuration")
     field(d, 100, 365, 300, "Record visibility", "Authenticated users only")
     field(d, 430, 365, 300, "Notification email", "operations@example.org")
     field(d, 760, 365, 200, "Flight records", "365 days")
@@ -284,69 +296,101 @@ def scene_privacy(t: float, duration: float) -> Image.Image:
     round_rect(d, (100, 510, 1170, 605), 12, "#E8F6EF", GREEN, 2)
     d.text((130, 540), "ORGANIZATION-OWNED POLICY", font=F_TINY, fill=GREEN)
     d.text((130, 575), "The platform administrator cannot view flight records or raw logs.", font=F_BODY_B, fill=INK)
-    add_progress(d, 4, t / duration)
+    add_progress(d, 6, t / duration)
     return im
 
 
 def scene_status(t: float, duration: float) -> Image.Image:
     im = base_frame(CREAM)
     d = ImageDraw.Draw(im, "RGBA")
-    add_header(d, 5, "Review service status and usage", dark=False)
-    admin_shell(d, "Service status", "Service status")
+    add_header(d, 4, "Review service status and usage", dark=False)
+    admin_shell(d, "Administration home  -  Service status", None)
     metrics = [
-        (100, "ACCOUNT", "Extended beta"),
-        (330, "PROVISIONING", "Ready"),
-        (560, "PAYMENTS", "Not accepted"),
-        (790, "USAGE", "This month"),
-        (1020, "ALLOWANCE", "Funded"),
+        (100, "ACCOUNT", "State"),
+        (330, "PROVISIONING", "Status"),
+        (560, "PLAN", "Subscription"),
+        (790, "STREAMING", "Viewer-hours"),
+        (1020, "HISTORY", "Activity"),
     ]
     for idx, (x, label, value) in enumerate(metrics):
         round_rect(d, (x, 365, x + 190, 475), 12, WHITE, "#CFDAE1", 2)
         d.text((x + 18, 392), label, font=F_TINY, fill=ORANGE)
         d.text((x + 18, 438), value, font=F_BODY_B, fill=NAVY)
     round_rect(d, (100, 510, 730, 605), 12, NAVY)
-    d.text((130, 540), "RECENT USAGE ACTIVITY", font=F_TINY, fill=ORANGE)
-    d.text((130, 575), "Attributed usage helps your team plan streaming", font=F_BODY_B, fill=WHITE)
+    d.text((130, 540), "STREAMING UTILIZATION", font=F_TINY, fill=ORANGE)
+    d.text((130, 575), "Owners and billing admins: used and remaining viewer-hours", font=F_SMALL_B, fill=WHITE)
     round_rect(d, (770, 510, 1170, 605), 12, ORANGE)
-    d.text((970, 558), "REVIEW USAGE", font=F_SMALL_B, fill=WHITE, anchor="mm")
-    add_progress(d, 5, t / duration, dark=False)
+    d.text((970, 542), "PLAN AND BILLING QUESTIONS", font=F_TINY, fill=WHITE, anchor="mm")
+    d.text((970, 574), "See the managed pilot page", font=F_SMALL_B, fill=WHITE, anchor="mm")
+    add_progress(d, 4, t / duration, dark=False)
+    return im
+
+
+def scene_config(t: float, duration: float) -> Image.Image:
+    im = base_frame()
+    d = ImageDraw.Draw(im, "RGBA")
+    add_header(d, 5, "Review and publish the organization configuration")
+    admin_shell(d, "Organization Configuration", "Organization Configuration")
+    round_rect(d, (100, 360, 520, 460), 12, WHITE, "#CFDAE1", 2)
+    d.text((120, 382), "CONNECTED RID2CALTOPO DEVICE", font=F_TINY, fill=ORANGE)
+    d.text((120, 418), "Field tablet 1", font=F_BODY_B, fill=NAVY)
+    round_rect(d, (400, 410, 500, 448), 8, ORANGE)
+    d.text((450, 429), "Upload", font=F_SMALL_B, fill=WHITE, anchor="mm")
+    rows = [("Added drones", "2"), ("Removed drones", "0"), ("Changed drones", "1"), ("Drone Ownership", "Review")]
+    for idx, (label, value) in enumerate(rows):
+        x = 550 + (idx % 2) * 320
+        y = 360 + (idx // 2) * 52
+        shown = ease((t - idx * .4) / .8) > .3
+        round_rect(d, (x, y, x + 300, y + 44), 9, "#E8F6EF" if shown else WHITE, GREEN if shown else "#CFDAE1", 2)
+        d.text((x + 16, y + 22), label, font=F_SMALL_B, fill=INK, anchor="lm")
+        d.text((x + 284, y + 22), value, font=F_SMALL_B, fill=NAVY, anchor="rm")
+    round_rect(d, (100, 490, 520, 600), 12, NAVY)
+    d.text((120, 515), "NOTHING IS DISTRIBUTED", font=F_TINY, fill=ORANGE)
+    d.text((120, 550), "until you review and approve it", font=F_BODY_B, fill=WHITE)
+    round_rect(d, (550, 490, 860, 548), 12, ORANGE)
+    d.text((705, 519), "Approve and publish", font=F_SMALL_B, fill=WHITE, anchor="mm")
+    round_rect(d, (880, 490, 1170, 548), 12, WHITE, "#CFDAE1", 2)
+    d.text((1025, 519), "Published history  •  Restore", font=F_SMALL_B, fill=INK, anchor="mm")
+    d.text((550, 580), "Release notes (optional)", font=F_SMALL, fill="#61737F")
+    add_progress(d, 5, t / duration)
     return im
 
 
 def scene_members(t: float, duration: float) -> Image.Image:
     im = base_frame()
     d = ImageDraw.Draw(im, "RGBA")
-    add_header(d, 6, "Invite members and delegate roles")
-    admin_shell(d, "Members and delegated roles", "Members")
+    add_header(d, 7, "Invite members and delegate roles")
+    admin_shell(d, "Members & delegated roles", "Members & roles")
     roles = [
         ("billing_admin", "Usage oversight"),
+        ("config_admin", "Configuration"),
         ("user_admin", "Members + QR"),
         ("records_admin", "Manage records"),
         ("records_viewer", "View records"),
         ("video_requester", "Request streams"),
     ]
     d.text((105, 365), "MEMBER", font=F_TINY, fill=ORANGE)
-    d.text((105, 405), "Jordan Example", font=F_BODY_B, fill=WHITE)
-    d.text((105, 440), "jordan@example.org", font=F_SMALL, fill=MUTED)
+    d.text((105, 405), "Jordan Example", font=F_BODY_B, fill=INK)
+    d.text((105, 440), "jordan@example.org", font=F_SMALL, fill="#61737F")
     d.text((105, 500), "Pending until exact-email sign-in", font=F_SMALL_B, fill=GREEN)
     for idx, (role, copy) in enumerate(roles):
         col, row = idx % 2, idx // 2
         x = 515 + col * 350
         y = 360 + row * 78
-        active = idx in (1, 4)
+        active = idx in (2, 5)
         round_rect(d, (x, y, x + 320, y + 58), 9, "#FFF0E5" if active else WHITE, ORANGE if active else "#CED9DF", 2)
         d.text((x + 18, y + 19), role, font=F_SMALL_B, fill=INK)
         d.text((x + 300, y + 39), copy, font=F_TINY, fill=NAVY_2, anchor="ra")
     d.text((865, 610), "Grant only what the job requires", font=F_SMALL_B, fill=ORANGE, anchor="ma")
-    add_progress(d, 6, t / duration)
+    add_progress(d, 7, t / duration)
     return im
 
 
 def scene_enrollment(t: float, duration: float) -> Image.Image:
     im = base_frame(CREAM)
     d = ImageDraw.Draw(im, "RGBA")
-    add_header(d, 7, "Create device-enrollment QR codes", dark=False)
-    admin_shell(d, "Device enrollment", "Enrollment")
+    add_header(d, 8, "Create device-enrollment QR codes", dark=False)
+    admin_shell(d, "Administration home", None)
     field(d, 105, 365, 330, "Campaign label", "Spring training team")
     field(d, 465, 365, 220, "Valid for", "24 hours")
     field(d, 715, 365, 220, "Maximum devices", "12")
@@ -358,27 +402,28 @@ def scene_enrollment(t: float, duration: float) -> Image.Image:
         for col in range(7):
             if (row * 3 + col * 5 + row * col) % 4 in (0, 1):
                 d.rectangle((qr_x + 12 + col * 14, qr_y + 12 + row * 14, qr_x + 22 + col * 14, qr_y + 22 + row * 14), fill=NAVY)
+    d.text((105, 468), "ACCESS MODE:  Closed (member verified)  or  Open (QR possession)", font=F_TINY, fill=ORANGE)
     labels = ["Signed", "Expiring", "Revocable", "Limited uses", "No admin secret"]
     for idx, label in enumerate(labels):
-        x = 310 + idx * 170
+        x = 330 + idx * 150
         check(d, x, 545, ease((t - idx * .3) / .8) > .45)
         d.text((x, 590), label, font=F_SMALL_B, fill=INK, anchor="ma")
     round_rect(d, (1030, 520, 1170, 600), 9, WHITE, "#B54B4B", 2)
     d.text((1100, 560), "REVOKE", font=F_SMALL_B, fill="#8B2525", anchor="mm")
-    add_progress(d, 7, t / duration, dark=False)
+    add_progress(d, 8, t / duration, dark=False)
     return im
 
 
 def scene_records(t: float, duration: float) -> Image.Image:
     im = base_frame()
     d = ImageDraw.Draw(im, "RGBA")
-    add_header(d, 8, "Manage flight records")
-    admin_shell(d, "Flight records and migration", "Flight records")
+    add_header(d, 9, "Manage flight records")
+    admin_shell(d, "Flight Records", "Flight Records")
     actions = [
         (105, "REVIEW", "Incident and training flights"),
-        (375, "EXPORT", "Organization administrator CSV"),
+        (375, "EXPORT", "Organization records"),
         (645, "IMPORT", "Legacy flight archive"),
-        (915, "BACKFILL", "Weather and metadata"),
+        (915, "ARCHIVE", "Archive and restore records"),
     ]
     for idx, (x, label, copy) in enumerate(actions):
         y = 365 + int(18 * (1 - ease((t - idx * .3) / .8)))
@@ -387,14 +432,14 @@ def scene_records(t: float, duration: float) -> Image.Image:
         d.text((x + 20, y + 83), "▤", font=F_H2, fill=NAVY)
         draw_wrapped(d, copy, (x + 20, y + 130), 195, F_SMALL_B, INK, 5)
     d.text((640, 610), "Verify organization and date range before import, export, or sharing.", font=F_SMALL_B, fill=MUTED, anchor="ma")
-    add_progress(d, 8, t / duration)
+    add_progress(d, 9, t / duration)
     return im
 
 
 def scene_operations(t: float, duration: float) -> Image.Image:
     im = base_frame(CREAM)
     d = ImageDraw.Draw(im, "RGBA")
-    add_header(d, 9, "Use operational access deliberately", dark=False)
+    add_header(d, 10, "Use operational access deliberately", dark=False)
     boxes = [
         (85, "IC MEMBER", "Requests an active stream"),
         (475, "FIELD PILOT", "Reviews the request"),
@@ -414,21 +459,21 @@ def scene_operations(t: float, duration: float) -> Image.Image:
             d.text((x + 350, 365), "→", font=F_H2, fill=ORANGE, anchor="mm")
     round_rect(d, (210, 560, 1070, 625), 12, NAVY)
     d.text((640, 592), "Administrators manage access; pilots approve each request.", font=F_BODY_B, fill=WHITE, anchor="mm")
-    add_progress(d, 9, t / duration, dark=False)
+    add_progress(d, 10, t / duration, dark=False)
     return im
 
 
 def scene_checklist(t: float, duration: float) -> Image.Image:
     im = base_frame()
     d = ImageDraw.Draw(im, "RGBA")
-    add_header(d, 10, "New administrator checklist")
+    add_header(d, 11, "New administrator checklist")
     items = [
         "Confirm organization identity and notification email",
         "Review privacy, visibility, and retention",
-        "Check beta status, allowance usage, and recent activity",
+        "Check service status, streaming utilization, and activity",
+        "Review and publish the organization configuration",
         "Assign least-privilege roles and stream access",
-        "Create a short-lived device enrollment campaign",
-        "Verify flight-record and video-access policy",
+        "Create a short-lived enrollment code, then revoke it",
     ]
     for idx, item in enumerate(items):
         col, row = idx % 2, idx // 2
@@ -440,7 +485,7 @@ def scene_checklist(t: float, duration: float) -> Image.Image:
         draw_wrapped(d, item, (x + 80, y + 27), 410, F_BODY_B, WHITE, 5)
     round_rect(d, (300, 595, 980, 650), 12, ORANGE)
     d.text((640, 622), "READY FOR CONTROLLED FIELD USE", font=F_SMALL_B, fill=WHITE, anchor="mm")
-    add_progress(d, 10, t / duration)
+    add_progress(d, 11, t / duration)
     return im
 
 
@@ -449,8 +494,9 @@ RENDERERS = [
     scene_invitation,
     scene_activate,
     scene_sign_in,
-    scene_privacy,
     scene_status,
+    scene_config,
+    scene_privacy,
     scene_members,
     scene_enrollment,
     scene_records,
@@ -498,15 +544,21 @@ def main() -> None:
     narration_dir.mkdir(parents=True, exist_ok=True)
     scenes_dir.mkdir(parents=True, exist_ok=True)
     scene_files: list[Path] = []
+    cues = []
+    offset = 0.0
     for index, scene in enumerate(SCENES):
         audio = narration_dir / f"{index:02d}_{scene.slug}.aiff"
         output = scenes_dir / f"{index:02d}_{scene.slug}.mp4"
         print(f"Narrating {index + 1}/{len(SCENES)}: {scene.title}", flush=True)
-        make_narration(scene, audio)
-        duration = max(scene.min_duration, duration_of(audio) + 1.5)
+        ensure_narration(scene, audio, make_narration)
+        audio_seconds = duration_of(audio)
+        duration = max(scene.min_duration, audio_seconds + 1.5)
         print(f"Rendering {scene.slug}: {duration:.1f}s", flush=True)
         render_scene(index, scene, duration, audio, output)
         scene_files.append(output)
+        start, end = scene_cue_window(offset, duration, audio_seconds)
+        cues += captions.scene_cues(start, end, scene.narration)
+        offset += duration
     concat = OUT / "concat.txt"
     concat.write_text("".join(f"file '{path.as_posix()}'\n" for path in scene_files))
     final = OUT / "organization-site-administration.mp4"
@@ -515,9 +567,12 @@ def main() -> None:
         "-c", "copy", "-movflags", "+faststart", str(final),
     ])
     poster = OUT / "organization-site-administration-poster.jpg"
-    scene_title(2.0, SCENES[0].min_duration).convert("RGB").save(poster, quality=92)
+    scene_title(2.0, SCENES[0].min_duration).convert("RGB").save(poster, quality=88)
+    captions.write_vtt(OUT / "organization-site-administration.vtt", cues)
+    captions.write_transcript(OUT / "organization-site-administration.transcript.txt", [sc.narration for sc in SCENES])
     print(final)
     print(poster)
+    print(f"Total {offset:.1f}s")
 
 
 if __name__ == "__main__":

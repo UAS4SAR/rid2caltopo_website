@@ -25,6 +25,8 @@ if SPEC is None or SPEC.loader is None:
 b = importlib.util.module_from_spec(SPEC)
 sys.modules[SPEC.name] = b
 SPEC.loader.exec_module(b)
+sys.path.insert(0, str(SRC / "_shared"))
+import captions  # noqa: E402
 
 W, H, FPS = b.W, b.H, b.FPS
 NAVY, NAVY_2, CREAM = b.NAVY, b.NAVY_2, b.CREAM
@@ -45,7 +47,7 @@ SCENES = [
     b.Scene(
         "overview",
         "Two parts of one setup",
-        "First, identify each team drone with its exact Remote I D, pilot callsign, and model. Second, connect an authorized Cal Topo Teams service account, add its tracking Connect Key, and choose the incident map. Together, these settings turn anonymous broadcasts into useful operational tracks and shared locations.",
+        "First, identify each team drone with its exact Remote I D, pilot callsign, and model, and choose how drones are claimed. Second, connect an authorized Cal Topo Teams service account, add its tracking Connect Key, and choose the incident map. Together, these settings turn anonymous broadcasts into useful operational tracks and shared locations. Personal Cal Topo sign-in is covered in a separate tutorial; Teams credentials remain the organization option.",
         21.0,
     ),
     b.Scene(
@@ -69,43 +71,49 @@ SCENES = [
     b.Scene(
         "open_settings",
         "Open organization settings",
-        "Open Settings in your R I D Two Cal Topo app. In Organization and R I D Map, select the View or Edit R I D Map Entries button.",
+        "Open Settings from the main menu in your R I D Two Cal Topo app. Under Administration, open R I D Map Entries; on Android the button reads View or Edit R I D Map Entries. Settings use Save and Cancel: changes apply only when you save, and Cancel discards your edits.",
         15.0,
     ),
     b.Scene(
         "team_drones",
         "Add the team drones",
-        "Enter the organization's designator. Add each team drone by specifying its exact Remote I D, pilot callsign, and drone description. The drone designator is created automatically from the callsign and drone description. When every entry validates, select Save. Then scroll down to Cal Topo Teams Account.",
+        "Add each team drone. Enter its exact Remote I D, the pilot callsign, and the drone model; the owner name is optional. The drone designator is created automatically from the callsign and model, and the organization designator is stored once and applied to every entry. For an organization device, saving requires an account with the config administrator role, so refresh access if the app reports read-only. Select Save, or Cancel to discard. This callsign is filled in for the pilot when they choose Mine or Not Mine.",
         27.0,
+    ),
+    b.Scene(
+        "ownership",
+        "Set Drone Ownership",
+        "Next, under Organization and operational defaults, set Drone Ownership. It decides which detected drones prompt the pilot to claim them. Choose All detected drones, Drones streaming to this device, or Drones streaming to this device within the same incident. The choice is saved on the device and takes effect immediately. For an organization device, a config administrator then distributes it from System Admin, as described at the end of this guide.",
+        34.0,
     ),
     b.Scene(
         "credentials",
         "Enter the CalTopo connection settings",
-        "In Cal Topo Teams Account, enter the team I D, credential I D, credential secret, and the exact Connect Key from Cal Topo's Connect Key list. Copy only the key itself, without FLEET, a device I D, or the surrounding Access U R L. R I D Two Cal Topo places this key in each position-report address so Cal Topo associates the drone with the team's Shared Locations. Leave the normal domain as cal topo dot com, then select Save.",
+        "Scroll to Cal Topo Teams Account. Enter the team I D, credential I D, credential secret, and the exact Connect Key from Cal Topo's Connect Key list. Copy only the key itself, without FLEET, a device I D, or the surrounding Access U R L. R I D Two Cal Topo places this key in each position-report address so Cal Topo associates the drone with the team's Shared Locations. Leave the normal domain as cal topo dot com, then select Save at the bottom of Settings.",
         35.0,
     ),
     b.Scene(
         "select_map",
         "Select the incident map",
-        "Choose Connect to Cal Topo Map. If the team map browser loads, the service-account tuple was entered correctly. Browse the maps available to the service account and select one of your team's maps. Confirm that the chosen map name and map I D are displayed. The Connect Key is verified separately by the live position test.",
+        "Now choose the incident. Open the Incident setting, choose Connect to a map, and pick your organization's Teams credentials. If the team map browser loads, the service-account tuple was entered correctly. Browse the maps available to the service account and select one of your team's maps. Confirm that the chosen map name is displayed. The Connect Key is verified separately by the live position test.",
         25.0,
     ),
     b.Scene(
         "verify",
-        "Verify with a known aircraft",
-        "Before a mission, enable the Shared Locations layer and power on a known team aircraft in a safe test area. Confirm that R I D Two Cal Topo shows the expected callsign and model, the position and timestamp continue updating, a shared location appears through the Connect Key, and a test track reaches the correct incident map and track folder. If any identity is wrong, stop and correct the mapping before operations.",
+        "Verify with a known drone",
+        "Before a mission, enable the Shared Locations layer on the Cal Topo map and power on a known team drone in a safe test area. Confirm that R I D Two Cal Topo shows the expected callsign and model, the position and timestamp continue updating, a shared location appears through the Connect Key, and a test track reaches the correct incident map and track folder. Confirm the drone as Mine when the app asks. If any identity is wrong, stop and correct the mapping before operations.",
         35.0,
     ),
     b.Scene(
         "ready",
         "Configuration complete",
-        "Your setup is ready when the team drones are identified, the credential secret is protected, the Connect Key produces a shared location, the correct incident map is selected, and a known-aircraft test has passed. Recheck the selected map at the start of every operational period.",
+        "Your setup is ready when the team drones are identified, the credential secret is protected, the Connect Key produces a shared location, the correct incident map is selected, and a known-drone test has passed. Recheck the selected map at the start of every operational period.",
         22.0,
     ),
     b.Scene(
         "share",
         "Make the configuration available to your team",
-        "Before installing an organization configuration, enable a secure screen lock on every authorized phone or tablet. Then open Settings, Developer Tools, and Export Org Config. Share the generated Q R code or token only through your organization's approved secure channel. After import, R I D Two Cal Topo requires the device owner to authenticate with a biometric, passcode, P I N, pattern, or password whenever organization access is locked.",
+        "To put this configuration on the rest of the team, a config administrator signs in to the organization administration site, opens Organization Configuration, and pulls the verified Cal Topo credentials and drone list from a connected R I D Two Cal Topo device. Review what changed, including added, removed, and changed drones and the Drone Ownership setting, then approve and publish it. New devices join with the organization's enrollment Q R code, scanned on each device with Import Config in the main menu. Share that code only through your approved secure channel, and enable a secure screen lock on every authorized phone or tablet.",
         34.0,
     ),
 ]
@@ -169,7 +177,7 @@ def scene_overview(t, duration, _asset):
     d = ImageDraw.Draw(im, "RGBA")
     header(d, 1, "Two parts of one setup")
     cards = [
-        (70, "01", "TEAM DRONES", ["Remote ID", "Pilot callsign", "Aircraft model"]),
+        (70, "01", "TEAM DRONES", ["Remote ID", "Pilot callsign", "Drone model"]),
         (685, "02", "CALTOPO TEAMS", ["Service account", "Tracking Connect Key", "Incident map"]),
     ]
     for idx, (x, num, title, lines) in enumerate(cards):
@@ -275,26 +283,30 @@ def scene_open_settings(t, duration, _asset):
     im = b.base_frame(CREAM)
     d = ImageDraw.Draw(im, "RGBA")
     header(d, 5, "Open organization settings", dark=False)
-    # Simplified app device and settings list.
     b.draw_tablet(d, (70, 155, 545, 645), NAVY, WHITE)
     d.text((307, 200), "Settings", font=F_H2, fill=INK, anchor="mm")
-    sections = ["Organization / RID Map", "CalTopo Teams Account", "Tracker Coordination", "Traffic Safety"]
+    sections = ["Display", "Administration", "Organization and operational defaults", "CalTopo Teams Account"]
     for i, label in enumerate(sections):
-        y = 265 + i * 78
-        selected = i < 2
-        b.round_rect(d, (105, y, 510, y + 58), 10, "#FFF1E7" if selected else "#F2EEE7")
-        d.text((130, y + 29), label, font=F_SMALL_B, fill=ORANGE if selected else "#7A827D", anchor="lm")
+        y = 250 + i * 66
+        selected = i == 1
+        b.round_rect(d, (105, y, 510, y + 52), 10, "#FFF1E7" if selected else "#F2EEE7")
+        d.text((130, y + 26), label, font=F_SMALL_B, fill=ORANGE if selected else "#7A827D", anchor="lm")
+    b.round_rect(d, (105, 540, 295, 592), 10, "#E8E3DA")
+    d.text((200, 566), "Cancel", font=F_SMALL_B, fill=INK, anchor="mm")
+    b.round_rect(d, (320, 540, 510, 592), 10, ORANGE)
+    d.text((415, 566), "Save", font=F_SMALL_B, fill=WHITE, anchor="mm")
     d.line((600, 300, 750, 300), fill=ORANGE, width=5)
     d.polygon([(750, 300), (730, 289), (730, 311)], fill=ORANGE)
-    b.round_rect(d, (785, 185, 1205, 570), 22, NAVY)
-    d.text((825, 220), "ORGANIZATION / RID MAP", font=F_TINY, fill=ORANGE)
-    d.text((825, 270), "Team aircraft mappings", font=F_H2, fill=WHITE)
+    b.round_rect(d, (785, 185, 1205, 590), 22, NAVY)
+    d.text((825, 220), "ADMINISTRATION", font=F_TINY, fill=ORANGE)
+    d.text((825, 270), "Team drone mappings", font=F_H2, fill=WHITE)
     d.text((825, 315), "Review the current entries or", font=F_SMALL, fill=MUTED)
     d.text((825, 346), "add your team's drones.", font=F_SMALL, fill=MUTED)
-    b.round_rect(d, (825, 405, 1165, 492), 14, ORANGE)
-    d.text((995, 435), "VIEW OR EDIT", font=F_SMALL_B, fill=WHITE, anchor="mm")
-    d.text((995, 468), "RID MAP ENTRIES", font=F_SMALL_B, fill=WHITE, anchor="mm")
-    d.text((995, 535), "SELECT THIS BUTTON", font=F_TINY, fill=GREEN, anchor="mm")
+    b.round_rect(d, (825, 395, 1165, 482), 14, ORANGE)
+    d.text((995, 425), "RID MAP ENTRIES (N)", font=F_SMALL_B, fill=WHITE, anchor="mm")
+    d.text((995, 458), "Android: View or Edit", font=F_SMALL_B, fill=WHITE, anchor="mm")
+    d.text((995, 520), "SELECT THIS ENTRY", font=F_TINY, fill=GREEN, anchor="mm")
+    d.text((995, 556), "Changes apply only when you Save", font=F_TINY, fill=MUTED, anchor="mm")
     progress(d, 5, t / duration, dark=False)
     return im
 
@@ -306,61 +318,90 @@ def scene_team_drones(t, duration, _asset):
     b.round_rect(d, (55, 150, 800, 650), 22, WHITE, "#D8D1C7", 2)
     d.text((90, 180), "RID MAP ENTRIES", font=F_TINY, fill=ORANGE)
     field(d, (90, 215, 765, 282), "Organization designator", "NCSSAR")
-    d.text((90, 310), "AIRCRAFT 1", font=F_TINY, fill="#67736B")
-    field(d, (90, 335, 765, 402), "Remote ID", "1581F6Z9C24BH0036EJL")
-    field(d, (90, 420, 415, 487), "Pilot callsign", "1SAR7", accent=True)
-    field(d, (440, 420, 765, 487), "Drone description", "Mini 4 Pro")
-    field(d, (90, 505, 765, 572), "Drone designator", "1SAR7min4p", accent=True)
-    b.round_rect(d, (90, 595, 765, 630), 8, "#EAF8F1")
-    d.text((427, 612), "ENTRY VALID", font=F_TINY, fill=GREEN, anchor="mm")
+    d.text((90, 310), "DRONE 1", font=F_TINY, fill="#67736B")
+    field(d, (90, 335, 765, 402), "Remote ID *", "1581F6Z9C24BH0036EJL")
+    field(d, (90, 420, 415, 487), "Pilot callsign / name *", "1SAR7", accent=True)
+    field(d, (440, 420, 765, 487), "Model *", "Mini 4 Pro")
+    field(d, (90, 505, 765, 572), "Drone designator (automatic)", "1SAR7min4p", accent=True)
+    b.round_rect(d, (90, 595, 400, 635), 8, "#E8E3DA")
+    d.text((245, 615), "Cancel", font=F_SMALL_B, fill=INK, anchor="mm")
+    b.round_rect(d, (445, 595, 765, 635), 8, ORANGE)
+    d.text((605, 615), "Save", font=F_SMALL_B, fill=WHITE, anchor="mm")
 
     tips = [
         ("REMOTE ID", "Scan or type the exact broadcast identifier"),
-        ("CALLSIGN", "Use the agency pilot callsign, such as 1SAR7"),
-        ("DESCRIPTION", "Enter a clear drone description"),
-        ("DESIGNATOR", "Generated from callsign and drone description"),
+        ("PILOT CALLSIGN", "Pre-fills the pilot for Mine / Not Mine"),
+        ("MODEL", "Enter a clear drone model"),
+        ("DESIGNATOR", "Generated from callsign and model"),
     ]
     for i, (label, copy) in enumerate(tips):
-        y = 185 + i * 105
+        y = 185 + i * 100
         appear = b.ease((t - .3 - i * .4) / .7)
         check(d, (860, y + 17), appear > .5, 18)
         d.text((895, y), label, font=F_TINY, fill=ORANGE)
         b.draw_wrapped(d, copy, (895, y + 27), 300, F_SMALL_B, INK, 3)
     b.round_rect(d, (840, 560, 1200, 610), 12, NAVY)
-    d.text((1020, 585), "ADD EVERY TEAM AIRCRAFT", font=F_TINY, fill=WHITE, anchor="mm")
+    d.text((1020, 585), "ADD EVERY TEAM DRONE", font=F_TINY, fill=WHITE, anchor="mm")
     b.round_rect(d, (840, 620, 1200, 665), 12, GREEN)
-    d.text((1020, 642), "SAVE • THEN SCROLL DOWN", font=F_TINY, fill=WHITE, anchor="mm")
+    d.text((1020, 642), "ORG DEVICES NEED CONFIG ADMIN TO SAVE", font=F_TINY, fill=WHITE, anchor="mm")
     progress(d, 6, t / duration, dark=False)
+    return im
+
+
+def scene_ownership(t, duration, _asset):
+    im = b.base_frame()
+    d = ImageDraw.Draw(im, "RGBA")
+    header(d, 7, "Set Drone Ownership")
+    b.round_rect(d, (60, 150, 760, 645), 22, WHITE)
+    d.text((95, 180), "ORGANIZATION AND OPERATIONAL DEFAULTS", font=F_TINY, fill=ORANGE)
+    d.text((95, 215), "Drone Ownership", font=F_H2, fill=INK)
+    options = ["All detected drones", "Drones streaming to this device", "Drones streaming to this device w/in same incident"]
+    sel = 1 if t > 2.5 else 0
+    for i, label in enumerate(options):
+        y = 285 + i * 92
+        chosen = i == sel
+        b.round_rect(d, (95, y, 725, y + 70), 12, "#FFF1E7" if chosen else "#F6F2EA", ORANGE if chosen else "#D8D1C7", 3 if chosen else 2)
+        d.ellipse((120, y + 22, 146, y + 48), outline=ORANGE if chosen else "#9A948A", width=3)
+        if chosen:
+            d.ellipse((127, y + 29, 139, y + 41), fill=ORANGE)
+        b.draw_wrapped(d, label, (165, y + 21), 540, F_SMALL_B, INK, 3)
+    notes = ["Decides which detected drones prompt for ownership", "Saved on this device", "Takes effect immediately",
+             "Config administrator distributes it from System Admin"]
+    for i, value in enumerate(notes):
+        y = 215 + i * 105
+        check(d, (815, y), t > .5 + i * .6, 17)
+        b.draw_wrapped(d, value, (850, y - 14), 360, F_SMALL_B, WHITE, 4)
+    progress(d, 7, t / duration)
     return im
 
 
 def scene_credentials(t, duration, _asset):
     im = b.base_frame()
     d = ImageDraw.Draw(im, "RGBA")
-    header(d, 7, "Enter the CalTopo connection settings")
+    header(d, 8, "Enter the CalTopo connection settings")
     b.round_rect(d, (75, 155, 790, 635), 22, WHITE)
     d.text((110, 190), "CALTOPO TEAMS ACCOUNT", font=F_TINY, fill=ORANGE)
     field(d, (110, 220, 755, 282), "Team ID", "TEAM7A")
     field(d, (110, 295, 755, 357), "Credential ID", "CRED9Q")
     field(d, (110, 370, 755, 432), "Credential secret", "", secret=True)
     field(d, (110, 445, 755, 507), "Connect Key", "k7V4mQ2p", accent=True)
-    field(d, (110, 520, 755, 582), "Domain", "caltopo.com")
+    field(d, (110, 520, 755, 582), "Domain and Port", "caltopo.com")
     lock(d, (1010, 320), 1.15)
     d.text((1010, 440), "SECRET MASKED", font=F_H2, fill=ORANGE, anchor="mm")
     d.text((1010, 485), "Enter only on", font=F_BODY_B, fill=WHITE, anchor="mm")
     d.text((1010, 520), "authorized devices", font=F_BODY_B, fill=WHITE, anchor="mm")
     b.round_rect(d, (855, 570, 1165, 625), 12, GREEN)
-    d.text((1010, 598), "SAVE SETTINGS", font=F_SMALL_B, fill=WHITE, anchor="mm")
-    progress(d, 7, t / duration)
+    d.text((1010, 598), "SAVE  (or Cancel)", font=F_SMALL_B, fill=WHITE, anchor="mm")
+    progress(d, 8, t / duration)
     return im
 
 
 def scene_select_map(t, duration, _asset):
     im = b.base_frame(CREAM)
     d = ImageDraw.Draw(im, "RGBA")
-    header(d, 8, "Select the incident map", dark=False)
+    header(d, 9, "Select the incident map", dark=False)
     b.round_rect(d, (55, 150, 750, 645), 22, WHITE, "#D8D1C7", 2)
-    d.text((90, 182), "TEAM MAPS", font=F_TINY, fill=ORANGE)
+    d.text((90, 182), "INCIDENT  >  CONNECT TO A MAP  >  TEAMS CREDENTIALS", font=F_TINY, fill=ORANGE)
     rows = [
         ("▸", "NCSSAR Team", "Team"),
         ("▾", "Active Incidents", "Folder"),
@@ -378,9 +419,9 @@ def scene_select_map(t, duration, _asset):
     b.round_rect(d, (805, 165, 1210, 590), 22, NAVY)
     d.text((845, 202), "CONNECTED MAP", font=F_TINY, fill=ORANGE)
     d.text((845, 245), "Bowman SAR 2026", font=F_H2, fill=WHITE)
-    d.text((845, 292), "Map ID  •  MAP7Q2", font=F_SMALL_B, fill=MUTED)
+    d.text((845, 292), "Map name shown in Settings", font=F_SMALL_B, fill=MUTED)
     d.line((845, 330, 1170, 330), fill="#35546B", width=2)
-    checks = ["Correct incident", "Correct operational period", "Map ID displayed"]
+    checks = ["Correct incident", "Correct operational period", "Map name displayed"]
     for i, label in enumerate(checks):
         y = 375 + i * 62
         check(d, (865, y), t > .5 + i * .4, 17)
@@ -388,14 +429,14 @@ def scene_select_map(t, duration, _asset):
     b.round_rect(d, (835, 540, 1180, 585), 10, GREEN)
     d.text((1007, 562), "TEAMS CREDENTIALS VERIFIED", font=F_TINY, fill=WHITE, anchor="mm")
     d.text((640, 660), "Map browsing verifies the tuple; a live report verifies the Connect Key", font=F_BODY_B, fill=INK, anchor="mm")
-    progress(d, 8, t / duration, dark=False)
+    progress(d, 9, t / duration, dark=False)
     return im
 
 
 def scene_verify(t, duration, map_image):
     im = b.base_frame()
     d = ImageDraw.Draw(im, "RGBA")
-    header(d, 9, "Verify with a known aircraft")
+    header(d, 10, "Verify with a known drone")
     b.draw_tablet(d, (55, 150, 705, 650), WHITE, WHITE)
     crop = b.fit_cover(map_image, (618, 468), zoom=1.0, pan=(.5, .42))
     im.alpha_composite(crop.convert("RGBA"), (71, 166))
@@ -415,25 +456,25 @@ def scene_verify(t, duration, map_image):
     for vx, vy in completed:
         d.ellipse((vx - 7, vy - 7, vx + 7, vy + 7), fill=WHITE, outline=ORANGE, width=4)
     d.ellipse((tx - 14, ty - 14, tx + 14, ty + 14), fill=ORANGE, outline=WHITE, width=3)
-    checks = ["Expected callsign + model", "Position and time update", "Shared Locations enabled", "Connect Key location appears", "Track folder receives test"]
+    checks = ["Expected callsign + model", "Position and time update", "Shared Locations enabled", "Connect Key location appears", "Track folder receives test", "Confirmed with Mine"]
     for i, label in enumerate(checks):
-        y = 205 + i * 72
+        y = 200 + i * 65
         on = t > .4 + i * .42
         check(d, (785, y), on, 18)
         d.text((825, y), label, font=F_BODY_B, fill=WHITE, anchor="lm")
     b.round_rect(d, (760, 585, 1195, 640), 12, ORANGE)
     d.text((977, 612), "STOP IF THE IDENTITY IS WRONG", font=F_TINY, fill=WHITE, anchor="mm")
-    progress(d, 9, t / duration)
+    progress(d, 10, t / duration)
     return im
 
 
 def scene_ready(t, duration, _asset):
     im = b.base_frame(CREAM)
     d = ImageDraw.Draw(im, "RGBA")
-    header(d, 10, "Configuration complete", dark=False)
+    header(d, 11, "Configuration complete", dark=False)
     items = [
         "Team drones identified", "Secret stored safely", "Connect Key verified",
-        "Incident map selected", "Known-aircraft test passed", "Recheck each operational period",
+        "Incident map selected", "Known-drone test passed", "Recheck each operational period",
     ]
     for i, label in enumerate(items):
         x = 65 + (i % 3) * 405
@@ -443,37 +484,35 @@ def scene_ready(t, duration, _asset):
         b.draw_wrapped(d, label, (x + 92, y + 37), 235, F_SMALL_B, INK, 4)
     b.round_rect(d, (65, 540, 1215, 640), 20, NAVY)
     d.text((640, 570), "START OF EACH OPERATIONAL PERIOD", font=F_TINY, fill=ORANGE, anchor="mm")
-    d.text((640, 608), "Confirm the selected map before the first aircraft launches", font=F_BODY_B, fill=WHITE, anchor="mm")
-    progress(d, 10, t / duration, dark=False)
+    d.text((640, 608), "Confirm the selected map before the first drone launches", font=F_BODY_B, fill=WHITE, anchor="mm")
+    progress(d, 11, t / duration, dark=False)
     return im
 
 
 def scene_share(t, duration, _asset):
     im = b.base_frame()
     d = ImageDraw.Draw(im, "RGBA")
-    header(d, 11, "Make the configuration available to your team")
-    steps = ["Settings", "Developer Tools", "Export Org Config"]
+    header(d, 12, "Make the configuration available to your team")
+    steps = ["Org Configuration", "Pull from a device", "Review + approve"]
     for i, label in enumerate(steps):
-        x = 70 + i * 255
-        b.round_rect(d, (x, 185, x + 220, 255), 14, ORANGE if i == 2 else NAVY_2, "#466278", 2)
-        d.text((x + 110, 220), label.upper(), font=F_TINY, fill=WHITE, anchor="mm")
+        x = 60 + i * 255
+        b.round_rect(d, (x, 175, x + 225, 245), 14, ORANGE if i == 2 else NAVY_2, "#466278", 2)
+        d.text((x + 112, 210), label.upper(), font=F_TINY, fill=WHITE, anchor="mm")
         if i < 2:
-            d.line((x + 220, 220, x + 250, 220), fill=ORANGE, width=4)
-            d.polygon([(x + 250, 220), (x + 238, 212), (x + 238, 228)], fill=ORANGE)
-
-    b.round_rect(d, (70, 305, 750, 610), 22, NAVY_2, "#35546B", 2)
-    d.text((110, 342), "EXPORT ORG CONFIG", font=F_H2, fill=WHITE)
-    d.text((110, 392), "Packages the RID map and CalTopo configuration", font=F_SMALL, fill=MUTED)
-    share_checks = ["Generate a QR code or token", "Share through an approved secure channel", "Authorized team members import once"]
-    for i, label in enumerate(share_checks):
-        y = 455 + i * 52
-        check(d, (125, y), t > .5 + i * .35, 16)
-        d.text((160, y), label, font=F_SMALL_B, fill=WHITE, anchor="lm")
-
-    # Deliberately fictional QR-like artwork; never contains a real config token.
-    b.round_rect(d, (875, 300, 1175, 600), 18, WHITE)
-    cell = 12
-    ox, oy = 905, 330
+            d.line((x + 225, 210, x + 252, 210), fill=ORANGE, width=4)
+            d.polygon([(x + 252, 210), (x + 240, 202), (x + 240, 218)], fill=ORANGE)
+    b.round_rect(d, (60, 280, 790, 640), 22, NAVY_2, "#35546B", 2)
+    d.text((95, 312), "PROPOSED CONFIGURATION", font=F_TINY, fill=ORANGE)
+    d.text((95, 345), "Nothing is distributed until approved", font=F_H2, fill=WHITE)
+    review = ["Added drones", "Removed drones", "Changed drones", "Drone Ownership setting", "Approve and publish"]
+    for i, label in enumerate(review):
+        y = 415 + i * 42
+        check(d, (115, y), t > .5 + i * .35, 14)
+        d.text((145, y), label, font=F_SMALL_B, fill=WHITE, anchor="lm")
+    # Fictional QR-like artwork; never contains a real enrollment code.
+    b.round_rect(d, (850, 280, 1220, 600), 18, WHITE)
+    cell = 11
+    ox, oy = 905, 305
     for row in range(20):
         for col in range(20):
             finder = ((row < 6 and col < 6) or (row < 6 and col > 13) or (row > 13 and col < 6))
@@ -481,17 +520,18 @@ def scene_share(t, duration, _asset):
             if finder or patterned:
                 d.rectangle((ox + col * cell, oy + row * cell,
                              ox + (col + 1) * cell - 1, oy + (row + 1) * cell - 1), fill=NAVY)
-    d.text((1025, 625), "FICTIONAL EXAMPLE", font=F_TINY, fill=MUTED, anchor="mm")
-    b.round_rect(d, (820, 180, 1205, 255), 15, (244, 123, 32, 45), ORANGE, 2)
-    d.text((1012, 205), "AUTHORIZED DEVICES ONLY", font=F_TINY, fill=ORANGE, anchor="mm")
-    d.text((1012, 232), "Screen lock + app authentication required", font=F_SMALL_B, fill=WHITE, anchor="mm")
-    progress(d, 11, t / duration)
+    d.text((1035, 575), "ENROLLMENT QR  -  FICTIONAL EXAMPLE", font=F_TINY, fill=MUTED, anchor="mm")
+    d.text((1035, 625), "Scan on each device: Import Config", font=F_SMALL_B, fill=ORANGE, anchor="mm")
+    b.round_rect(d, (850, 175, 1220, 250), 15, NAVY_2, ORANGE, 2)
+    d.text((1035, 200), "AUTHORIZED DEVICES ONLY", font=F_TINY, fill=ORANGE, anchor="mm")
+    d.text((1035, 228), "Secure screen lock required", font=F_SMALL_B, fill=WHITE, anchor="mm")
+    progress(d, 12, t / duration)
     return im
 
 
 RENDERERS = [
     scene_title, scene_overview, scene_service_account, scene_connect_key, scene_protect_secret,
-    scene_open_settings, scene_team_drones, scene_credentials, scene_select_map,
+    scene_open_settings, scene_team_drones, scene_ownership, scene_credentials, scene_select_map,
     scene_verify, scene_ready, scene_share,
 ]
 
@@ -533,15 +573,21 @@ def main() -> None:
     map_image = Image.open(ASSET_DIR / "rid2caltopo-live-map.png").convert("RGB")
 
     outputs = []
+    cues = []
+    offset = 0.0
     for index, scene in enumerate(SCENES):
         audio = narration_dir / f"{index:02d}_{scene.slug}.aiff"
         video = scenes_dir / f"{index:02d}_{scene.slug}.mp4"
         print(f"Narrating {index + 1}/{len(SCENES)}: {scene.title}", flush=True)
-        b.make_narration(scene, audio)
-        duration = max(scene.min_duration, b.duration_of(audio) + 1.5)
+        b.ensure_narration(scene, audio)
+        audio_seconds = b.duration_of(audio)
+        duration = max(scene.min_duration, audio_seconds + 1.5)
         print(f"Rendering {scene.slug}: {duration:.1f}s", flush=True)
         render_scene(index, scene, duration, audio, map_image, video)
         outputs.append(video)
+        start, end = b.scene_cue_window(offset, duration, audio_seconds)
+        cues += captions.scene_cues(start, end, scene.narration)
+        offset += duration
 
     concat = OUT / "concat.txt"
     concat.write_text("".join(f"file '{path.as_posix()}'\n" for path in outputs))
@@ -550,7 +596,12 @@ def main() -> None:
         "ffmpeg", "-y", "-loglevel", "error", "-f", "concat", "-safe", "0", "-i", str(concat),
         "-c", "copy", "-movflags", "+faststart", str(final),
     ])
+    captions.write_vtt(OUT / "configure-team-drones-caltopo-teams.vtt", cues)
+    captions.write_transcript(OUT / "configure-team-drones-caltopo-teams.transcript.txt", [sc.narration for sc in SCENES])
+    scene_title(2.0, SCENES[0].min_duration, map_image).convert("RGB").save(
+        OUT / "configure-team-drones-caltopo-teams-poster.jpg", quality=88)
     print(final)
+    print(f"Total {offset:.1f}s")
 
 
 if __name__ == "__main__":
