@@ -18,6 +18,7 @@ from pathlib import Path
 _PHRASES = [
     (r"R I D Two Cal Topo|RID Two Cal Topo", "RID2Caltopo"),
     (r"R Two C dash Tracker dot com, slash, ", "r2c-tracker.com/"),
+    (r"R Two C dash Tracker dot com", "r2c-tracker.com"),
     (r"R Two C Tracker", "R2C Tracker"),
     (r"\bR Two C\b|\bR 2 C\b", "R2C"),
     (r"cal topo dot com", "caltopo.com"),
