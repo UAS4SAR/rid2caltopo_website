@@ -1,0 +1,615 @@
+#!/usr/bin/env python3
+"""Render the RID2Caltopo DroneScout Bridge animated field-setup video."""
+
+from __future__ import annotations
+
+import math
+import os
+import subprocess
+from dataclasses import dataclass
+from pathlib import Path
+
+from PIL import Image, ImageDraw, ImageEnhance, ImageFilter, ImageFont
+
+
+HERE = Path(__file__).resolve().parent
+SRC = HERE.parent  # tutorials/src
+ASSET_DIR = SRC / "_shared" / "assets"
+BUILD_ROOT = Path(os.environ.get("TUTORIAL_BUILD_DIR", SRC.parent / "build"))
+OUT = BUILD_ROOT / "dronescout-bridge-setup"  # rendered output; ignored by git
+ASSETS = {
+    "bridge": ASSET_DIR / "DronescoutBridge.jpg",
+    "map": ASSET_DIR / "rid2caltopo-live-map.png",
+}
+
+W, H = 1280, 720
+FPS = 30
+NAVY = "#102437"
+NAVY_2 = "#17384F"
+CREAM = "#F5F0E8"
+WHITE = "#FFFFFF"
+ORANGE = "#F47B20"
+AMBER = "#FFB547"
+BLUE = "#2E91F7"
+GREEN = "#4CC38A"
+MUTED = "#AFC0CC"
+INK = "#18232C"
+
+def _first_existing(*candidates: str | None) -> str:
+    for candidate in candidates:
+        if candidate and Path(candidate).exists():
+            return candidate
+    raise FileNotFoundError(
+        "No usable font found; set TUTORIAL_FONT_REGULAR / TUTORIAL_FONT_BOLD. "
+        "The published videos were rendered with macOS Arial."
+    )
+
+
+FONT_REG_PATH = _first_existing(
+    os.environ.get("TUTORIAL_FONT_REGULAR"),
+    "/System/Library/Fonts/Supplemental/Arial.ttf",  # macOS (used for the published videos)
+    "/usr/share/fonts/truetype/msttcorefonts/Arial.ttf",
+    "/usr/share/fonts/truetype/liberation/LiberationSans-Regular.ttf",
+)
+FONT_BOLD_PATH = _first_existing(
+    os.environ.get("TUTORIAL_FONT_BOLD"),
+    "/System/Library/Fonts/Supplemental/Arial Bold.ttf",
+    "/usr/share/fonts/truetype/msttcorefonts/Arial_Bold.ttf",
+    "/usr/share/fonts/truetype/liberation/LiberationSans-Bold.ttf",
+)
+
+
+def font(size: int, bold: bool = False) -> ImageFont.FreeTypeFont:
+    return ImageFont.truetype(FONT_BOLD_PATH if bold else FONT_REG_PATH, size)
+
+
+F_TITLE = font(58, True)
+F_H1 = font(45, True)
+F_H2 = font(31, True)
+F_BODY = font(25)
+F_BODY_B = font(25, True)
+F_SMALL = font(18)
+F_SMALL_B = font(18, True)
+F_TINY = font(14, True)
+
+
+@dataclass(frozen=True)
+class Scene:
+    slug: str
+    title: str
+    narration: str
+    min_duration: float
+
+
+SCENES = [
+    Scene(
+        "title",
+        "DroneScout Bridge Setup",
+        "This is a quick field guide to setting up a DroneScout Bridge with R I D Two Cal Topo.",
+        8.0,
+    ),
+    Scene(
+        "purpose",
+        "Why use the bridge?",
+        "The bridge receives Remote I D broadcasts that a phone or tablet may not reliably receive on its own. It then relays those observations over Bluetooth, so R I D Two Cal Topo can display and record the aircraft.",
+        18.0,
+    ),
+    Scene(
+        "kit",
+        "What to bring",
+        "For a typical field deployment, bring a D S one hundred bridge and antenna, a U S B C cable, a charged battery bank, a phone or tablet running R I D Two Cal Topo, and a known Remote I D aircraft for the preflight check.",
+        18.0,
+    ),
+    Scene(
+        "configure",
+        "One-time preparation",
+        "Before field use, check for current firmware and confirm wireless relay mode. Our R I D Two Cal Topo field profile uses WLAN reception, balanced scanning, U S channels one through eleven, inserted Self I D, and relay ping on. Relay ping lets R I D Two Cal Topo confirm that the bridge is powered before flight. Save the settings and return the bridge to normal operation.",
+        24.0,
+    ),
+    Scene(
+        "deploy",
+        "Follow the pilot's radio path",
+        "Line of sight matters more than a mast. Part one oh seven pilots normally keep the aircraft in visual line of sight, so placing the bridge near the controller is usually enough. In authorized beyond visual line of sight operations, the controller still needs a reliable command and telemetry path, even when the aircraft may operate up to a mile away. Use a mast or tripod only when a little elevation helps clear a local obstruction.",
+        31.0,
+    ),
+    Scene(
+        "pairing",
+        "No Bluetooth pairing",
+        "Do not pair the bridge in the tablet's Bluetooth settings. Just power the bridge and open R I D Two Cal Topo. In wireless relay mode, the bridge automatically rebroadcasts observations in a format the app can receive. Keep the app device within about ten meters of its bridge.",
+        17.0,
+    ),
+    Scene(
+        "verify",
+        "Verify before flight operations",
+        "Confirm that Remote I D monitoring is active. Launch a known Remote I D aircraft safely. The bridge light should flash when it detects an aircraft. In R I D Two Cal Topo, confirm the aircraft appears, its position and timestamp continue updating, and, when configured, its track reaches the incident map.",
+        24.0,
+    ),
+    Scene(
+        "zones",
+        "Multiple receiver zones",
+        "A taller mast cannot see through a mountain ridge. For rough or mountainous terrain, deploy multiple R Two C stations where each station has a bridge and the R I D Two Cal Topo app. Network the stations through R Two C Tracker so observations can be coordinated across the incident. Place each station where it has a useful radio view of its assigned flight area.",
+        28.0,
+    ),
+    Scene(
+        "checklist",
+        "Ready for operations",
+        "Before operations begin, confirm power, the antenna is vertical, useful line of sight, scanner status, live aircraft updates, and tracker or map publishing. R I D Two Cal Topo supports situational awareness, but always visually verify that a received track corresponds to the aircraft in the field.",
+        20.0,
+    ),
+]
+
+
+def clamp(v: float, lo: float = 0.0, hi: float = 1.0) -> float:
+    return max(lo, min(hi, v))
+
+
+def ease(v: float) -> float:
+    v = clamp(v)
+    return v * v * (3 - 2 * v)
+
+
+def fade_value(t: float, duration: float) -> float:
+    return min(ease(t / 0.7), ease((duration - t) / 0.7))
+
+
+def alpha_color(hex_color: str, alpha: int) -> tuple[int, int, int, int]:
+    value = hex_color.lstrip("#")
+    return tuple(int(value[i:i + 2], 16) for i in (0, 2, 4)) + (alpha,)
+
+
+def round_rect(draw: ImageDraw.ImageDraw, box, radius: int, fill, outline=None, width=1):
+    draw.rounded_rectangle(box, radius=radius, fill=fill, outline=outline, width=width)
+
+
+def fit_cover(image: Image.Image, size=(W, H), zoom: float = 1.0, pan=(0.5, 0.5)) -> Image.Image:
+    iw, ih = image.size
+    sw, sh = size
+    scale = max(sw / iw, sh / ih) * zoom
+    nw, nh = int(iw * scale), int(ih * scale)
+    resized = image.resize((nw, nh), Image.Resampling.LANCZOS)
+    max_x, max_y = max(0, nw - sw), max(0, nh - sh)
+    left = int(max_x * clamp(pan[0]))
+    top = int(max_y * clamp(pan[1]))
+    return resized.crop((left, top, left + sw, top + sh))
+
+
+def draw_wrapped(draw, text, xy, max_width, fnt, fill, spacing=8, anchor=None):
+    words = text.split()
+    lines, line = [], ""
+    for word in words:
+        candidate = f"{line} {word}".strip()
+        if draw.textbbox((0, 0), candidate, font=fnt)[2] <= max_width:
+            line = candidate
+        else:
+            if line:
+                lines.append(line)
+            line = word
+    if line:
+        lines.append(line)
+    x, y = xy
+    for idx, value in enumerate(lines):
+        draw.text((x, y), value, font=fnt, fill=fill, anchor=anchor)
+        y += fnt.size + spacing
+    return y
+
+
+def add_header(draw: ImageDraw.ImageDraw, scene_index: int, title: str, dark=True):
+    color = WHITE if dark else INK
+    draw.text((60, 35), "RID2Caltopo  •  FIELD GUIDE", font=F_SMALL_B, fill=ORANGE)
+    draw.text((60, 75), title, font=F_H1, fill=color)
+    total = len(SCENES)
+    draw.text((1218, 44), f"{scene_index + 1:02d} / {total:02d}", font=F_SMALL_B,
+              fill=MUTED if dark else NAVY_2, anchor="ra")
+
+
+def add_progress(draw: ImageDraw.ImageDraw, scene_index: int, scene_progress: float, dark=True):
+    x0, x1, y = 60, 1220, 686
+    draw.rounded_rectangle((x0, y, x1, y + 5), 3, fill="#345064" if dark else "#D9D3C8")
+    total_progress = (scene_index + scene_progress) / len(SCENES)
+    draw.rounded_rectangle((x0, y, x0 + (x1 - x0) * total_progress, y + 5), 3, fill=ORANGE)
+
+
+def draw_radio(draw, center, phase, color=ORANGE, max_radius=90):
+    cx, cy = center
+    for i in range(3):
+        p = (phase + i / 3) % 1.0
+        radius = 18 + p * max_radius
+        a = int(210 * (1 - p))
+        draw.arc((cx - radius, cy - radius, cx + radius, cy + radius), 210, 330,
+                 fill=alpha_color(color, a), width=5)
+        draw.arc((cx - radius, cy - radius, cx + radius, cy + radius), 30, 150,
+                 fill=alpha_color(color, a), width=5)
+
+
+def draw_drone(draw, center, scale=1.0, color=WHITE):
+    cx, cy = center
+    s = scale
+    draw.ellipse((cx - 16*s, cy - 10*s, cx + 16*s, cy + 10*s), fill=color)
+    for dx, dy in [(-40, -22), (40, -22), (-40, 22), (40, 22)]:
+        draw.line((cx, cy, cx + dx*s, cy + dy*s), fill=color, width=max(2, int(5*s)))
+        draw.ellipse((cx + (dx-13)*s, cy + (dy-5)*s, cx + (dx+13)*s, cy + (dy+5)*s), outline=color,
+                     width=max(2, int(4*s)))
+
+
+def draw_bridge(draw, center, scale=1.0, color=WHITE):
+    cx, cy = center
+    s = scale
+    draw.line((cx, cy - 60*s, cx, cy + 65*s), fill=color, width=max(3, int(8*s)))
+    draw.line((cx - 55*s, cy + 65*s, cx + 55*s, cy + 65*s), fill=color, width=max(3, int(8*s)))
+    draw.rounded_rectangle((cx - 14*s, cy - 65*s, cx + 14*s, cy - 8*s), radius=int(6*s), fill=ORANGE)
+    draw.line((cx, cy - 65*s, cx, cy - 105*s), fill=color, width=max(2, int(5*s)))
+
+
+def draw_tablet(draw, box, color=WHITE, screen=NAVY_2):
+    x0, y0, x1, y1 = box
+    draw.rounded_rectangle(box, radius=22, fill=color)
+    draw.rounded_rectangle((x0 + 12, y0 + 12, x1 - 12, y1 - 12), radius=14, fill=screen)
+    draw.ellipse((x1 - 9, (y0 + y1) / 2 - 3, x1 - 3, (y0 + y1) / 2 + 3), fill=MUTED)
+
+
+def base_frame(color=NAVY) -> Image.Image:
+    return Image.new("RGBA", (W, H), color)
+
+
+def scene_title(t, duration, photo):
+    pan = (0.50, 0.18 + 0.08 * clamp(t / duration))
+    bg = fit_cover(photo, zoom=1.02 + 0.035 * clamp(t / duration), pan=pan).convert("RGBA")
+    overlay = Image.new("RGBA", (W, H), (8, 27, 41, 125))
+    bg.alpha_composite(overlay)
+    d = ImageDraw.Draw(bg, "RGBA")
+    rise = 30 * (1 - ease(t / 1.2))
+    d.rounded_rectangle((58, 382 + rise, 790, 612 + rise), 24, fill=(10, 31, 47, 215))
+    d.text((92, 414 + rise), "FIELD SETUP", font=F_SMALL_B, fill=ORANGE)
+    d.text((92, 454 + rise), "DroneScout Bridge", font=F_TITLE, fill=WHITE)
+    d.text((92, 526 + rise), "with RID2Caltopo", font=F_H2, fill=CREAM)
+    d.text((92, 577 + rise), "POWER  •  PLACE  •  VERIFY", font=F_SMALL_B, fill=MUTED)
+    return bg
+
+
+def scene_purpose(t, duration, _photo):
+    im = base_frame()
+    d = ImageDraw.Draw(im, "RGBA")
+    add_header(d, 1, "Why use the bridge?")
+    y = 360
+    positions = [(170, y), (640, y), (1080, y)]
+    draw_drone(d, positions[0], 1.1, WHITE)
+    draw_bridge(d, positions[1], 1.15, WHITE)
+    draw_tablet(d, (1000, 260, 1160, 470), WHITE, "#E9E3D8")
+    d.line((220, y, 570, y), fill="#42647A", width=4)
+    d.line((710, y, 1000, y), fill="#42647A", width=4)
+    p = (t * 0.58) % 1
+    for start, end in [(220, 570), (710, 1000)]:
+        x = start + (end - start) * p
+        d.ellipse((x - 8, y - 8, x + 8, y + 8), fill=ORANGE)
+    draw_radio(d, (170, y), (t * .4) % 1, ORANGE, 80)
+    draw_radio(d, (640, y), (t * .4 + .45) % 1, BLUE, 75)
+    labels = [(170, 515, "DRONE", "Remote ID broadcast"), (640, 515, "BRIDGE", "Receives and relays"),
+              (1080, 515, "RID2CALTOPO", "Displays and records")]
+    for x, yy, label, sub in labels:
+        d.text((x, yy), label, font=F_SMALL_B, fill=ORANGE, anchor="ma")
+        d.text((x, yy + 30), sub, font=F_SMALL, fill=CREAM, anchor="ma")
+    add_progress(d, 1, t / duration)
+    return im
+
+
+def scene_kit(t, duration, _photo):
+    im = base_frame(CREAM)
+    d = ImageDraw.Draw(im, "RGBA")
+    add_header(d, 2, "What to bring", dark=False)
+    items = [
+        ("DS100 + antenna", "BRIDGE"), ("USB-C cable", "POWER"),
+        ("Charged battery bank", "POWER"), ("RID2Caltopo device", "APP"),
+        ("Known RID aircraft", "TEST"),
+    ]
+    for i, (label, tag) in enumerate(items):
+        col = i % 3
+        row = i // 3
+        x = 65 + col * 405
+        y = 180 + row * 210
+        local = ease((t - i * .18) / .8)
+        y += int(25 * (1 - local))
+        round_rect(d, (x, y, x + 365, y + 165), 22, WHITE, "#DED6CA", 2)
+        d.ellipse((x + 25, y + 26, x + 93, y + 94), fill=NAVY)
+        d.text((x + 59, y + 60), f"{i + 1}", font=F_H2, fill=ORANGE, anchor="mm")
+        d.text((x + 116, y + 37), tag, font=F_TINY, fill=ORANGE)
+        draw_wrapped(d, label, (x + 116, y + 68), 220, F_BODY_B, INK, 5)
+    add_progress(d, 2, t / duration, dark=False)
+    return im
+
+
+def scene_configure(t, duration, _photo):
+    im = base_frame()
+    d = ImageDraw.Draw(im, "RGBA")
+    add_header(d, 3, "One-time preparation")
+    round_rect(d, (55, 155, 735, 635), 22, WHITE)
+    d.rectangle((55, 155, 735, 210), fill="#EDE8DF")
+    d.ellipse((78, 176, 94, 192), fill="#F16D64")
+    d.ellipse((103, 176, 119, 192), fill="#F6BD4F")
+    d.ellipse((128, 176, 144, 192), fill="#58C36A")
+    d.text((395, 182), "192.168.50.1", font=F_SMALL, fill=INK, anchor="mm")
+    d.text((85, 235), "DroneScout Bridge", font=F_H2, fill=NAVY)
+    d.text((85, 275), "Recommended RID2Caltopo field profile", font=F_SMALL, fill="#5C6972")
+    settings = [
+        ("Mode", "Wireless relay"), ("Reception", "WLAN"), ("Scanning", "Balanced"),
+        ("US channels", "1–11"), ("Insert Self ID", "On"), ("Relay ping", "On"),
+    ]
+    for i, (key, value) in enumerate(settings):
+        yy = 320 + i * 47
+        if yy > 590:
+            break
+        d.text((88, yy), key, font=F_SMALL_B, fill=INK)
+        d.text((690, yy), value, font=F_SMALL_B, fill=GREEN if value in ("On", "Wireless relay", "Balanced") else NAVY_2, anchor="ra")
+        d.line((85, yy + 31, 700, yy + 31), fill="#E3DDD3", width=1)
+    round_rect(d, (790, 182, 1215, 565), 22, NAVY_2, "#35546B", 2)
+    steps = ["Power the bridge", "Press CONFIG", "Join DroneScout_Bridge Wi-Fi",
+             "Open 192.168.50.1", "Save and exit configuration"]
+    for i, value in enumerate(steps):
+        yy = 220 + i * 64
+        revealed = ease((t - .5 - i * .35) / .6)
+        color = GREEN if revealed > .5 else "#5B7181"
+        d.ellipse((820, yy, 850, yy + 30), fill=color)
+        if revealed > .5:
+            d.line((828, yy + 15, 836, yy + 23, 843, yy + 8), fill=WHITE, width=3)
+        d.text((870, yy + 15), value, font=F_SMALL_B, fill=WHITE, anchor="lm")
+    d.text((1002, 603), "Relay ping supports preflight Bridge checks", font=F_SMALL, fill=MUTED, anchor="mm")
+    add_progress(d, 3, t / duration)
+    return im
+
+
+def scene_deploy(t, duration, _photo):
+    im = base_frame(CREAM)
+    d = ImageDraw.Draw(im, "RGBA")
+    add_header(d, 4, "Follow the pilot's radio path", dark=False)
+
+    # Operating-area panel: bridge sits beside the controller and shares its clear radio path.
+    round_rect(d, (55, 150, 1225, 520), 24, WHITE, "#DDD5CA", 2)
+    d.text((85, 178), "MOST OPERATIONS", font=F_TINY, fill=ORANGE)
+    # Low rolling terrain.
+    terrain = [(55, 470), (160, 452), (260, 466), (390, 430), (520, 446),
+               (660, 420), (790, 448), (930, 425), (1070, 452), (1225, 435), (1225, 520), (55, 520)]
+    d.polygon(terrain, fill="#D8D1C4")
+    # Pilot/controller and nearby bridge.
+    d.ellipse((155, 300, 200, 345), fill=NAVY)
+    d.line((178, 344, 178, 430), fill=NAVY, width=10)
+    d.line((178, 370, 140, 405), fill=NAVY, width=7)
+    d.line((178, 370, 220, 395), fill=NAVY, width=7)
+    round_rect(d, (205, 372, 270, 415), 8, NAVY_2)
+    draw_bridge(d, (325, 390), .52, NAVY)
+    draw_drone(d, (1050, 248), .82, NAVY)
+    # Shared clear path with animated traffic.
+    d.line((265, 360, 1000, 260), fill=ORANGE, width=5)
+    p = (t * .17) % 1
+    px = 265 + (1000 - 265) * p
+    py = 360 + (260 - 360) * p
+    d.ellipse((px - 9, py - 9, px + 9, py + 9), fill=ORANGE, outline=WHITE, width=2)
+    d.text((170, 460), "PILOT + CONTROLLER", font=F_TINY, fill=NAVY, anchor="ma")
+    d.text((325, 460), "BRIDGE NEARBY", font=F_TINY, fill=NAVY, anchor="ma")
+    d.text((1035, 190), "AIRCRAFT", font=F_TINY, fill=NAVY, anchor="ma")
+
+    # Bottom guidance cards.
+    cards = [
+        (55, "VLOS", "Bridge near the controller is usually enough"),
+        (450, "AUTHORIZED BVLOS", "Preserve command and telemetry line of sight"),
+        (845, "MAST / TRIPOD", "Optional help for a local obstruction"),
+    ]
+    for x, label, copy in cards:
+        round_rect(d, (x, 545, x + 360, 650), 18, NAVY)
+        d.text((x + 20, 566), label, font=F_TINY, fill=ORANGE)
+        draw_wrapped(d, copy, (x + 20, 594), 320, F_SMALL_B, WHITE, 3)
+    add_progress(d, 4, t / duration, dark=False)
+    return im
+
+
+def scene_pairing(t, duration, _photo):
+    im = base_frame(CREAM)
+    d = ImageDraw.Draw(im, "RGBA")
+    add_header(d, 5, "No Bluetooth pairing", dark=False)
+    cx, cy = 310, 385
+    d.ellipse((cx - 132, cy - 132, cx + 132, cy + 132), fill=WHITE, outline="#DDD5CA", width=3)
+    d.text((cx, cy - 15), "Bluetooth", font=F_H2, fill=NAVY, anchor="mm")
+    d.text((cx, cy + 30), "settings", font=F_BODY, fill=NAVY_2, anchor="mm")
+    d.line((cx - 105, cy - 105, cx + 105, cy + 105), fill="#D84D4D", width=14)
+    d.line((cx + 105, cy - 105, cx - 105, cy + 105), fill="#D84D4D", width=14)
+    draw_bridge(d, (710, 390), 1.05, NAVY)
+    draw_tablet(d, (960, 275, 1150, 520), NAVY, WHITE)
+    draw_radio(d, (730, 365), (t * .45) % 1, BLUE, 100)
+    d.line((795, 390, 955, 390), fill="#B5C7D3", width=3)
+    moving_x = 795 + 160 * ((t * .55) % 1)
+    d.ellipse((moving_x - 8, 382, moving_x + 8, 398), fill=ORANGE)
+    d.text((830, 563), "POWER ON", font=F_SMALL_B, fill=ORANGE, anchor="ma")
+    d.text((1060, 563), "OPEN RID2CALTOPO", font=F_SMALL_B, fill=ORANGE, anchor="ma")
+    d.text((800, 623), "The bridge relays automatically.", font=F_H2, fill=INK, anchor="ma")
+    add_progress(d, 5, t / duration, dark=False)
+    return im
+
+
+def scene_verify(t, duration, map_image):
+    im = base_frame()
+    d = ImageDraw.Draw(im, "RGBA")
+    add_header(d, 6, "Verify before flight operations")
+    # Tablet with a real RID2Caltopo map capture.
+    tablet_box = (65, 150, 690, 648)
+    draw_tablet(d, tablet_box, WHITE, WHITE)
+    crop = fit_cover(map_image, (593, 466), zoom=1.0, pan=(.5, .42))
+    crop = crop.resize((593, 466), Image.Resampling.LANCZOS)
+    im.alpha_composite(crop.convert("RGBA"), (81, 166))
+    d = ImageDraw.Draw(im, "RGBA")
+    # Animated track marker to reinforce live updates.
+    p = (t * .08) % 1
+    tx = 250 + 240 * p
+    ty = 430 - 80 * math.sin(p * math.pi)
+    d.line((240, 455, tx, ty), fill=ORANGE, width=6)
+    d.ellipse((tx - 13, ty - 13, tx + 13, ty + 13), fill=ORANGE, outline=WHITE, width=3)
+    checks = ["Monitoring active", "Aircraft appears", "Position and time update", "Incident map receives track"]
+    for i, label in enumerate(checks):
+        yy = 220 + i * 86
+        show = ease((t - .6 - i * .5) / .8)
+        fill = GREEN if show > .5 else "#436075"
+        d.ellipse((770, yy, 814, yy + 44), fill=fill)
+        if show > .5:
+            d.line((782, yy + 23, 792, yy + 33, 804, yy + 12), fill=WHITE, width=4)
+        d.text((840, yy + 22), label, font=F_BODY_B, fill=WHITE, anchor="lm")
+    d.text((790, 590), "Blue LED flashes when an aircraft is detected", font=F_SMALL, fill=MUTED)
+    add_progress(d, 6, t / duration)
+    return im
+
+
+def scene_zones(t, duration, _photo):
+    im = base_frame(CREAM)
+    d = ImageDraw.Draw(im, "RGBA")
+    add_header(d, 7, "Mountain terrain needs multiple stations", dark=False)
+    # Terrain contour lines.
+    for j in range(7):
+        pts = []
+        for x in range(0, W + 1, 30):
+            y = 170 + j * 65 + 18 * math.sin(x / 120 + j * .7)
+            pts.append((x, y))
+        d.line(pts, fill="#DDD7CD", width=2)
+    zones = [(245, 400, "R2C STATION A"), (1035, 400, "R2C STATION B")]
+    for idx, (cx, cy, label) in enumerate(zones):
+        pulse = .5 + .5 * math.sin(t * 2.2 + idx)
+        r = 125 + 14 * pulse
+        d.ellipse((cx - r, cy - r, cx + r, cy + r), fill=alpha_color(BLUE, 20), outline=alpha_color(BLUE, 110), width=4)
+        draw_bridge(d, (cx, cy - 20), .75, NAVY)
+        draw_tablet(d, (cx + 75, cy + 45, cx + 145, cy + 135), NAVY, WHITE)
+        d.text((cx, 565), label, font=F_SMALL_B, fill=NAVY, anchor="ma")
+        d.text((cx, 594), "Bridge + RID2Caltopo", font=F_SMALL, fill=NAVY_2, anchor="ma")
+    # Mountain ridge blocks a single receiver, while tracker networking spans the incident.
+    d.polygon([(425, 515), (570, 250), (675, 420), (760, 285), (875, 515)], fill="#B9B1A4")
+    d.polygon([(520, 342), (570, 250), (615, 325)], fill=WHITE)
+    d.polygon([(720, 345), (760, 285), (805, 350)], fill=WHITE)
+    d.arc((240, 140, 1040, 520), 205, 335, fill=BLUE, width=5)
+    for offset in (0.0, .33, .66):
+        p = (t * .12 + offset) % 1
+        angle = math.radians(205 + 130 * p)
+        cx, cy, rx, ry = 640, 330, 400, 190
+        px, py = cx + rx * math.cos(angle), cy + ry * math.sin(angle)
+        d.ellipse((px - 7, py - 7, px + 7, py + 7), fill=BLUE)
+    round_rect(d, (500, 146, 780, 210), 16, NAVY)
+    d.text((640, 178), "NETWORKED BY r2c-tracker", font=F_SMALL_B, fill=WHITE, anchor="mm")
+    d.text((640, 634), "A mast cannot see through a ridge — position stations around the terrain", font=F_BODY_B, fill=INK, anchor="ma")
+    add_progress(d, 7, t / duration, dark=False)
+    return im
+
+
+def scene_checklist(t, duration, _photo):
+    im = base_frame()
+    d = ImageDraw.Draw(im, "RGBA")
+    add_header(d, 8, "Ready for operations")
+    items = ["Bridge powered", "Antenna vertical", "Useful line of sight", "Aircraft updates live", "Tracker / map verified"]
+    for i, label in enumerate(items):
+        x = 95 + (i % 3) * 390
+        y = 170 + (i // 3) * 145
+        reveal = ease((t - .3 - i * .35) / .65)
+        round_rect(d, (x, y, x + 345, y + 110), 18, NAVY_2, "#35546B", 2)
+        d.ellipse((x + 25, y + 29, x + 77, y + 81), fill=GREEN if reveal > .5 else "#4A6375")
+        if reveal > .5:
+            d.line((x + 38, y + 56, x + 49, y + 67, x + 66, y + 43), fill=WHITE, width=4)
+        draw_wrapped(d, label, (x + 95, y + 31), 220, F_SMALL_B, WHITE, 3)
+    round_rect(d, (95, 493, 1185, 635), 20, (244, 123, 32, 35), ORANGE, 2)
+    d.text((130, 528), "FIELD SAFETY", font=F_SMALL_B, fill=ORANGE)
+    draw_wrapped(d, "Always visually verify that a received track corresponds to the aircraft in the field.",
+                 (130, 566), 985, F_BODY_B, WHITE, 5)
+    add_progress(d, 8, t / duration)
+    return im
+
+
+RENDERERS = [scene_title, scene_purpose, scene_kit, scene_configure, scene_deploy,
+             scene_pairing, scene_verify, scene_zones, scene_checklist]
+
+
+def run(command: list[str]) -> None:
+    subprocess.run(command, check=True)
+
+
+def duration_of(path: Path) -> float:
+    value = subprocess.check_output([
+        "ffprobe", "-v", "error", "-show_entries", "stream=duration",
+        "-of", "default=noprint_wrappers=1:nokey=1", str(path)
+    ], text=True).strip()
+    for line in value.splitlines():
+        if line and line != "N/A":
+            return float(line)
+    # AIFF files from macOS `say` may expose only sample count and sample rate.
+    details = subprocess.check_output([
+        "ffprobe", "-v", "error", "-select_streams", "a:0",
+        "-show_entries", "stream=duration_ts,time_base",
+        "-of", "default=noprint_wrappers=1", str(path)
+    ], text=True)
+    fields = dict(line.split("=", 1) for line in details.splitlines() if "=" in line)
+    duration_ts = float(fields["duration_ts"])
+    num, den = (float(part) for part in fields["time_base"].split("/"))
+    return duration_ts * num / den
+
+
+def make_narration(scene: Scene, audio_path: Path) -> None:
+    run(["say", "-v", "Samantha", "-r", "176", "-o", str(audio_path), scene.narration])
+    if audio_path.stat().st_size < 10_000 or duration_of(audio_path) < 0.5:
+        raise RuntimeError(
+            f"Narration generation produced no usable audio for {scene.slug}; "
+            "run with access to the macOS speech service."
+        )
+
+
+def render_scene(index: int, scene: Scene, duration: float, audio: Path,
+                 bridge_photo: Image.Image, map_image: Image.Image, output: Path) -> None:
+    command = [
+        "ffmpeg", "-y", "-loglevel", "error",
+        "-f", "rawvideo", "-pix_fmt", "rgba", "-s", f"{W}x{H}", "-r", str(FPS), "-i", "-",
+        "-i", str(audio),
+        "-filter_complex", f"[1:a]adelay=550|550,apad=pad_dur={duration:.3f},atrim=0:{duration:.3f},afade=t=out:st={max(0,duration-.45):.3f}:d=0.45[a]",
+        "-map", "0:v", "-map", "[a]", "-c:v", "libx264", "-preset", "medium", "-crf", "18",
+        "-pix_fmt", "yuv420p", "-c:a", "aac", "-b:a", "160k", "-movflags", "+faststart",
+        "-t", f"{duration:.3f}", str(output)
+    ]
+    proc = subprocess.Popen(command, stdin=subprocess.PIPE)
+    frames = int(math.ceil(duration * FPS))
+    renderer = RENDERERS[index]
+    asset = map_image if scene.slug == "verify" else bridge_photo
+    assert proc.stdin is not None
+    for n in range(frames):
+        t = n / FPS
+        frame = renderer(t, duration, asset)
+        opacity = fade_value(t, duration)
+        if opacity < 1:
+            black = Image.new("RGBA", (W, H), NAVY)
+            frame = Image.blend(black, frame, opacity)
+        proc.stdin.write(frame.tobytes())
+    proc.stdin.close()
+    if proc.wait() != 0:
+        raise RuntimeError(f"ffmpeg failed while rendering {scene.slug}")
+
+
+def main() -> None:
+    OUT.mkdir(parents=True, exist_ok=True)
+    narration_dir = OUT / "narration"
+    scenes_dir = OUT / "scenes"
+    narration_dir.mkdir(exist_ok=True)
+    scenes_dir.mkdir(exist_ok=True)
+
+    bridge_photo = Image.open(ASSETS["bridge"]).convert("RGB")
+    map_image = Image.open(ASSETS["map"]).convert("RGB")
+
+    scene_files = []
+    for index, scene in enumerate(SCENES):
+        audio = narration_dir / f"{index:02d}_{scene.slug}.aiff"
+        output = scenes_dir / f"{index:02d}_{scene.slug}.mp4"
+        print(f"Narrating {index + 1}/{len(SCENES)}: {scene.title}", flush=True)
+        make_narration(scene, audio)
+        duration = max(scene.min_duration, duration_of(audio) + 1.5)
+        print(f"Rendering {scene.slug}: {duration:.1f}s", flush=True)
+        render_scene(index, scene, duration, audio, bridge_photo, map_image, output)
+        scene_files.append(output)
+
+    concat = OUT / "concat.txt"
+    concat.write_text("".join(f"file '{path.as_posix()}'\n" for path in scene_files))
+    final = OUT / "dronescout-bridge-setup.mp4"
+    run([
+        "ffmpeg", "-y", "-loglevel", "error", "-f", "concat", "-safe", "0", "-i", str(concat),
+        "-c", "copy", "-movflags", "+faststart", str(final)
+    ])
+    print(final)
+
+
+if __name__ == "__main__":
+    main()
