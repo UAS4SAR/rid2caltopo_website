@@ -48,7 +48,10 @@ from render_video import (  # noqa: E402
     draw_wrapped,
     duration_of,
     ease,
-    scene_cue_window,
+    ADELAY_MS,
+    ensure_narration,
+    NARRATION_DELAY,
+    scene_length,
     fade_value,
     fit_cover,
     round_rect,
@@ -57,6 +60,9 @@ from render_video import (  # noqa: E402
 
 sys.path.insert(0, str(SRC / "_shared"))
 import captions  # noqa: E402
+import pacing  # noqa: E402
+
+RATE = pacing.RATE_AUGUST
 
 
 @dataclass(frozen=True)
@@ -511,29 +517,19 @@ RENDERERS = [
 ]
 
 
-def make_narration(scene: Scene, audio_path: Path) -> None:
-    run(["say", "-v", "Samantha", "-r", "176", "-o", str(audio_path), scene.narration])
-    if audio_path.stat().st_size < 10_000 or duration_of(audio_path) < 0.5:
-        raise RuntimeError(
-            f"Narration generation produced no usable audio for {scene.slug}; "
-            "run with access to the macOS speech service."
-        )
-
-
 def render_scene(
     index: int,
     scene: Scene,
     duration: float,
     audio: Path,
     map_image: Image.Image,
-    output: Path,
-) -> None:
+    output: Path, k: float = 1.0) -> None:
     command = [
         "ffmpeg", "-y", "-loglevel", "error",
         "-f", "rawvideo", "-pix_fmt", "rgba", "-s", f"{W}x{H}", "-r", str(FPS), "-i", "-",
         "-i", str(audio),
         "-filter_complex",
-        f"[1:a]adelay=550|550,apad=pad_dur={duration:.3f},atrim=0:{duration:.3f},"
+        f"[1:a]adelay={ADELAY_MS}|{ADELAY_MS},apad=pad_dur={duration:.3f},atrim=0:{duration:.3f},"
         f"afade=t=out:st={max(0, duration - .45):.3f}:d=0.45[a]",
         "-map", "0:v", "-map", "[a]", "-c:v", "libx264", "-preset", "medium", "-crf", "18",
         "-pix_fmt", "yuv420p", "-c:a", "aac", "-b:a", "160k", "-movflags", "+faststart",
@@ -544,7 +540,7 @@ def render_scene(
     assert proc.stdin is not None
     for frame_number in range(int(math.ceil(duration * FPS))):
         t = frame_number / FPS
-        frame = renderer(t, duration, map_image)
+        frame = renderer(t * k, duration * k, map_image)
         opacity = fade_value(t, duration)
         if opacity < 1:
             frame = Image.blend(Image.new("RGBA", (W, H), NAVY), frame, opacity)
@@ -567,14 +563,13 @@ def main() -> None:
         audio = narration_dir / f"{index:02d}_{scene.slug}.aiff"
         output = scenes_dir / f"{index:02d}_{scene.slug}.mp4"
         print(f"Narrating {index + 1}/{len(SCENES)}: {scene.title}", flush=True)
-        make_narration(scene, audio)
+        timings = ensure_narration(scene, audio)
         audio_seconds = duration_of(audio)
-        duration = max(scene.min_duration, audio_seconds + 1.5)
+        duration = scene_length(scene, audio_seconds)
         print(f"Rendering {scene.slug}: {duration:.1f}s", flush=True)
-        render_scene(index, scene, duration, audio, map_image, output)
+        render_scene(index, scene, duration, audio, map_image, output, k=pacing.animation_scale(scene.min_duration, timings, RATE, duration))
         scene_files.append(output)
-        start, end = scene_cue_window(offset, duration, audio_seconds)
-        cues += captions.scene_cues(start, end, scene.narration, strict=False)
+        cues += captions.timed_cues(offset + NARRATION_DELAY, timings, strict=False)
         offset += duration
     concat = OUT / "concat.txt"
     concat.write_text("".join(f"file '{path.as_posix()}'\n" for path in scene_files))

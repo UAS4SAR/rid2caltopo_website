@@ -27,6 +27,9 @@ sys.modules[SPEC.name] = b
 SPEC.loader.exec_module(b)
 sys.path.insert(0, str(SRC / "_shared"))
 import captions  # noqa: E402
+import pacing  # noqa: E402
+
+RATE = pacing.RATE_AUGUST
 
 W, H, FPS = b.W, b.H, b.FPS
 NAVY, NAVY_2, CREAM = b.NAVY, b.NAVY_2, b.CREAM
@@ -41,79 +44,79 @@ SCENES = [
     b.Scene(
         "title",
         "Configure Team Drones and CalTopo Teams",
-        "This guide shows an organization administrator how to configure team drones and connect R I D Two Cal Topo to a Cal Topo Teams account.",
+        "This guide shows an organization administrator how to configure team drones and connect R I D Two Cal Topo to a Cal Topo Teams account. | The steps happen in three places: the Cal Topo website, the R I D Two Cal Topo app, and your organization's administration site.",
         10.0,
     ),
     b.Scene(
         "overview",
         "Two parts of one setup",
-        "First, identify each team drone with its exact Remote I D, pilot callsign, and model, and choose how drones are claimed. Second, connect an authorized Cal Topo Teams service account, add its tracking Connect Key, and choose the incident map. Together, these settings turn anonymous broadcasts into useful operational tracks and shared locations. Personal Cal Topo sign-in is covered in a separate tutorial; Teams credentials remain the organization option.",
+        "There are two parts to this setup. | First, identify each team drone with its exact Remote I D, pilot callsign, and model, and choose how drones are claimed. | Second, connect an authorized Cal Topo Teams service account, add its tracking Connect Key, and choose the incident map. || Together, these settings turn anonymous broadcasts into useful operational tracks and shared locations. | Personal Cal Topo sign-in is covered in a separate tutorial. Teams credentials remain the organization option.",
         21.0,
     ),
     b.Scene(
         "service_account",
         "Create the API service account",
-        "A Cal Topo Team administrator starts in Team Admin and Details. Create a service account with at least Update permission for the team maps R I D Two Cal Topo will use. Record the team I D, credential I D, and one-time credential secret. These three values authorize map browsing and track updates, but they do not create Shared Locations.",
+        "First, on the Cal Topo website, sign in as a Cal Topo Team administrator. || Open Team Admin, then Details. | Create a service account with at least Update permission for the team maps R I D Two Cal Topo will use. | Record the team I D, the credential I D, and the one-time credential secret. | These three values authorize map browsing and track updates, but they do not create Shared Locations.",
         30.0,
     ),
     b.Scene(
         "connect_key",
         "Create the Connect Key",
-        "Next, the Cal Topo Team administrator opens Trackable Devices. In the Access U R Ls section, select Create New Access U R L. Cal Topo displays a default Connect Key. Keep that unique default unless the team has a specific reason to change it, then select Create. The new key now appears in the Connect Key list. Select its information icon to view the Access U R L Details and the custom-system reporting address.",
+        "Still on the Cal Topo website, the Team administrator now opens Trackable Devices. || In the Access U R Ls section, select Create New Access U R L. | Cal Topo displays a default Connect Key. Keep that unique default unless the team has a specific reason to change it, then select Create. | The new key now appears in the Connect Key list. | Select its information icon to view the Access U R L Details and the custom-system reporting address.",
         39.0,
     ),
     b.Scene(
         "protect_secret",
         "Protect the team configuration",
-        "The credential secret appears only once when the Cal Topo service account is created. Copy it immediately and store the complete team configuration in your organization's approved password manager. Treat both the credential secret and Connect Key as sensitive integration values. The Connect Key is separate from the service-account tuple and does not replace it.",
+        "Before leaving the Cal Topo website, protect what you just created. | The credential secret appears only once, when the service account is created. | Copy it immediately and store the complete team configuration in your organization's approved password manager. | Treat both the credential secret and the Connect Key as sensitive integration values. | The Connect Key is separate from the service-account tuple and does not replace it.",
         24.0,
     ),
     b.Scene(
         "open_settings",
         "Open organization settings",
-        "Open Settings from the main menu in your R I D Two Cal Topo app. Under Administration, open R I D Map Entries; on Android the button reads View or Edit R I D Map Entries. Settings use Save and Cancel: changes apply only when you save, and Cancel discards your edits.",
+        "Now switch to the R I D Two Cal Topo app on your phone or tablet. || From the main menu, open Settings. | Under Administration, open R I D Map Entries. On Android, the button reads View or Edit R I D Map Entries. | Settings use Save and Cancel. Changes apply only when you save, and Cancel discards your edits.",
         15.0,
     ),
     b.Scene(
         "team_drones",
         "Add the team drones",
-        "Add each team drone. Enter its exact Remote I D, the pilot callsign, and the drone model; the owner name is optional. The drone designator is created automatically from the callsign and model, and the organization designator is stored once and applied to every entry. For an organization device, saving requires an account with the config administrator role, so refresh access if the app reports read-only. Select Save, or Cancel to discard. This callsign is filled in for the pilot when they choose Mine or Not Mine.",
+        "In R I D Map Entries, add each team drone. || Enter its exact Remote I D, the pilot callsign, and the drone model. The owner name is optional. | The drone designator is created automatically from the callsign and model, and the organization designator is stored once and applied to every entry. | For an organization device, saving requires an account with the config administrator role, so refresh access if the app reports read-only. || Select Save, or Cancel to discard. | This callsign is filled in for the pilot when they choose Mine or Not Mine.",
         27.0,
     ),
     b.Scene(
         "ownership",
         "Set Drone Ownership",
-        "Next, under Organization and operational defaults, set Drone Ownership. It decides which detected drones prompt the pilot to claim them. Choose All detected drones, Drones streaming to this device, or Drones streaming to this device within the same incident. The choice is saved on the device and takes effect immediately. For an organization device, a config administrator then distributes it from System Admin, as described at the end of this guide.",
+        "Next, still in Settings, find Organization and operational defaults, and set Drone Ownership. || It decides which detected drones prompt the pilot to claim them. | Choose All detected drones, Drones streaming to this device, or Drones streaming to this device within the same incident. | The choice is saved on the device and takes effect immediately. | For an organization device, a config administrator then distributes it from System Admin, as described at the end of this guide.",
         34.0,
     ),
     b.Scene(
         "credentials",
         "Enter the CalTopo connection settings",
-        "Scroll to Cal Topo Teams Account. Enter the team I D, credential I D, credential secret, and the exact Connect Key from Cal Topo's Connect Key list. Copy only the key itself, without FLEET, a device I D, or the surrounding Access U R L. R I D Two Cal Topo places this key in each position-report address so Cal Topo associates the drone with the team's Shared Locations. Leave the normal domain as cal topo dot com, then select Save at the bottom of Settings.",
+        "Now, scroll to Cal Topo Teams Account in Settings. || Enter the team I D, credential I D, credential secret, and the exact Connect Key from the Connect Key list on the Cal Topo website. | Copy only the key itself, without FLEET, a device I D, or the surrounding Access U R L. | R I D Two Cal Topo places this key in each position-report address, so Cal Topo associates the drone with the team's Shared Locations. | Leave the normal domain as cal topo dot com, then select Save at the bottom of Settings.",
         35.0,
     ),
     b.Scene(
         "select_map",
         "Select the incident map",
-        "Now choose the incident. Open the Incident setting, choose Connect to a map, and pick your organization's Teams credentials. If the team map browser loads, the service-account tuple was entered correctly. Browse the maps available to the service account and select one of your team's maps. Confirm that the chosen map name is displayed. The Connect Key is verified separately by the live position test.",
+        "Now choose the incident, in R I D Two Cal Topo. || Open the Incident setting, choose Connect to a map, and pick your organization's Teams credentials. | If the team map browser loads, the service-account tuple was entered correctly. | Browse the maps available to the service account and select one of your team's maps. | Confirm that the chosen map name is displayed. | The Connect Key is verified separately, by the live position test.",
         25.0,
     ),
     b.Scene(
         "verify",
         "Verify with a known drone",
-        "Before a mission, enable the Shared Locations layer on the Cal Topo map and power on a known team drone in a safe test area. Confirm that R I D Two Cal Topo shows the expected callsign and model, the position and timestamp continue updating, a shared location appears through the Connect Key, and a test track reaches the correct incident map and track folder. Confirm the drone as Mine when the app asks. If any identity is wrong, stop and correct the mapping before operations.",
+        "Before a mission, test the whole setup. || First, on the Cal Topo website, enable the Shared Locations layer on the map. | Then power on a known team drone in a safe test area. || In R I D Two Cal Topo, confirm that the expected callsign and model appear, and that the position and timestamp continue updating. | On the Cal Topo map, confirm that a shared location appears through the Connect Key, and that a test track reaches the correct incident map and track folder. | Confirm the drone as Mine when the app asks. | If any identity is wrong, stop and correct the mapping before operations.",
         35.0,
     ),
     b.Scene(
         "ready",
         "Configuration complete",
-        "Your setup is ready when the team drones are identified, the credential secret is protected, the Connect Key produces a shared location, the correct incident map is selected, and a known-drone test has passed. Recheck the selected map at the start of every operational period.",
+        "Your setup is ready when the team drones are identified, the credential secret is protected, the Connect Key produces a shared location, the correct incident map is selected, and a known-drone test has passed. || Recheck the selected map at the start of every operational period.",
         22.0,
     ),
     b.Scene(
         "share",
         "Make the configuration available to your team",
-        "To put this configuration on the rest of the team, a config administrator signs in to the organization administration site, opens Organization Configuration, and pulls the verified Cal Topo credentials and drone list from a connected R I D Two Cal Topo device. Review what changed, including added, removed, and changed drones and the Drone Ownership setting, then approve and publish it. New devices join with the organization's enrollment Q R code, scanned on each device with Import Config in the main menu. Share that code only through your approved secure channel, and enable a secure screen lock on every authorized phone or tablet.",
+        "Finally, put this configuration on the rest of the team. || On your organization's administration site, a config administrator signs in and opens Organization Configuration. | The administrator pulls the verified Cal Topo credentials and drone list from a connected R I D Two Cal Topo device. | Review what changed, including added, removed, and changed drones and the Drone Ownership setting, then approve and publish it. || New devices join with the organization's enrollment Q R code, scanned on each device with Import Config in the main menu. | Share that code only through your approved secure channel, and enable a secure screen lock on every authorized phone or tablet.",
         34.0,
     ),
 ]
@@ -535,14 +538,16 @@ RENDERERS = [
     scene_verify, scene_ready, scene_share,
 ]
 
+ADELAY = b.ADELAY_MS
+
 
 def render_scene(index: int, scene: b.Scene, duration: float, audio: Path,
-                 map_image: Image.Image, output: Path) -> None:
+                 map_image: Image.Image, output: Path, k: float = 1.0) -> None:
     command = [
         "ffmpeg", "-y", "-loglevel", "error",
         "-f", "rawvideo", "-pix_fmt", "rgba", "-s", f"{W}x{H}", "-r", str(FPS), "-i", "-",
         "-i", str(audio),
-        "-filter_complex", f"[1:a]adelay=550|550,apad=pad_dur={duration:.3f},atrim=0:{duration:.3f},afade=t=out:st={max(0,duration-.45):.3f}:d=0.45[a]",
+        "-filter_complex", f"[1:a]adelay={ADELAY}|{ADELAY},apad=pad_dur={duration:.3f},atrim=0:{duration:.3f},afade=t=out:st={max(0,duration-.45):.3f}:d=0.45[a]",
         "-map", "0:v", "-map", "[a]", "-c:v", "libx264", "-preset", "medium", "-crf", "18",
         "-pix_fmt", "yuv420p", "-c:a", "aac", "-b:a", "160k", "-movflags", "+faststart",
         "-t", f"{duration:.3f}", str(output),
@@ -554,7 +559,7 @@ def render_scene(index: int, scene: b.Scene, duration: float, audio: Path,
         raise RuntimeError("Unable to open ffmpeg input")
     for n in range(frames):
         t = n / FPS
-        frame = renderer(t, duration, map_image)
+        frame = renderer(t * k, duration * k, map_image)
         opacity = b.fade_value(t, duration)
         if opacity < 1:
             frame = Image.blend(Image.new("RGBA", (W, H), NAVY), frame, opacity)
@@ -579,14 +584,13 @@ def main() -> None:
         audio = narration_dir / f"{index:02d}_{scene.slug}.aiff"
         video = scenes_dir / f"{index:02d}_{scene.slug}.mp4"
         print(f"Narrating {index + 1}/{len(SCENES)}: {scene.title}", flush=True)
-        b.ensure_narration(scene, audio)
+        timings = b.ensure_narration(scene, audio)
         audio_seconds = b.duration_of(audio)
-        duration = max(scene.min_duration, audio_seconds + 1.5)
+        duration = b.scene_length(scene, audio_seconds)
         print(f"Rendering {scene.slug}: {duration:.1f}s", flush=True)
-        render_scene(index, scene, duration, audio, map_image, video)
+        render_scene(index, scene, duration, audio, map_image, video, k=pacing.animation_scale(scene.min_duration, timings, RATE, duration))
         outputs.append(video)
-        start, end = b.scene_cue_window(offset, duration, audio_seconds)
-        cues += captions.scene_cues(start, end, scene.narration)
+        cues += captions.timed_cues(offset + b.NARRATION_DELAY, timings)
         offset += duration
 
     concat = OUT / "concat.txt"

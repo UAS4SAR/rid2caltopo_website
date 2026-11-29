@@ -42,6 +42,7 @@ _PHRASES = [
 # Applied after the spelled-out letters are joined.
 _POST = [
     (r"\bDJI Pilot Two\b", "DJI Pilot 2"),
+    (r"\bPilot Two\b", "Pilot 2"),
     (r"\bX ten\b", "X10"),
     (r"\bLyve View\b", "Live View"),
 ]
@@ -59,6 +60,7 @@ _FORBIDDEN = [
 def display_text(speech: str) -> str:
     """Narration text -> caption/transcript text."""
     text = " ".join(speech.split())
+    text = re.sub(r"\s*\|\|?\s*", " ", text)  # pacing markers (see pacing.py)
     for pattern, repl in _PHRASES:
         text = re.sub(pattern, repl, text)
     text = _LETTERS.sub(lambda m: m.group(0).replace(" ", ""), text)
@@ -115,6 +117,26 @@ def scene_cues(start: float, end: float, speech: str, strict: bool = True) -> li
         span = (end - start) * len(piece) / total
         cues.append((t, t + span, piece))
         t += span
+    return cues
+
+
+def timed_cues(base: float, timings: list[tuple[float, float, str]], strict: bool = True) -> list[tuple[float, float, str]]:
+    """Cues from per-sentence timings (seconds from the start of the scene's audio).
+
+    `base` is the video time at which that audio starts. Each sentence gets its own cue(s);
+    a sentence longer than one caption is split at commas in proportion to its length.
+    """
+    cues = []
+    for start, end, sentence in timings:
+        text = display_text(sentence)
+        check_display_text(text, strict=strict)
+        pieces = chunks(text)
+        total = sum(len(p) for p in pieces) or 1
+        t = base + start
+        for piece in pieces:
+            span = (end - start) * len(piece) / total
+            cues.append((t, t + span, piece))
+            t += span
     return cues
 
 

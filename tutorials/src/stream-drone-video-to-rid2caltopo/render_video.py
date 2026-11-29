@@ -27,6 +27,9 @@ sys.modules[SPEC.name] = b
 SPEC.loader.exec_module(b)
 sys.path.insert(0, str(SRC / "_shared"))
 import captions  # noqa: E402
+import pacing  # noqa: E402
+
+RATE = pacing.RATE_AUGUST
 
 W, H, FPS = b.W, b.H, b.FPS
 NAVY, NAVY_2, CREAM = b.NAVY, b.NAVY_2, b.CREAM
@@ -41,79 +44,79 @@ SCENES = [
     b.Scene(
         "title",
         "Stream Drone Video to RID2Caltopo",
-        "This guide shows how to stream real-time drone video to an R I D Two Cal Topo device, match it to the drone's position, review it with a squinter, and capture picture waypoints for the Cal Topo incident map.",
+        "This guide shows how to stream real-time drone video to an R I D Two Cal Topo device, pair it with the drone's position, review it with a squinter, and capture picture waypoints for the Cal Topo incident map.",
         11.0,
     ),
     b.Scene(
         "purpose",
         "Give the squinter a better view",
-        "The pilot keeps flying from the controller while a squinter follows the real-time camera on a larger phone or tablet. The squinter reviews the video stream in real time, watches for clues, and coordinates clue placement and reporting with Incident Command, or I C. This keeps the pilot's controller display free for flying.",
+        "The pilot keeps flying from the remote controller. | Meanwhile, a squinter follows the real-time camera on a larger phone or tablet running R I D Two Cal Topo. || The squinter reviews the video stream in real time and watches for clues. | The squinter also coordinates clue placement and reporting with Incident Command, or I C. | This keeps the pilot's controller display free for flying.",
         22.0,
     ),
     b.Scene(
         "network",
         "Put both devices on one network",
-        "Connect the drone controller and the R I D Two Cal Topo device to the same local Wi-Fi network. The controller must be able to reach the tablet's displayed address. Avoid guest networks or access points that isolate connected devices. Keep the network local and operationally controlled.",
+        "First, set up the network. This involves two devices: the drone controller, and the device running R I D Two Cal Topo. || Connect the drone controller and the R I D Two Cal Topo device to the same local Wi-Fi network. | The controller must be able to reach the address that R I D Two Cal Topo displays. | Avoid guest networks or access points that isolate connected devices. | Keep the network local and operationally controlled.",
         24.0,
     ),
     b.Scene(
         "live_view",
         "Find the RTMP address",
-        "Open R I D Two Cal Topo. The map and video share one workspace. Until a stream arrives, the video pane shows Controller R T M P setup, with this device's Wi-Fi address and, when connected by cable, its Ethernet address. Use the address for the network that connects this device and the controller. Tapping the placeholder at the end of the address lists the designators of your registered drones.",
+        "Next, switch to the R I D Two Cal Topo device. | Open R I D Two Cal Topo. The map and video share one workspace. || Until a stream arrives, the video pane shows Controller R T M P setup. | It lists this device's Wi-Fi address and, when connected by cable, its Ethernet address. | Use the address for the network that connects this device and the controller. | Tapping the placeholder at the end of the address lists the designators of your registered drones.",
         26.0,
     ),
     b.Scene(
         "designator",
         "Append the drone designator",
-        "The address ends with a placeholder. Replace it with the exact drone designator for this drone, shown for each entry in the team drone setup. For example, the designator one S A R seven min four p becomes the final part of the R T M P address. Spelling matters, although matching is not case sensitive.",
+        "The address ends with a placeholder. | Replace the placeholder with the exact drone designator for this drone. | You can find the designator for each drone in your team drone setup. | For example, the designator one S A R seven min four p becomes the final part of the R T M P address. | Spelling matters, although matching is not case sensitive.",
         26.0,
     ),
     b.Scene(
         "controller",
         "Enter the address in the controller",
-        "In the drone controller, open its video streaming or custom R T M P settings. Menu names vary by manufacturer. Enter the complete address from R I D Two Cal Topo, including the drone designator at the end. Start the controller's video stream after the drone and tablet are ready.",
+        "Now switch to the drone controller. || In the drone controller, open its video streaming or custom R T M P settings. | Menu names vary by manufacturer. | Enter the complete address from R I D Two Cal Topo, including the drone designator at the end. || Start the controller's video stream after the drone and the R I D Two Cal Topo device are ready.",
         25.0,
     ),
     b.Scene(
         "binding",
         "Video and position meet",
-        "Position can come from two places. For D J I Enterprise drones running the D J I Pilot Two app, the app takes the drone's position from the video stream. For other drones, R I D Two Cal Topo uses the drone's Remote I D broadcast, received through a bridge. The designator matches that broadcast to the configured team drone, so position, heading, altitude, and identity land on the correct video tile.",
+        "Now let's see where the drone's position comes from. || There are two sources. | For D J I Enterprise drones running the D J I Pilot Two app, R I D Two Cal Topo takes the drone's position from the video stream itself. | For other drones, R I D Two Cal Topo uses the drone's Remote I D broadcast, received through a bridge. | The designator matches the stream to the configured team drone, so position, heading, altitude, and identity land on the correct video tile.",
         30.0,
     ),
     b.Scene(
         "verify",
         "Verify the paired live stream",
-        "Confirm that the video tile turns healthy, shows the expected drone label, and displays updating position. If the designator does not match, the app offers to pair the stream. Choose Save mapping to keep the pairing for future streams, or Pair for this session to use it only now. Correcting the controller address is preferred, because the configured designator then works on every authorized team device.",
+        "Now check the result on the R I D Two Cal Topo device. || Confirm that the video tile turns healthy, shows the expected drone label, and displays updating position. | If the designator does not match, the app offers to pair the stream. | Choose Save mapping to keep the pairing for future streams, or Pair for this session to use it only now. | Correcting the controller address is preferred, because the configured designator then works on every authorized team device.",
         30.0,
     ),
     b.Scene(
         "recording",
         "Check the recording marker",
-        "Every live video view shows whether it is being recorded, including the small picture-in-picture over the map. A red R E C marker means the stream is being recorded. An amber Not Recording marker means it is not, and the app speaks the warning, Video not recording, when a stream connects without being recorded. A prompt titled Video is not being recorded explains why. If Capture Streams is off, choose Turn on, or tap the amber marker, to start recording. Not now leaves capture off, and the marker stays amber.",
+        "Next, check that the video is being recorded. || Every live video view shows whether it is being recorded, including the small picture-in-picture over the map. | A red R E C marker means the stream is being recorded. | An amber Not Recording marker means it is not. | When a stream connects without being recorded, the app also speaks a warning: Video not recording. || A prompt titled Video is not being recorded explains why. | If Capture Streams is off, choose Turn on, or tap the amber marker, to start recording. | Not now leaves capture off, and the marker stays amber.",
         36.0,
     ),
     b.Scene(
         "mine",
         "Confirm the drone: Mine or Not Mine",
-        "When the drone appears, the pilot confirms it. Enter the pilot callsign, which is required; the callsign from the team drone entry is filled in when it is known. Until a callsign is entered, the panel shows Pilot callsign required and the drone cannot be confirmed. Then choose Mine or Not Mine. Both buttons sit at the top of the panel. Mine confirms the flight as yours so its track can publish to the selected incident map. Not Mine leaves it unconfirmed.",
+        "When the drone appears, the pilot confirms it in R I D Two Cal Topo. || First, enter the pilot callsign. The callsign is required. | If the team drone entry includes a callsign, the app fills it in. | Until a callsign is entered, the panel shows Pilot callsign required, and the drone cannot be confirmed. || Then choose Mine or Not Mine. Both buttons sit at the top of the panel. | Mine confirms the flight as yours, so its track can publish to the selected incident map. | Not Mine leaves it unconfirmed.",
         34.0,
     ),
     b.Scene(
         "squinter",
         "Work from video and map together",
-        "The squinter can use the split video and map view, focus one stream, or enter full screen for a larger image. The incident map also shows search assignments, so the squinter can see where the drone is relative to its assignment. The pilot remains responsible for flight safety and control. The squinter reviews the video stream in real time, communicates observations, and coordinates clue placement and reporting with Incident Command, without distracting the pilot during critical maneuvers.",
+        "Now, the squinter's view. || The squinter can use the split video and map view, focus one stream, or enter full screen for a larger image. | The incident map also shows search assignments, so the squinter can see where the drone is relative to its assignment. || The pilot remains responsible for flight safety and control. | The squinter reviews the video stream in real time, communicates observations, and coordinates clue placement and reporting with Incident Command. | The squinter does this without distracting the pilot during critical maneuvers.",
         34.0,
     ),
     b.Scene(
         "clue",
         "Create a picture waypoint",
-        "To capture a clue, select the camera button on the video. A double tap no longer captures a clue; when a B T R X panel is connected, double tapping the video opens it. In Submit Clue, enter a useful title and description. R I D Two Cal Topo combines the frame with the drone's position, heading, altitude, and gimbal pitch to estimate the clue location. When the video includes gimbal pitch the app uses it; otherwise enter the pitch as a number. Select Submit to send the picture waypoint to the Incident Map, or Mark Local Only to save it on this device without uploading it. Submitted clues are saved on the device first and retried if the connection drops.",
+        "Now, capture a clue from the video, on the R I D Two Cal Topo device. || Tap the camera button on the video to capture the current frame. || In Submit Clue, enter a useful title and description. | R I D Two Cal Topo combines the frame with the drone's position, heading, altitude, and gimbal pitch to estimate the clue location. | When the video includes gimbal pitch, the app uses it. Otherwise, enter the pitch as a number. || Select Submit to send the picture waypoint to the incident map, or Mark Local Only to save it on this device without uploading it. | Submitted clues are saved on the device first, and retried if the connection drops.",
         46.0,
     ),
     b.Scene(
         "ready",
         "Ready for a squinter-assisted flight",
-        "Before launch, verify the shared network, the exact R T M P address, the drone designator, streaming video, the position source, the recording marker, and the selected Cal Topo incident map. Test one picture waypoint in a safe area so the pilot and squinter both understand the workflow before an operational search.",
+        "Before launch, verify each item on this checklist. | The shared network, the exact R T M P address, the drone designator, streaming video, the position source, the recording marker, and the selected Cal Topo incident map. || Test one picture waypoint in a safe area, so the pilot and squinter both understand the workflow before an operational search.",
         25.0,
     ),
 ]
@@ -553,14 +556,16 @@ RENDERERS = [
     scene_squinter, scene_clue, scene_ready,
 ]
 
+ADELAY = b.ADELAY_MS
+
 
 def render_scene(index: int, scene: b.Scene, duration: float, audio: Path,
-                 map_image: Image.Image, output: Path) -> None:
+                 map_image: Image.Image, output: Path, k: float = 1.0) -> None:
     command = [
         "ffmpeg", "-y", "-loglevel", "error",
         "-f", "rawvideo", "-pix_fmt", "rgba", "-s", f"{W}x{H}", "-r", str(FPS), "-i", "-",
         "-i", str(audio),
-        "-filter_complex", f"[1:a]adelay=550|550,apad=pad_dur={duration:.3f},atrim=0:{duration:.3f},afade=t=out:st={max(0, duration - .45):.3f}:d=0.45[a]",
+        "-filter_complex", f"[1:a]adelay={ADELAY}|{ADELAY},apad=pad_dur={duration:.3f},atrim=0:{duration:.3f},afade=t=out:st={max(0, duration - .45):.3f}:d=0.45[a]",
         "-map", "0:v", "-map", "[a]", "-c:v", "libx264", "-preset", "medium", "-crf", "18",
         "-pix_fmt", "yuv420p", "-c:a", "aac", "-b:a", "160k", "-movflags", "+faststart",
         "-t", f"{duration:.3f}", str(output),
@@ -572,7 +577,7 @@ def render_scene(index: int, scene: b.Scene, duration: float, audio: Path,
         raise RuntimeError("Unable to open ffmpeg input")
     for n in range(frames):
         t = n / FPS
-        frame = renderer(t, duration, map_image)
+        frame = renderer(t * k, duration * k, map_image)
         opacity = b.fade_value(t, duration)
         if opacity < 1:
             frame = Image.blend(Image.new("RGBA", (W, H), NAVY), frame, opacity)
@@ -597,14 +602,13 @@ def main() -> None:
         audio = narration_dir / f"{index:02d}_{scene.slug}.aiff"
         video = scenes_dir / f"{index:02d}_{scene.slug}.mp4"
         print(f"Narrating {index + 1}/{len(SCENES)}: {scene.title}", flush=True)
-        b.ensure_narration(scene, audio)
+        timings = b.ensure_narration(scene, audio)
         audio_seconds = b.duration_of(audio)
-        duration = max(scene.min_duration, audio_seconds + 1.5)
+        duration = b.scene_length(scene, audio_seconds)
         print(f"Rendering {scene.slug}: {duration:.1f}s", flush=True)
-        render_scene(index, scene, duration, audio, map_image, video)
+        render_scene(index, scene, duration, audio, map_image, video, k=pacing.animation_scale(scene.min_duration, timings, RATE, duration))
         outputs.append(video)
-        start, end = b.scene_cue_window(offset, duration, audio_seconds)
-        cues += captions.scene_cues(start, end, scene.narration)
+        cues += captions.timed_cues(offset + b.NARRATION_DELAY, timings)
         offset += duration
 
     concat = OUT / "concat.txt"
