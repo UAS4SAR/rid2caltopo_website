@@ -20,6 +20,8 @@ BUILD_ROOT = Path(os.environ.get("TUTORIAL_BUILD_DIR", SRC.parent / "build"))
 OUT = BUILD_ROOT / "dronescout-bridge-setup"  # rendered output; ignored by git
 sys.path.insert(0, str(SRC / "_shared"))
 import captions  # noqa: E402
+import pacing  # noqa: E402
+import speech  # noqa: E402
 ASSETS = {
     "bridge": ASSET_DIR / "DronescoutBridge.jpg",
     "map": ASSET_DIR / "rid2caltopo-live-map.png",
@@ -88,61 +90,67 @@ SCENES = [
     Scene(
         "title",
         "DroneScout Bridge Setup",
-        "This is a quick field guide to setting up a DroneScout Bridge with R I D Two Cal Topo.",
+        "This is a quick field guide to setting up a DroneScout Bridge with R I D Two Cal Topo. | It covers choosing a bridge, what to bring, setting it up, placing it, and checking that it works.",
         8.0,
     ),
     Scene(
         "purpose",
         "Why use the bridge?",
-        "The bridge receives Remote I D broadcasts that a phone or tablet may not reliably receive on its own. It then relays those observations over Bluetooth, so R I D Two Cal Topo can display and record the drone.",
+        "The bridge receives Remote I D broadcasts that a phone or tablet may not reliably receive on its own. | It then relays those observations over Bluetooth, so R I D Two Cal Topo can display and record the drone. | In short, the drone broadcasts, the bridge listens, and the R I D Two Cal Topo app on your tablet or phone shows the result.",
         18.0,
     ),
     Scene(
         "receivers",
         "Choose the right receiver",
-        "Two bridges are available. The D S one hundred receives Bluetooth and two point four gigahertz Wi-Fi Beacon and Wi-Fi N A N broadcasts, and suits most drones. For the Skydio X ten, or any drone that broadcasts Remote I D over Wi-Fi N A N at five or five point eight gigahertz, you need the D S one ten. Of the two, only the D S one ten can receive those higher frequencies. A bridge is not required for D J I Enterprise drones running the D J I Pilot Two app. Stream the controller's video to R I D Two Cal Topo, and the app takes the drone's position from the video stream.",
+        "Two bridges are available. | The D S one hundred receives Bluetooth and two point four gigahertz Wi-Fi Beacon and Wi-Fi N A N broadcasts, and suits most drones. | For the Skydio X ten, or any drone that broadcasts Remote I D over Wi-Fi N A N at five or five point eight gigahertz, you need the D S one ten. Only the D S one ten can receive those higher frequencies. || Some drones do not need a bridge at all. The next section covers D J I Enterprise drones.",
         32.0,
+    ),
+    Scene(
+        "dji",
+        "DJI Enterprise: no bridge needed",
+        "Here is a case where you do not need a bridge. || D J I Enterprise drones are flown with the D J I Pilot Two app on the remote controller. | When Pilot Two streams video to R I D Two Cal Topo using R T M P, it also embeds the drone's position and camera information in that stream, interleaved with the video frames. || R I D Two Cal Topo reads the position from the video stream, so a bridge is not required for these drones. | You still enter the R I D Two Cal Topo R T M P address in Pilot Two, with the drone designator at the end. The stream tutorial shows how. || R I D Two Cal Topo uses the position from the stream while fresh samples keep arriving. | If the stream does not provide a usable position, it falls back to Remote I D, which may need a bridge.",
+        40.0,
     ),
     Scene(
         "kit",
         "What to bring",
-        "For a typical field deployment, bring a D S one hundred or D S one ten bridge and antenna, a U S B C cable, a charged battery bank, a phone or tablet running R I D Two Cal Topo, and a known Remote I D drone for the preflight check.",
+        "Before you leave for the field, gather your equipment. | For a typical field deployment, bring a D S one hundred or D S one ten bridge and antenna, a U S B C cable, a charged battery bank, a phone or tablet running R I D Two Cal Topo, and a known Remote I D drone for the preflight check.",
         18.0,
     ),
     Scene(
         "configure",
         "One-time preparation",
-        "Before field use, check for current firmware and confirm wireless relay mode. Our R I D Two Cal Topo field profile uses WLAN reception, balanced scanning, U S channels one through eleven, inserted Self I D, and relay ping on. Relay ping lets R I D Two Cal Topo confirm that the bridge is powered before flight. Save the settings and return the bridge to normal operation. These settings are shown on a D S one hundred. For a D S one ten, check its own configuration page for the matching options.",
+        "This step happens on the bridge itself, not in R I D Two Cal Topo, and you only need to do it once before field use. | Power the bridge, then use a phone or laptop to join the bridge's configuration Wi-Fi network and open its configuration page in a web browser. || Check for current firmware, and confirm wireless relay mode. | Our R I D Two Cal Topo field profile uses W L A N reception, balanced scanning, U S channels one through eleven, inserted Self I D, and relay ping on. | Relay ping lets R I D Two Cal Topo confirm that the bridge is powered before flight. || Save the settings and return the bridge to normal operation. | These settings are shown on a D S one hundred. For a D S one ten, check its own configuration page for the matching options.",
         30.0,
     ),
     Scene(
         "deploy",
         "Follow the pilot's radio path",
-        "Line of sight matters more than a mast. Part one oh seven pilots normally keep the drone in visual line of sight, so placing the bridge near the controller is usually enough. In authorized beyond visual line of sight operations, the controller still needs a reliable command and telemetry path, even when the drone may operate up to a mile away. Use a mast or tripod only when a little elevation helps clear a local obstruction.",
+        "Next, think about where to put the bridge. || Line of sight matters more than a mast. | Part one oh seven pilots normally keep the drone in visual line of sight, so placing the bridge near the controller is usually enough. | In authorized beyond visual line of sight operations, the controller still needs a reliable command and telemetry path, even when the drone may operate up to a mile away. | Use a mast or tripod only when a little elevation helps clear a local obstruction.",
         31.0,
     ),
     Scene(
         "pairing",
         "No Bluetooth pairing",
-        "Do not pair the bridge in the tablet's Bluetooth settings. Just power the bridge and open R I D Two Cal Topo. In wireless relay mode, the bridge automatically rebroadcasts observations in a format the app can receive. Keep the app device within about ten meters of its bridge.",
+        "Now connect the bridge to your device. || Do not pair the bridge in the tablet's Bluetooth settings. | Just power the bridge and open R I D Two Cal Topo. | In wireless relay mode, the bridge automatically rebroadcasts observations in a format the app can receive. | Keep the device that runs R I D Two Cal Topo within about ten meters of its bridge.",
         17.0,
     ),
     Scene(
         "verify",
         "Verify before flight operations",
-        "Confirm that Remote I D monitoring is active. Launch a known Remote I D drone safely. The bridge light should flash when it detects a drone. In R I D Two Cal Topo, open the main menu and choose the reception panel. Confirm that the drone appears, that the bridge signal meter shows reception, that its position and timestamp keep updating, and, when configured, that its track reaches the incident map.",
+        "Now test the setup in the field. | Launch a known Remote I D drone safely. | The bridge light should flash when it detects a drone. || Then, in R I D Two Cal Topo on your tablet or phone, open the main menu and choose the reception panel. | Confirm that Remote I D monitoring is active, that the drone appears, and that the bridge signal meter shows reception. | Also confirm that the drone's position and timestamp keep updating. | When the team is connected to a map, confirm that the track reaches the incident map.",
         30.0,
     ),
     Scene(
         "zones",
-        "Multiple receiver zones",
-        "A taller mast cannot see through a mountain ridge. For rough or mountainous terrain, deploy multiple R Two C stations where each station has a bridge and the R I D Two Cal Topo app. Network the stations through R Two C Tracker so observations can be coordinated across the incident. Place each station where it has a useful radio view of its assigned flight area.",
+        "Mountain terrain needs multiple stations",
+        "A taller mast cannot see through a mountain ridge. | For rough or mountainous terrain, deploy multiple R Two C stations, where each station has a bridge and the R I D Two Cal Topo app. | Network the stations through R Two C Tracker so observations can be coordinated across the incident. | Place each station where it has a useful radio view of its assigned flight area.",
         28.0,
     ),
     Scene(
         "checklist",
         "Ready for operations",
-        "Before operations begin, confirm power, the antenna is vertical, useful line of sight, scanner status, live drone updates, and tracker or map publishing. R I D Two Cal Topo supports situational awareness, but always visually verify that a received track corresponds to the drone in the field.",
+        "Before operations begin, confirm each item on this checklist. | Power, the antenna is vertical, useful line of sight, scanner status, live drone updates, and tracker or map publishing. || R I D Two Cal Topo supports situational awareness, but always visually verify that a received track corresponds to the drone in the field.",
         20.0,
     ),
 ]
@@ -321,17 +329,91 @@ def scene_receivers(t, duration, _photo):
             d.line((x + 40, yy + 15, x + 46, yy + 22, x + 55, yy + 8), fill=WHITE, width=3)
             d.text((x + 82, yy + 15), line, font=F_BODY_B, fill=WHITE, anchor="lm")
     round_rect(d, (60, 510, 1220, 650), 22, WHITE)
-    d.text((95, 538), "NO BRIDGE NEEDED", font=F_SMALL_B, fill=ORANGE)
-    draw_wrapped(d, "DJI Enterprise drones running the DJI Pilot 2 app: stream the controller's video to RID2Caltopo and the app takes the drone's position from the video stream.",
+    d.text((95, 538), "SOME DRONES NEED NO BRIDGE", font=F_SMALL_B, fill=ORANGE)
+    draw_wrapped(d, "Next: DJI Enterprise drones flown with the DJI Pilot 2 app.",
                  (95, 572), 1090, F_BODY_B, INK, 4)
     add_progress(d, 2, t / duration)
+    return im
+
+
+def _arrow(d, x0, x1, y, color=ORANGE, width=4):
+    d.line((x0, y, x1 - 8, y), fill=color, width=width)
+    d.polygon([(x1, y), (x1 - 16, y - 9), (x1 - 16, y + 9)], fill=color)
+
+
+def scene_dji(t, duration, _photo):
+    im = base_frame()
+    d = ImageDraw.Draw(im, "RGBA")
+    add_header(d, 3, "DJI Enterprise: no bridge needed")
+    show = lambda frac: ease((t - frac * duration) / .8)
+    # 1. drone
+    a = show(0.005)
+    draw_drone(d, (150, 285), 1.5, alpha_color(WHITE, int(255 * a)))
+    d.text((150, 380), "DJI Enterprise", font=F_SMALL_B, fill=WHITE, anchor="mm")
+    d.text((150, 404), "drone", font=F_SMALL_B, fill=WHITE, anchor="mm")
+    # 2. remote controller running Pilot 2
+    a = show(0.07)
+    if a > 0.05:
+        _arrow(d, 235, 320, 285)
+        round_rect(d, (335, 225, 535, 345), 18, NAVY_2, "#35546B", 3)
+        round_rect(d, (355, 243, 515, 308), 8, NAVY, ORANGE, 2)
+        d.text((435, 275), "DJI Pilot 2", font=F_SMALL_B, fill=WHITE, anchor="mm")
+        d.ellipse((365, 318, 389, 336), fill=MUTED)
+        d.ellipse((481, 318, 505, 336), fill=MUTED)
+        d.text((435, 380), "Remote controller", font=F_SMALL_B, fill=WHITE, anchor="mm")
+        d.text((435, 404), "running DJI Pilot 2", font=F_SMALL_B, fill=WHITE, anchor="mm")
+    # 3. RTMP stream with telemetry interleaved with the video frames
+    a = show(0.19)
+    if a > 0.05:
+        _arrow(d, 545, 575, 285)
+        round_rect(d, (580, 240, 900, 330), 14, NAVY_2, ORANGE, 3)
+        shift = (t * 70) % 56
+        for k in range(-1, 7):
+            x = 590 + k * 56 + shift
+            if x < 588 or x > 880:
+                continue
+            round_rect(d, (x, 262, x + 34, 296), 5, None, WHITE, 2)
+            if x + 44 < 894:
+                d.rectangle((x + 42, 274, x + 50, 284), fill=ORANGE)
+        d.text((740, 222), "RTMP", font=F_SMALL_B, fill=ORANGE, anchor="mm")
+        d.text((740, 380), "RTMP video stream", font=F_SMALL_B, fill=WHITE, anchor="mm")
+        d.text((740, 404), "Telemetry interleaved", font=F_SMALL, fill=MUTED, anchor="mm")
+        d.text((740, 426), "with the video frames", font=F_SMALL, fill=MUTED, anchor="mm")
+        round_rect(d, (600, 305, 615, 320), 3, None, WHITE, 2)
+        d.text((624, 313), "video frame", font=F_TINY, fill=MUTED, anchor="lm")
+        d.rectangle((728, 308, 736, 318), fill=ORANGE)
+        d.text((744, 313), "telemetry", font=F_TINY, fill=MUTED, anchor="lm")
+    # 4. RID2Caltopo device
+    a = show(0.40)
+    if a > 0.05:
+        _arrow(d, 905, 960, 285)
+        draw_tablet(d, (975, 215, 1175, 355))
+        d.text((1075, 285), "RID2Caltopo", font=F_SMALL_B, fill=WHITE, anchor="mm")
+        d.text((1075, 380), "RID2Caltopo device", font=F_SMALL_B, fill=WHITE, anchor="mm")
+        d.text((1075, 404), "reads the position", font=F_SMALL, fill=MUTED, anchor="mm")
+        d.text((1075, 426), "from the stream", font=F_SMALL, fill=MUTED, anchor="mm")
+    # summary
+    round_rect(d, (60, 470, 1220, 655), 22, WHITE)
+    lines = [
+        "Pilot 2 embeds position and camera data in the video stream",
+        "RID2Caltopo reads the drone's position from the stream",
+        "No bridge is needed for these drones",
+    ]
+    for k, line in enumerate(lines):
+        yy = 492 + k * 46
+        if ease((t - (0.20, 0.43, 0.53)[k] * duration) / .7) > .3:
+            d.ellipse((95, yy, 125, yy + 30), fill=GREEN)
+            d.line((103, yy + 15, 109, yy + 22, 118, yy + 8), fill=WHITE, width=3)
+            d.text((142, yy + 15), line, font=F_BODY_B, fill=INK, anchor="lm")
+    d.text((95, 632), "The drone designator still goes at the end of the RTMP address.", font=F_SMALL, fill="#61737F", anchor="lm")
+    add_progress(d, 3, t / duration)
     return im
 
 
 def scene_kit(t, duration, _photo):
     im = base_frame(CREAM)
     d = ImageDraw.Draw(im, "RGBA")
-    add_header(d, 3, "What to bring", dark=False)
+    add_header(d, 4, "What to bring", dark=False)
     items = [
         ("DS100 or DS110 + antenna", "BRIDGE"), ("USB-C cable", "POWER"),
         ("Charged battery bank", "POWER"), ("RID2Caltopo device", "APP"),
@@ -349,14 +431,14 @@ def scene_kit(t, duration, _photo):
         d.text((x + 59, y + 60), f"{i + 1}", font=F_H2, fill=ORANGE, anchor="mm")
         d.text((x + 116, y + 37), tag, font=F_TINY, fill=ORANGE)
         draw_wrapped(d, label, (x + 116, y + 68), 220, F_BODY_B, INK, 5)
-    add_progress(d, 3, t / duration, dark=False)
+    add_progress(d, 4, t / duration, dark=False)
     return im
 
 
 def scene_configure(t, duration, _photo):
     im = base_frame()
     d = ImageDraw.Draw(im, "RGBA")
-    add_header(d, 4, "One-time preparation")
+    add_header(d, 5, "One-time preparation")
     round_rect(d, (55, 155, 735, 635), 22, WHITE)
     d.rectangle((55, 155, 735, 210), fill="#EDE8DF")
     d.ellipse((78, 176, 94, 192), fill="#F16D64")
@@ -388,14 +470,14 @@ def scene_configure(t, duration, _photo):
             d.line((828, yy + 15, 836, yy + 23, 843, yy + 8), fill=WHITE, width=3)
         d.text((870, yy + 15), value, font=F_SMALL_B, fill=WHITE, anchor="lm")
     d.text((1002, 603), "Shown on a DS100; check the DS110 page", font=F_SMALL, fill=MUTED, anchor="mm")
-    add_progress(d, 4, t / duration)
+    add_progress(d, 5, t / duration)
     return im
 
 
 def scene_deploy(t, duration, _photo):
     im = base_frame(CREAM)
     d = ImageDraw.Draw(im, "RGBA")
-    add_header(d, 5, "Follow the pilot's radio path", dark=False)
+    add_header(d, 6, "Follow the pilot's radio path", dark=False)
 
     # Operating-area panel: bridge sits beside the controller and shares its clear radio path.
     round_rect(d, (55, 150, 1225, 520), 24, WHITE, "#DDD5CA", 2)
@@ -432,14 +514,14 @@ def scene_deploy(t, duration, _photo):
         round_rect(d, (x, 545, x + 360, 650), 18, NAVY)
         d.text((x + 20, 566), label, font=F_TINY, fill=ORANGE)
         draw_wrapped(d, copy, (x + 20, 594), 320, F_SMALL_B, WHITE, 3)
-    add_progress(d, 5, t / duration, dark=False)
+    add_progress(d, 6, t / duration, dark=False)
     return im
 
 
 def scene_pairing(t, duration, _photo):
     im = base_frame(CREAM)
     d = ImageDraw.Draw(im, "RGBA")
-    add_header(d, 6, "No Bluetooth pairing", dark=False)
+    add_header(d, 7, "No Bluetooth pairing", dark=False)
     cx, cy = 310, 385
     d.ellipse((cx - 132, cy - 132, cx + 132, cy + 132), fill=WHITE, outline="#DDD5CA", width=3)
     d.text((cx, cy - 15), "Bluetooth", font=F_H2, fill=NAVY, anchor="mm")
@@ -455,14 +537,14 @@ def scene_pairing(t, duration, _photo):
     d.text((830, 563), "POWER ON", font=F_SMALL_B, fill=ORANGE, anchor="ma")
     d.text((1060, 563), "OPEN RID2CALTOPO", font=F_SMALL_B, fill=ORANGE, anchor="ma")
     d.text((800, 623), "The bridge relays automatically.", font=F_H2, fill=INK, anchor="ma")
-    add_progress(d, 6, t / duration, dark=False)
+    add_progress(d, 7, t / duration, dark=False)
     return im
 
 
 def scene_verify(t, duration, map_image):
     im = base_frame()
     d = ImageDraw.Draw(im, "RGBA")
-    add_header(d, 7, "Verify before flight operations")
+    add_header(d, 8, "Verify before flight operations")
     # Tablet with a real RID2Caltopo map capture.
     tablet_box = (65, 150, 690, 648)
     draw_tablet(d, tablet_box, WHITE, WHITE)
@@ -487,14 +569,14 @@ def scene_verify(t, duration, map_image):
         d.text((840, yy + 22), label, font=F_BODY_B, fill=WHITE, anchor="lm")
     d.text((790, 560), "Main menu  >  Aircraft and Reception", font=F_SMALL_B, fill=ORANGE)
     d.text((790, 598), "Bridge light flashes when a drone is detected", font=F_SMALL, fill=MUTED)
-    add_progress(d, 7, t / duration)
+    add_progress(d, 8, t / duration)
     return im
 
 
 def scene_zones(t, duration, _photo):
     im = base_frame(CREAM)
     d = ImageDraw.Draw(im, "RGBA")
-    add_header(d, 8, "Mountain terrain needs multiple stations", dark=False)
+    add_header(d, 9, "Mountain terrain needs multiple stations", dark=False)
     # Terrain contour lines.
     for j in range(7):
         pts = []
@@ -525,14 +607,14 @@ def scene_zones(t, duration, _photo):
     round_rect(d, (500, 146, 780, 210), 16, NAVY)
     d.text((640, 178), "NETWORKED BY r2c-tracker", font=F_SMALL_B, fill=WHITE, anchor="mm")
     d.text((640, 634), "A mast cannot see through a ridge — position stations around the terrain", font=F_BODY_B, fill=INK, anchor="ma")
-    add_progress(d, 8, t / duration, dark=False)
+    add_progress(d, 9, t / duration, dark=False)
     return im
 
 
 def scene_checklist(t, duration, _photo):
     im = base_frame()
     d = ImageDraw.Draw(im, "RGBA")
-    add_header(d, 9, "Ready for operations")
+    add_header(d, 10, "Ready for operations")
     items = ["Bridge powered", "Antenna vertical", "Useful line of sight", "Drone updates live", "Tracker / map verified"]
     for i, label in enumerate(items):
         x = 95 + (i % 3) * 390
@@ -547,11 +629,11 @@ def scene_checklist(t, duration, _photo):
     d.text((130, 528), "FIELD SAFETY", font=F_SMALL_B, fill=ORANGE)
     draw_wrapped(d, "Always visually verify that a received track corresponds to the drone in the field.",
                  (130, 566), 985, F_BODY_B, WHITE, 5)
-    add_progress(d, 9, t / duration)
+    add_progress(d, 10, t / duration)
     return im
 
 
-RENDERERS = [scene_title, scene_purpose, scene_receivers, scene_kit, scene_configure, scene_deploy,
+RENDERERS = [scene_title, scene_purpose, scene_receivers, scene_dji, scene_kit, scene_configure, scene_deploy,
              scene_pairing, scene_verify, scene_zones, scene_checklist]
 
 
@@ -579,47 +661,33 @@ def duration_of(path: Path) -> float:
     return duration_ts * num / den
 
 
-def make_narration(scene: Scene, audio_path: Path) -> None:
-    run(["say", "-v", "Samantha", "-r", "176", "-o", str(audio_path), scene.narration])
-    if audio_path.stat().st_size < 10_000 or duration_of(audio_path) < 0.5:
-        raise RuntimeError(
-            f"Narration generation produced no usable audio for {scene.slug}; "
-            "run with access to the macOS speech service."
-        )
-
-
-def ensure_narration(scene, audio_path: Path, make=None) -> bool:
-    """Synthesize the narration unless this exact text was already synthesized into audio_path.
-
-    Returns True when new audio was generated. The sidecar .txt records the text the audio
-    was made from, so editing the narration always re-synthesizes it.
-    """
-    make = make or make_narration
-    sidecar = audio_path.with_suffix(".txt")
-    if (audio_path.exists() and audio_path.stat().st_size > 20_000 and sidecar.exists()
-            and sidecar.read_text() == scene.narration):
-        return False
-    make(scene, audio_path)
-    sidecar.write_text(scene.narration)
-    return True
-
-
 # Narration starts this long after the scene starts (the adelay in render_scene).
-NARRATION_DELAY = 0.55
+NARRATION_DELAY = pacing.NARRATION_DELAY
+RATE = pacing.RATE_AUGUST
+ADELAY_MS = int(round(NARRATION_DELAY * 1000))
 
 
-def scene_cue_window(offset: float, duration: float, audio_seconds: float) -> tuple[float, float]:
-    start = offset + NARRATION_DELAY
-    return start, min(offset + duration - 0.2, start + audio_seconds)
+def ensure_narration(scene, audio_path: Path, rate: int | None = None) -> list[tuple[float, float, str]]:
+    """Synthesize the scene narration sentence by sentence (pauses from pacing.py).
+
+    Returns [(start, end, sentence)] in seconds from the start of the audio; cached on disk
+    and re-synthesized only when the text, rate or pause settings change.
+    """
+    return speech.synthesize(scene.narration, audio_path, rate or RATE)
+
+
+def scene_length(scene, audio_seconds: float) -> float:
+    """Scene length follows the audio: start delay + narration + a hold before the next scene."""
+    return max(scene.min_duration, NARRATION_DELAY + audio_seconds + pacing.SCENE_TAIL)
 
 
 def render_scene(index: int, scene: Scene, duration: float, audio: Path,
-                 bridge_photo: Image.Image, map_image: Image.Image, output: Path) -> None:
+                 bridge_photo: Image.Image, map_image: Image.Image, output: Path, k: float = 1.0) -> None:
     command = [
         "ffmpeg", "-y", "-loglevel", "error",
         "-f", "rawvideo", "-pix_fmt", "rgba", "-s", f"{W}x{H}", "-r", str(FPS), "-i", "-",
         "-i", str(audio),
-        "-filter_complex", f"[1:a]adelay=550|550,apad=pad_dur={duration:.3f},atrim=0:{duration:.3f},afade=t=out:st={max(0,duration-.45):.3f}:d=0.45[a]",
+        "-filter_complex", f"[1:a]adelay={ADELAY_MS}|{ADELAY_MS},apad=pad_dur={duration:.3f},atrim=0:{duration:.3f},afade=t=out:st={max(0,duration-.45):.3f}:d=0.45[a]",
         "-map", "0:v", "-map", "[a]", "-c:v", "libx264", "-preset", "medium", "-crf", "18",
         "-pix_fmt", "yuv420p", "-c:a", "aac", "-b:a", "160k", "-movflags", "+faststart",
         "-t", f"{duration:.3f}", str(output)
@@ -631,7 +699,7 @@ def render_scene(index: int, scene: Scene, duration: float, audio: Path,
     assert proc.stdin is not None
     for n in range(frames):
         t = n / FPS
-        frame = renderer(t, duration, asset)
+        frame = renderer(t * k, duration * k, asset)
         opacity = fade_value(t, duration)
         if opacity < 1:
             black = Image.new("RGBA", (W, H), NAVY)
@@ -659,14 +727,13 @@ def main() -> None:
         audio = narration_dir / f"{index:02d}_{scene.slug}.aiff"
         output = scenes_dir / f"{index:02d}_{scene.slug}.mp4"
         print(f"Narrating {index + 1}/{len(SCENES)}: {scene.title}", flush=True)
-        ensure_narration(scene, audio)
+        timings = ensure_narration(scene, audio)
         audio_seconds = duration_of(audio)
-        duration = max(scene.min_duration, audio_seconds + 1.5)
+        duration = scene_length(scene, audio_seconds)
         print(f"Rendering {scene.slug}: {duration:.1f}s", flush=True)
-        render_scene(index, scene, duration, audio, bridge_photo, map_image, output)
+        render_scene(index, scene, duration, audio, bridge_photo, map_image, output, k=pacing.animation_scale(scene.min_duration, timings, RATE, duration))
         scene_files.append(output)
-        a, b_ = scene_cue_window(offset, duration, audio_seconds)
-        cues += captions.scene_cues(a, b_, scene.narration)
+        cues += captions.timed_cues(offset + NARRATION_DELAY, timings)
         offset += duration
 
     concat = OUT / "concat.txt"

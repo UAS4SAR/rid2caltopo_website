@@ -46,7 +46,9 @@ from render_video import (  # noqa: E402
     duration_of,
     ease,
     ensure_narration,
-    scene_cue_window,
+    ADELAY_MS,
+    NARRATION_DELAY,
+    scene_length,
     fade_value,
     round_rect,
     run,
@@ -54,6 +56,9 @@ from render_video import (  # noqa: E402
 
 sys.path.insert(0, str(SRC / "_shared"))
 import captions  # noqa: E402
+import pacing  # noqa: E402
+
+RATE = pacing.RATE_AUGUST
 
 
 @dataclass(frozen=True)
@@ -68,73 +73,73 @@ SCENES = [
     Scene(
         "title",
         "Administer your organization",
-        "This field guide introduces an organization's R Two C Tracker administration site and the setup process for a new site administrator. It covers account activation, organization configuration, privacy and retention, service status, member roles, device enrollment, and flight records. Use demonstration information during training and keep real credentials and invitation links private.",
+        "This field guide introduces an organization's R Two C Tracker administration site and the setup process for a new site administrator. | It covers account activation, organization configuration, privacy and retention, service status, member roles, device enrollment, and flight records. || Use demonstration information during training, and keep real credentials and invitation links private.",
         22.0,
     ),
     Scene(
         "invitation",
         "Receive the administrator invitation",
-        "The R Two C Tracker platform administrator creates the organization and identifies its primary site administrator. The administrator receives an activation email at the approved organization address. Open the invitation promptly. Activation links are single use and normally expire after seven days. If the name, organization designator, or email address is wrong, stop and contact the platform administrator before activating.",
+        "The R Two C Tracker platform administrator creates the organization and identifies its primary site administrator. | The administrator receives an activation email at the approved organization address. || Open the invitation in your email promptly. Activation links are single use and normally expire after seven days. | If the name, organization designator, or email address is wrong, stop and contact the platform administrator before activating.",
         24.0,
     ),
     Scene(
         "activate",
         "Activate the administrator account",
-        "The activation page displays the organization designator and the exact invited email address. Verify that address with Google or Microsoft, whichever the page offers, or create an R Two C Tracker password of at least twelve characters. Activation confirms that you are authorized to enable the organization's account.",
+        "Selecting the link in the email opens the activation page in your web browser. || The page displays the organization designator and the exact invited email address. | Verify that address with Google or Microsoft, whichever the page offers, or create an R Two C Tracker password of at least twelve characters. | Activation confirms that you are authorized to enable the organization's account.",
         24.0,
     ),
     Scene(
         "sign_in",
         "Sign in at the organization page",
-        "After activation, sign in at R Two C dash Tracker dot com. Add a slash and your organization designator. The organization directory can also take you there. Use the same approved Google or Microsoft identity, or your R Two C password. The administration page shows the organization name, designator, and signed-in administrator, so you can verify that you are working in the correct organization before making changes. From Administration home you can open Organization Configuration, Flight Records, Members and roles, Enrollment authorizations, and the Audit trail.",
+        "After activation, use a web browser to sign in at R Two C dash Tracker dot com. Add a slash and your organization designator. | The organization directory can also take you there. | Use the same approved Google or Microsoft identity, or your R Two C password. || The administration page shows the organization name, designator, and signed-in administrator, so you can verify that you are working in the correct organization before making changes. | From Administration home, you can open Organization Configuration, Flight Records, Members and roles, Enrollment authorizations, and the Audit trail.",
         32.0,
     ),
     Scene(
         "status",
         "Review service status and usage",
-        "On Administration home, the Service Status panel shows the organization's account state, provisioning, and plan. Organization owners and billing administrators also see streaming utilization in viewer-hours and the historical account activity. Review them before and during an operational period, then decide who receives the video requester role and coordinate when streaming serves the team's priorities. For plan and billing questions, see the managed pilot page on the R I D Two Cal Topo website, or contact U A S four S A R.",
+        "Now, stay on Administration home. || The Service Status panel shows the organization's account state, provisioning, and plan. | Organization owners and billing administrators also see streaming utilization in viewer-hours and the historical account activity. | Review them before and during an operational period. Then decide who receives the video requester role, and coordinate when streaming serves the team's priorities. || For plan and billing questions, see the managed pilot page on the R I D Two Cal Topo website, or contact U A S four S A R.",
         34.0,
     ),
     Scene(
         "config",
         "Review and publish the organization configuration",
-        "Open Organization Configuration. A config administrator can pull the verified Cal Topo credentials and drone list from a connected R I D Two Cal Topo device. Nothing is distributed until you review and approve it. Check the added, removed, and changed drones and the Drone Ownership setting, add optional release notes, and select Approve and publish. Published history lets you restore an earlier configuration.",
+        "Next, open Organization Configuration from Administration home. || A config administrator can pull the verified Cal Topo credentials and drone list from a connected R I D Two Cal Topo device. | Nothing is distributed until you review and approve it. || Check the added, removed, and changed drones and the Drone Ownership setting. Add optional release notes, and select Approve and publish. | Published history lets you restore an earlier configuration.",
         30.0,
     ),
     Scene(
         "privacy",
         "Set privacy and retention",
-        "On the same page, Privacy and Retention lets the organization owner choose whether flight records are restricted to authenticated users or publicly visible, set the notification email, and define retention periods for flight records and raw logs. Restricted visibility is the safer default. These are organization-owned policies, and the platform administrator cannot view the organization's flight records or logs.",
+        "On the same page, find Privacy and Retention. || The organization owner chooses whether flight records are restricted to authenticated users or publicly visible. | The owner also sets the notification email and the retention periods for flight records and raw logs. | Restricted visibility is the safer default. || These are organization-owned policies, and the platform administrator cannot view the organization's flight records or logs.",
         26.0,
     ),
     Scene(
         "members",
         "Invite members and delegate roles",
-        "Open Members and roles to add approved personnel. Enter the member's name and exact email address, then grant only the roles required for the job. Billing administrators monitor usage and service status. Config administrators manage organization configuration. User administrators manage members and enrollment. Records administrators manage flight records, records viewers have read access, and video requesters may request pilot-authorized streams. Pending members activate by signing in with the exact invited address, using Google or Microsoft. A member record can also hold pilot qualifications, including the R P I C callsign.",
+        "Now open Members and roles to add approved personnel. || Enter the member's name and exact email address, then grant only the roles required for the job. || Billing administrators monitor usage and service status. | Config administrators manage organization configuration. | User administrators manage members and enrollment. | Records administrators manage flight records, and records viewers have read access. | Video requesters may request pilot-authorized streams. || Pending members activate by signing in with the exact invited address, using Google or Microsoft. | A member record can also hold pilot qualifications, including the R P I C callsign.",
         36.0,
     ),
     Scene(
         "enrollment",
         "Create device-enrollment QR codes",
-        "On Administration home, create the drone-team enrollment Q R code for field devices. Choose an access mode: closed, where a newly enrolled device also needs an authorized member to sign in, or open, where anyone holding the current code can enroll. Set a clear label, a short validity period, and a limit on device enrollments. The code contains a signed, expiring, and revocable enrollment capability. It does not contain administrator passwords, F A A credentials, or an unrestricted tracker upload secret. Only one code is active at a time, so replacing it supersedes earlier copies. Revoke the code if it may have escaped your control. Enrollment authorizations manages tablets and lost-device reauthentication.",
+        "Return to Administration home to create the drone-team enrollment Q R code for field devices. || Choose an access mode. | Closed means a newly enrolled device also needs an authorized member to sign in. | Open means anyone holding the current code can enroll. || Set a clear label, a short validity period, and a limit on device enrollments. | The code contains a signed, expiring, and revocable enrollment capability. | It does not contain administrator passwords, F A A credentials, or an unrestricted tracker upload secret. || Only one code is active at a time, so replacing it supersedes earlier copies. | Revoke the code if it may have escaped your control. | Enrollment authorizations manages tablets and lost-device reauthentication.",
         44.0,
     ),
     Scene(
         "records",
         "Manage flight records",
-        "Organization owners and records administrators can open Flight Records. Use it to review incident and training flights, export organization records, import a legacy archive, and archive or restore records. Treat exports as organization records, store them according to policy, and verify the organization and date range before importing or sharing them.",
+        "Now open Flight Records. Organization owners and records administrators can use it. || Use it to review incident and training flights, export organization records, import a legacy archive, and archive or restore records. | Treat exports as organization records, and store them according to policy. | Verify the organization and date range before importing or sharing them.",
         23.0,
     ),
     Scene(
         "operations",
         "Use operational access deliberately",
-        "The administration site controls who can manage the organization, but field authority stays with the field team. Site administrators decide who receives the video requester role and should coordinate when streaming serves the operation. A requester may ask to view an active stream, but video does not leave the field device until the pilot approves that request in R I D Two Cal Topo. Review roles before each operational period and remove access that is no longer needed. The audit trail records administrative and operational events.",
+        "Finally, think about how the site fits into field operations. || The administration site controls who can manage the organization, but field authority stays with the field team. | Site administrators decide who receives the video requester role, and should coordinate when streaming serves the operation. || A requester may ask to view an active stream. | But video does not leave the field device until the pilot approves that request in R I D Two Cal Topo. || Review roles before each operational period, and remove access that is no longer needed. | The audit trail records administrative and operational events.",
         28.0,
     ),
     Scene(
         "checklist",
         "New administrator checklist",
-        "Before the first operation, confirm the organization identity and notification email. Review privacy and retention. Check the service status, streaming utilization, and recent account activity. Publish the organization configuration after reviewing it. Add named members with least-privilege roles, and give the video requester role only to people responsible for coordinating streams. Create a short-lived enrollment code for the correct devices, then revoke it when enrollment is complete. Finally, verify that flight-record and video access match your organization's policy. Your R Two C Tracker site is now ready for controlled field use.",
+        "Before the first operation, confirm each of these items. || Confirm the organization identity and notification email. | Review privacy and retention. | Check the service status, streaming utilization, and recent account activity. | Publish the organization configuration after reviewing it. || Add named members with least-privilege roles, and give the video requester role only to people responsible for coordinating streams. | Create a short-lived enrollment code for the correct devices, then revoke it when enrollment is complete. | Finally, verify that flight-record and video access match your organization's policy. || Your R Two C Tracker site is now ready for controlled field use.",
         32.0,
     ),
 ]
@@ -505,19 +510,13 @@ RENDERERS = [
 ]
 
 
-def make_narration(scene: Scene, audio_path: Path) -> None:
-    run(["say", "-v", "Samantha", "-r", "176", "-o", str(audio_path), scene.narration])
-    if audio_path.stat().st_size < 10_000 or duration_of(audio_path) < .5:
-        raise RuntimeError(f"Narration generation failed for {scene.slug}")
-
-
-def render_scene(index: int, scene: Scene, duration: float, audio: Path, output: Path) -> None:
+def render_scene(index: int, scene: Scene, duration: float, audio: Path, output: Path, k: float = 1.0) -> None:
     command = [
         "ffmpeg", "-y", "-loglevel", "error",
         "-f", "rawvideo", "-pix_fmt", "rgba", "-s", f"{W}x{H}", "-r", str(FPS), "-i", "-",
         "-i", str(audio),
         "-filter_complex",
-        f"[1:a]adelay=550|550,apad=pad_dur={duration:.3f},atrim=0:{duration:.3f},"
+        f"[1:a]adelay={ADELAY_MS}|{ADELAY_MS},apad=pad_dur={duration:.3f},atrim=0:{duration:.3f},"
         f"afade=t=out:st={max(0, duration - .45):.3f}:d=0.45[a]",
         "-map", "0:v", "-map", "[a]", "-c:v", "libx264", "-preset", "medium", "-crf", "18",
         "-pix_fmt", "yuv420p", "-c:a", "aac", "-b:a", "160k", "-movflags", "+faststart",
@@ -528,7 +527,7 @@ def render_scene(index: int, scene: Scene, duration: float, audio: Path, output:
     renderer = RENDERERS[index]
     for frame_number in range(int(math.ceil(duration * FPS))):
         t = frame_number / FPS
-        frame = renderer(t, duration)
+        frame = renderer(t * k, duration * k)
         opacity = fade_value(t, duration)
         if opacity < 1:
             frame = Image.blend(Image.new("RGBA", (W, H), NAVY), frame, opacity)
@@ -550,14 +549,13 @@ def main() -> None:
         audio = narration_dir / f"{index:02d}_{scene.slug}.aiff"
         output = scenes_dir / f"{index:02d}_{scene.slug}.mp4"
         print(f"Narrating {index + 1}/{len(SCENES)}: {scene.title}", flush=True)
-        ensure_narration(scene, audio, make_narration)
+        timings = ensure_narration(scene, audio)
         audio_seconds = duration_of(audio)
-        duration = max(scene.min_duration, audio_seconds + 1.5)
+        duration = scene_length(scene, audio_seconds)
         print(f"Rendering {scene.slug}: {duration:.1f}s", flush=True)
-        render_scene(index, scene, duration, audio, output)
+        render_scene(index, scene, duration, audio, output, k=pacing.animation_scale(scene.min_duration, timings, RATE, duration))
         scene_files.append(output)
-        start, end = scene_cue_window(offset, duration, audio_seconds)
-        cues += captions.scene_cues(start, end, scene.narration)
+        cues += captions.timed_cues(offset + NARRATION_DELAY, timings)
         offset += duration
     concat = OUT / "concat.txt"
     concat.write_text("".join(f"file '{path.as_posix()}'\n" for path in scene_files))
