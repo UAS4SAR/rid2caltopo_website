@@ -1,58 +1,67 @@
 WEBVTT
 
-00:00:00.000 --> 00:00:05.518
+00:00:00.050 --> 00:00:05.066
 Connect your personal CalTopo account to choose maps you can access in RID2Caltopo.
 
-00:00:05.518 --> 00:00:09.108
+00:00:05.116 --> 00:00:08.361
 This walkthrough applies to Android and Apple devices.
 
-00:00:09.108 --> 00:00:11.900
+00:00:08.411 --> 00:00:10.925
 Before you begin, connect to the internet.
 
-00:00:12.200 --> 00:00:14.877
+00:00:12.250 --> 00:00:14.706
 Open the main menu and choose Settings.
 
-00:00:14.877 --> 00:00:19.338
+00:00:14.756 --> 00:00:18.882
 Find Personal Login Support, select Credentials, and tap Sign in.
 
-00:00:19.338 --> 00:00:22.564
+00:00:18.932 --> 00:00:21.901
 New personal logins use Credentials by default.
 
-00:00:22.564 --> 00:00:27.300
+00:00:21.951 --> 00:00:26.334
 If you previously used Session Cookies, choose Credentials to switch.
 
-00:00:27.600 --> 00:00:30.762
+00:00:27.650 --> 00:00:30.530
 Read the CalTopo sign-in prompt and tap Continue.
 
-00:00:30.762 --> 00:00:36.570
+00:00:30.580 --> 00:00:35.912
 In the authentication window, sign in to the CalTopo account that has access to your maps.
 
-00:00:36.570 --> 00:00:40.700
+00:00:35.962 --> 00:00:39.740
 Use the same sign-in provider you normally use for that account.
 
-00:00:41.000 --> 00:00:46.190
+00:00:41.050 --> 00:00:45.837
 On the CalTopo activation page, check the confirmation box and tap Sync Account.
 
-00:00:46.190 --> 00:00:50.278
+00:00:45.887 --> 00:00:49.646
 Wait for RID2Caltopo to return and finish loading your account.
 
-00:00:50.278 --> 00:00:54.300
+00:00:49.696 --> 00:00:53.394
 The sign-in can be cancelled if you do not want to approve it.
 
-00:00:54.600 --> 00:01:00.615
-Open Select Map, choose your Personal credentials if needed, then browse to a map and select it.
+00:00:54.650 --> 00:00:58.447
+Open Settings and choose the incident, then choose Connect to a map.
 
-00:01:00.615 --> 00:01:03.874
+00:00:58.497 --> 00:01:02.917
+Choose your personal credentials if needed, then browse to a map and select it.
+
+00:01:02.967 --> 00:01:05.859
 Connecting the account does not itself select a map.
 
-00:01:03.874 --> 00:01:09.200
-To publish, choose a map you can edit and enable live CalTopo publishing in Settings.
+00:01:05.909 --> 00:01:09.593
+To publish, choose a map where your account has update permission,
 
-00:01:09.500 --> 00:01:16.758
-To remove the personal credential from this device, open Settings, find Personal Login Support, and choose Log out.
+00:01:09.643 --> 00:01:12.705
+and turn on Enable live CalTopo publishing in Settings.
 
-00:01:16.758 --> 00:01:21.934
+00:01:14.050 --> 00:01:19.637
+To remove the personal credential from this device, open Settings, find Personal Login Support,
+
+00:01:19.687 --> 00:01:20.765
+and choose Log out.
+
+00:01:20.815 --> 00:01:25.631
 The credential may still appear in your CalTopo account until you remove it there.
 
-00:01:21.934 --> 00:01:24.900
+00:01:25.681 --> 00:01:28.420
 Organization Teams credentials remain separate.

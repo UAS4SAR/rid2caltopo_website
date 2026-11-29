@@ -95,7 +95,7 @@ test("renders the RID2Caltopo landing page and app-icon metadata", async () => {
   assert.match(html, /configure-team-drones-caltopo-teams\.mp4/);
   assert.doesNotMatch(html, /prepare-mutual-aid-package\.mp4/);
   assert.match(html, /Connect your [\s\S]*?CalTopo[\s\S]*? account/);
-  assert.match(html, /src="\/connect-personal-caltopo-account\.mp4"/);
+  assert.match(html, /src="\/connect-personal-caltopo-account\.mp4(\?rev=[^"]*)?"/);
   assert.match(html, /kind="captions"[^>]*src="\/connect-personal-caltopo-account\.vtt"/);
   assert.match(html, /Read the tutorial/);
   assert.match(html, /check the confirmation box and tap Sync Account/);
@@ -108,7 +108,7 @@ test("renders the RID2Caltopo landing page and app-icon metadata", async () => {
   assert.match(html, /Stream drone video to RID2Caltopo/);
   assert.match(html, /Administer an organization site/);
   assert.match(html, /organization-site-administration\.mp4/);
-  assert.match(html, /src="\/stream-drone-video-to-rid2caltopo\.mp4"/);
+  assert.match(html, /src="\/stream-drone-video-to-rid2caltopo\.mp4(\?rev=[^"]*)?"/);
   assert.match(html, /href="\/tips">Tips &amp; tricks<\/a>/);
   assert.doesNotMatch(html, /<strong>Community-supported\.<\/strong>/);
   assert.doesNotMatch(html, /href="\/donations"/);
@@ -786,14 +786,44 @@ test("every tutorial video has an English WebVTT caption track and well-formed c
   }
 });
 
-test("shows written tutorials for the newly captioned videos and withholds the one that still says beta", async () => {
+test("shows a written tutorial for every video, reflecting the 2.6.1 narration", async () => {
   const html = await (await render("rid2caltopo.com")).text();
-  assert.equal((html.match(/<summary>Read the tutorial<\/summary>/g) ?? []).length, 5);
-  assert.match(html, /DS-100 bridge and antenna/);
-  assert.match(html, /known Remote ID drone for the pre-flight check/);
-  assert.match(html, /RTMP ingest address/);
-  assert.match(html, /service account tuple/);
+  assert.equal((html.match(/<summary>Read the tutorial<\/summary>/g) ?? []).length, 6);
+  // bridge: DS100 and DS110, and no bridge for DJI Enterprise drones on Pilot 2
+  assert.match(html, /DS100 or DS110 bridge and antenna/);
+  assert.match(html, /not required for DJI Enterprise drones running the DJI Pilot 2 app/);
+  assert.match(html, /known Remote ID drone for the preflight check/);
+  // stream: recording indicators, Mine / Not Mine, clue capture, IC coordination
+  assert.match(html, /Controller RTMP setup/);
+  assert.match(html, /Not recording/i);
+  assert.match(html, /Mine or Not Mine|Mine and Not Mine/);
+  assert.match(html, /Incident Command/);
+  // team drones and org admin
+  assert.match(html, /tuple was entered correctly/);
+  assert.match(html, /Drone Ownership/);
+  assert.match(html, /Approve and publish/);
+  assert.match(html, /Service Status panel/);
   assert.doesNotMatch(html, /\bbeta\b/i);
+});
+
+test("tutorial captions and transcripts carry no beta, TestFlight, tester, or aircraft wording", async () => {
+  const slugs = [
+    "dronescout-bridge-setup",
+    "stream-drone-video-to-rid2caltopo",
+    "configure-team-drones-caltopo-teams",
+    "organization-site-administration",
+    "connect-personal-caltopo-account",
+    "download-share-offline-maps",
+  ];
+  for (const slug of slugs) {
+    const vtt = await readFile(new URL(`../public/${slug}.vtt`, import.meta.url), "utf8");
+    assert.doesNotMatch(vtt, /\bbeta\b|testflight|tester|test team|\baircraft\b/i, `${slug}.vtt`);
+    assert.doesNotMatch(vtt, /\b[A-Z] [A-Z] [A-Z]\b/, `${slug}.vtt has spelled-out letters`);
+    assert.doesNotMatch(vtt, /\b(dash|dot com)\b/i, `${slug}.vtt has a spoken-only address form`);
+    assert.doesNotMatch(vtt, /allowance|payments? (are|is) not accepted|\$\d/i, `${slug}.vtt has stale billing wording`);
+  }
+  const transcripts = await readFile(new URL("../app/tutorialTranscripts.ts", import.meta.url), "utf8");
+  assert.doesNotMatch(transcripts, /\bbeta\b|testflight|tester|test team|\baircraft\b|allowance|\$\d/i);
 });
 
 test("describes 2.6.1 as the current release, with no 'upcoming' or arrival caveats", async () => {

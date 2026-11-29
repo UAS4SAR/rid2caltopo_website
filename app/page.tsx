@@ -60,31 +60,31 @@ const tutorials = [
     duration: "Getting started",
     title: "Connect your CalTopo account",
     copy: "Sign in with your personal CalTopo account to work with maps you can access. Teams credentials remain an option for organizations.",
-    videoSrc: "/connect-personal-caltopo-account.mp4",
+    videoSrc: "/connect-personal-caltopo-account.mp4?rev=20261129-connect-to-map",
     captionsSrc: "/connect-personal-caltopo-account.vtt",
     posterSrc: "/connect-personal-caltopo-account-poster.jpg",
   },
   {
-    duration: "3 min • Field setup",
+    duration: "4 min • Field setup",
     title: "Set up the DroneScout Bridge",
-    copy: "Enable Relay ping, place the Bridge for useful line of sight, and verify power and live Remote ID reception before operations.",
-    videoSrc: "/dronescout-bridge-setup.mp4?rev=20260804-relay-ping-on-audio",
+    copy: "Choose a DS100 or DS110 bridge (DJI Enterprise drones on Pilot 2 don’t need one), enable Relay ping, place it for useful line of sight, and verify reception before operations.",
+    videoSrc: "/dronescout-bridge-setup.mp4?rev=20261129-ds110-workspace",
     captionsSrc: "/dronescout-bridge-setup.vtt",
     posterSrc: "/dronescout-bridge-setup-poster.jpg",
   },
   {
     duration: "6 min • Teams configuration",
     title: "Configure team drones and organization access",
-    copy: "Create a CalTopo tracking Access URL and Connect Key, add your organization’s drones and API tuple, verify Shared Locations and a team map, and protect ORG access with the device screen lock.",
-    videoSrc: "/configure-team-drones-caltopo-teams.mp4?rev=20260901-connect-key-walkthrough",
+    copy: "Create a CalTopo tracking Access URL and Connect Key, add your organization’s drones and API tuple, verify Shared Locations and a team map, set Drone Ownership, protect ORG access with the device screen lock, and distribute the configuration from System Admin.",
+    videoSrc: "/configure-team-drones-caltopo-teams.mp4?rev=20261129-ownership-system-admin",
     captionsSrc: "/configure-team-drones-caltopo-teams.vtt",
     posterSrc: "/configure-team-drones-caltopo-teams-poster.jpg",
   },
   {
-    duration: "5 min • Field video",
+    duration: "6 min • Field video",
     title: "Stream drone video to RID2Caltopo",
-    copy: "Give a squinter a larger live view to review in real time, bind video to Remote ID telemetry with the drone designator, and submit picture waypoints to the incident map.",
-    videoSrc: "/stream-drone-video-to-rid2caltopo.mp4",
+    copy: "Give a squinter a live view to review in real time, pair video with the drone’s position, confirm recording, mark the drone Mine or Not Mine, and capture clues to coordinate with Incident Command.",
+    videoSrc: "/stream-drone-video-to-rid2caltopo.mp4?rev=20261129-recording-mine",
     captionsSrc: "/stream-drone-video-to-rid2caltopo.vtt",
     posterSrc: "/stream-drone-video-to-rid2caltopo-poster.jpg",
   },
@@ -97,10 +97,10 @@ const tutorials = [
     posterSrc: "/download-share-offline-maps-poster.jpg",
   },
   {
-    duration: "5 min • Site administration",
+    duration: "6 min • Site administration",
     title: "Administer an organization site",
-    copy: "Activate a new site administrator, set privacy and retention, monitor service status, delegate member roles, enroll field devices, and manage flight records.",
-    videoSrc: "/organization-site-administration.mp4",
+    copy: "Activate a new site administrator, publish the organization configuration, set privacy and retention, review service status, delegate member roles, enroll field devices, and manage flight records.",
+    videoSrc: "/organization-site-administration.mp4?rev=20261129-production-wording",
     captionsSrc: "/organization-site-administration.vtt",
     posterSrc: "/organization-site-administration-poster.jpg",
   },
@@ -424,7 +424,7 @@ export default function Home() {
               <p className="step">{tutorial.duration}</p>
               <h3><CalTopoText text={tutorial.title} /></h3>
               <p><CalTopoText text={tutorial.copy} /></p>
-              {tutorial.videoSrc === "/connect-personal-caltopo-account.mp4" && (
+              {tutorial.videoSrc.startsWith("/connect-personal-caltopo-account.mp4") && (
                 <details className="tutorial-transcript">
                   <summary>Read the tutorial</summary>
                   <ol>
@@ -432,12 +432,12 @@ export default function Home() {
                     <li>Under Personal Login Support, select Credentials and tap Sign in. If you previously used Session Cookies, choose Credentials to switch.</li>
                     <li>Read the sign-in prompt and tap Continue. Sign in to the <CalTopoLink /> account that has access to your maps, using your usual sign-in provider.</li>
                     <li>On the activation page, check the confirmation box and tap Sync Account. Wait for the app to return and load your account.</li>
-                    <li>Open Select Map, choose your Personal credentials if needed, and select a map. To publish, choose a map you can edit and enable live <CalTopoLink /> publishing in Settings.</li>
+                    <li>Open Settings, choose the incident, and select Connect to a map. Choose your Personal credentials if needed, then browse to a map and select it. To publish, choose a map where your account has update permission and turn on Enable live <CalTopoLink /> publishing in Settings.</li>
                   </ol>
                   <p>To remove the personal credential from this device, choose Log out under Personal Login Support in Settings. It may still appear in your <CalTopoLink /> account until you remove it there. Organization Teams credentials remain separate.</p>
                 </details>
               )}
-              {tutorial.videoSrc === "/download-share-offline-maps.mp4" && (
+              {tutorial.videoSrc.startsWith("/download-share-offline-maps.mp4") && (
                 <details className="tutorial-transcript">
                   <summary>Read the tutorial</summary>
                   <ol>

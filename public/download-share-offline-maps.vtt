@@ -1,100 +1,88 @@
 WEBVTT
 
-00:00:00.000 --> 00:00:04.165
+00:00:00.050 --> 00:00:03.860
 Prepare offline maps while you still have an internet connection.
 
-00:00:04.165 --> 00:00:08.266
-In RID2Caltopo, open the operational map and pan and zoom to the
+00:00:03.910 --> 00:00:08.552
+In RID2Caltopo, open the operational map and pan and zoom to the area you need.
 
-00:00:08.266 --> 00:00:09.163
-area you need.
-
-00:00:09.163 --> 00:00:13.200
+00:00:08.602 --> 00:00:12.293
 You can also choose an available map boundary in the next step.
 
-00:00:13.500 --> 00:00:16.798
+00:00:13.550 --> 00:00:16.529
 Open the map settings gear and choose Download Map.
 
-00:00:16.798 --> 00:00:21.714
+00:00:16.579 --> 00:00:21.044
 Under Area, choose Current Visible Map, or select an available map boundary.
 
-00:00:21.714 --> 00:00:25.400
+00:00:21.094 --> 00:00:24.430
 The download uses the selected area’s bounding rectangle.
 
-00:00:25.700 --> 00:00:30.988
+00:00:25.750 --> 00:00:30.678
 Choose USGS Scanned Topo or USFS Topo, and set the zoom levels you need.
 
-00:00:30.988 --> 00:00:36.644
-You can also include Contours, DEM elevation data, and one-meter AOL obstacle
+00:00:30.728 --> 00:00:37.315
+You can also include Contours, DEM elevation data, and one-meter AOL obstacle tiles when needed.
 
-00:00:36.644 --> 00:00:37.966
-tiles when needed.
-
-00:00:37.966 --> 00:00:42.300
+00:00:37.365 --> 00:00:41.395
 Larger areas and higher detail require more time and space.
 
-00:00:42.600 --> 00:00:45.972
+00:00:42.650 --> 00:00:45.751
 Review the estimated download and available storage.
 
-00:00:45.972 --> 00:00:49.799
-Reduce the area or detail, or adjust the map cache limit in
+00:00:45.801 --> 00:00:50.902
+Reduce the area or detail, or adjust the map cache limit in Manage Storage if needed.
 
-00:00:49.799 --> 00:00:51.420
-Manage Storage if needed.
-
-00:00:51.420 --> 00:00:54.403
+00:00:50.952 --> 00:00:53.689
 Tap Start and wait for the download to finish.
 
-00:00:54.403 --> 00:00:58.100
+00:00:53.739 --> 00:00:57.143
 If anything fails, use Retry before leaving connectivity.
 
-00:00:58.400 --> 00:01:02.094
+00:00:58.450 --> 00:01:01.894
 To share eligible cached data, frame the area on the map.
 
-00:01:02.094 --> 00:01:06.956
+00:01:01.944 --> 00:01:06.492
 Open the map settings gear, choose Map Management, then Export Map Package.
 
-00:01:06.956 --> 00:01:10.391
+00:01:06.542 --> 00:01:09.741
 Select the data you need and tap Prepare Map Package.
 
-00:01:10.391 --> 00:01:15.900
+00:01:09.791 --> 00:01:14.952
 Export uses cached data in the current visible region; it does not download anything.
 
-00:01:16.200 --> 00:01:22.522
-By default the package includes available cached USGS and USFS basemaps, contours,
+00:01:16.250 --> 00:01:23.218
+By default the package includes available cached USGS and USFS basemaps, contours, DEM, and AOL,
 
-00:01:22.522 --> 00:01:26.222
-DEM, and AOL, plus available R2C mapping layers.
+00:01:23.268 --> 00:01:25.704
+plus available R2C mapping layers.
 
-00:01:26.222 --> 00:01:29.460
+00:01:25.754 --> 00:01:28.774
 Check your selections before preparing it.
 
-00:01:29.460 --> 00:01:33.700
+00:01:28.824 --> 00:01:32.795
 OSM and Esri basemaps and credentials are not included.
 
-00:01:34.000 --> 00:01:38.378
-On Android, connect both devices to the same Wi-Fi or hotspot, keep
+00:01:34.050 --> 00:01:39.789
+On Android, connect both devices to the same Wi-Fi or hotspot, keep the package QR panel open,
 
-00:01:38.378 --> 00:01:43.213
-the package QR panel open, and have the receiver scan it in Import Config.
+00:01:39.839 --> 00:01:42.684
+and have the receiver scan it in Import Config.
 
-00:01:43.213 --> 00:01:47.199
-On Apple, use Share Map Package to send the prepared ZIP; the
+00:01:42.734 --> 00:01:49.151
+On Apple, use Share Map Package to send the prepared ZIP; the receiver chooses the file in Import Config.
 
-00:01:47.199 --> 00:01:50.009
-receiver chooses the file in Import Config.
-
-00:01:50.009 --> 00:01:52.100
+00:01:49.201 --> 00:01:51.122
 Wait for the import to complete.
 
-00:01:52.400 --> 00:01:56.890
-Before departure, select the downloaded map layer and verify the area and
+00:01:52.450 --> 00:01:53.379
+Before departure,
 
-00:01:56.890 --> 00:01:59.596
-needed detail with connectivity unavailable.
+00:01:53.429 --> 00:01:59.138
+select the downloaded map layer and verify the area and needed detail with connectivity unavailable.
 
-00:01:59.596 --> 00:02:04.517
+00:01:59.188 --> 00:02:03.745
 On each receiving device, confirm the imported map and terrain data are present.
 
-00:02:04.517 --> 00:02:07.900
+00:02:03.795 --> 00:02:06.912
 Review the results before relying on them in the field.
