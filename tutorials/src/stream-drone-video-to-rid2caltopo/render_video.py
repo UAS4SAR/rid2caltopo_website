@@ -110,7 +110,7 @@ SCENES = [
     b.Scene(
         "clue",
         "Create a picture waypoint",
-        "Now, capture a clue from the video, on the R I D Two Cal Topo device. || Select the camera button on the video. | A double tap no longer captures a clue. When a B T R X panel is connected, double tapping the video opens it. || In Submit Clue, enter a useful title and description. | R I D Two Cal Topo combines the frame with the drone's position, heading, altitude, and gimbal pitch to estimate the clue location. | When the video includes gimbal pitch, the app uses it. Otherwise, enter the pitch as a number. || Select Submit to send the picture waypoint to the incident map, or Mark Local Only to save it on this device without uploading it. | Submitted clues are saved on the device first, and retried if the connection drops.",
+        "Now, capture a clue from the video, on the R I D Two Cal Topo device. || Tap the camera button on the video to capture the current frame. || In Submit Clue, enter a useful title and description. | R I D Two Cal Topo combines the frame with the drone's position, heading, altitude, and gimbal pitch to estimate the clue location. | When the video includes gimbal pitch, the app uses it. Otherwise, enter the pitch as a number. || Select Submit to send the picture waypoint to the incident map, or Mark Local Only to save it on this device without uploading it. | Submitted clues are saved on the device first, and retried if the connection drops.",
         46.0,
     ),
     b.Scene(
