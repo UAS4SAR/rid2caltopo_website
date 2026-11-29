@@ -3,134 +3,197 @@ WEBVTT
 00:00:00.550 --> 00:00:05.363
 This is a quick field guide to setting up a DroneScout Bridge with RID2Caltopo.
 
-00:00:08.550 --> 00:00:14.657
+00:00:06.613 --> 00:00:12.469
+It covers choosing a bridge, what to bring, setting it up, placing it, and checking that it works.
+
+00:00:14.469 --> 00:00:20.132
 The bridge receives Remote ID broadcasts that a phone or tablet may not reliably receive on its own.
 
-00:00:14.707 --> 00:00:20.691
+00:00:21.382 --> 00:00:27.795
 It then relays those observations over Bluetooth, so RID2Caltopo can display and record the drone.
 
-00:00:26.550 --> 00:00:28.361
+00:00:29.045 --> 00:00:32.419
+In short, the drone broadcasts, the bridge listens,
+
+00:00:32.469 --> 00:00:36.782
+and the RID2Caltopo app on your tablet or phone shows the result.
+
+00:00:38.782 --> 00:00:40.288
 Two bridges are available.
 
-00:00:28.411 --> 00:00:35.663
+00:00:41.538 --> 00:00:49.545
 The DS100 receives Bluetooth and 2.4 GHz Wi-Fi Beacon and Wi-Fi NAN broadcasts, and suits most drones.
 
-00:00:35.713 --> 00:00:43.537
+00:00:50.795 --> 00:00:59.779
 For the Skydio X10, or any drone that broadcasts Remote ID over Wi-Fi NAN at 5 or 5.8 GHz, you need the DS110.
 
-00:00:43.587 --> 00:00:48.118
-Of the two, only the DS110 can receive those higher frequencies.
+00:01:00.629 --> 00:01:04.207
+Only the DS110 can receive those higher frequencies.
 
-00:00:48.168 --> 00:00:53.773
-A bridge is not required for DJI Enterprise drones running the DJI Pilot 2 app.
+00:01:06.157 --> 00:01:08.443
+Some drones do not need a bridge at all.
 
-00:00:53.823 --> 00:01:01.432
-Stream the controller's video to RID2Caltopo, and the app takes the drone's position from the video stream.
+00:01:09.293 --> 00:01:12.390
+The next section covers DJI Enterprise drones.
 
-00:01:02.982 --> 00:01:09.311
+00:01:14.390 --> 00:01:16.844
+Here is a case where you do not need a bridge.
+
+00:01:18.794 --> 00:01:23.867
+DJI Enterprise drones are flown with the DJI Pilot 2 app on the remote controller.
+
+00:01:25.117 --> 00:01:28.562
+When Pilot 2 streams video to RID2Caltopo using RTMP,
+
+00:01:28.612 --> 00:01:35.750
+it also embeds the drone's position and camera information in that stream, interleaved with the video frames.
+
+00:01:37.700 --> 00:01:44.066
+RID2Caltopo reads the position from the video stream, so a bridge is not required for these drones.
+
+00:01:45.316 --> 00:01:51.958
+You still enter the RID2Caltopo RTMP address in Pilot 2, with the drone designator at the end.
+
+00:01:52.808 --> 00:01:54.778
+The stream tutorial shows how.
+
+00:01:56.728 --> 00:02:01.910
+RID2Caltopo uses the position from the stream while fresh samples keep arriving.
+
+00:02:03.160 --> 00:02:09.214
+If the stream does not provide a usable position, it falls back to Remote ID, which may need a bridge.
+
+00:02:11.214 --> 00:02:14.140
+Before you leave for the field, gather your equipment.
+
+00:02:15.390 --> 00:02:21.719
 For a typical field deployment, bring a DS100 or DS110 bridge and antenna, a USB-C cable,
 
-00:01:09.361 --> 00:01:13.754
+00:02:21.769 --> 00:02:26.162
 a charged battery bank, a phone or tablet running RID2Caltopo,
 
-00:01:13.804 --> 00:01:17.481
+00:02:26.212 --> 00:02:29.889
 and a known Remote ID drone for the preflight check.
 
-00:01:20.982 --> 00:01:26.115
-Before field use, check for current firmware and confirm wireless relay mode.
+00:02:31.889 --> 00:02:39.198
+This step happens on the bridge itself, not in RID2Caltopo, and you only need to do it once before field use.
 
-00:01:26.165 --> 00:01:32.913
+00:02:40.448 --> 00:02:41.385
+Power the bridge,
+
+00:02:41.435 --> 00:02:48.641
+then use a phone or laptop to join the bridge's configuration Wi-Fi network and open its configuration page in a web browser.
+
+00:02:50.591 --> 00:02:54.103
+Check for current firmware, and confirm wireless relay mode.
+
+00:02:55.353 --> 00:03:03.209
 Our RID2Caltopo field profile uses WLAN reception, balanced scanning, US channels one through eleven,
 
-00:01:32.963 --> 00:01:35.336
+00:03:03.259 --> 00:03:06.027
 inserted Self ID, and relay ping on.
 
-00:01:35.386 --> 00:01:40.518
+00:03:07.277 --> 00:03:12.145
 Relay ping lets RID2Caltopo confirm that the bridge is powered before flight.
 
-00:01:40.568 --> 00:01:44.557
+00:03:14.095 --> 00:03:17.253
 Save the settings and return the bridge to normal operation.
 
-00:01:44.607 --> 00:01:46.980
+00:03:18.503 --> 00:03:21.075
 These settings are shown on a DS100.
 
-00:01:47.030 --> 00:01:51.758
+00:03:21.925 --> 00:03:26.776
 For a DS110, check its own configuration page for the matching options.
 
-00:01:53.308 --> 00:01:55.558
+00:03:28.776 --> 00:03:31.415
+Next, think about where to put the bridge.
+
+00:03:33.365 --> 00:03:35.525
 Line of sight matters more than a mast.
 
-00:01:55.608 --> 00:01:59.332
+00:03:36.775 --> 00:03:40.584
 Part 107 pilots normally keep the drone in visual line of sight,
 
-00:01:59.382 --> 00:02:02.869
+00:03:40.634 --> 00:03:44.202
 so placing the bridge near the controller is usually enough.
 
-00:02:02.919 --> 00:02:05.994
+00:03:45.452 --> 00:03:48.492
 In authorized beyond visual line of sight operations,
 
-00:02:06.044 --> 00:02:09.827
+00:03:48.542 --> 00:03:52.283
 the controller still needs a reliable command and telemetry path,
 
-00:02:09.877 --> 00:02:12.775
+00:03:52.333 --> 00:03:55.198
 even when the drone may operate up to a mile away.
 
-00:02:12.825 --> 00:02:17.610
+00:03:56.448 --> 00:04:01.220
 Use a mast or tripod only when a little elevation helps clear a local obstruction.
 
-00:02:24.308 --> 00:02:27.666
+00:04:03.220 --> 00:04:05.278
+Now connect the bridge to your device.
+
+00:04:07.228 --> 00:04:10.154
 Do not pair the bridge in the tablet's Bluetooth settings.
 
-00:02:27.716 --> 00:02:30.192
+00:04:11.404 --> 00:04:14.633
 Just power the bridge and open RID2Caltopo.
 
-00:02:30.242 --> 00:02:36.479
+00:04:15.883 --> 00:04:21.902
 In wireless relay mode, the bridge automatically rebroadcasts observations in a format the app can receive.
 
-00:02:36.529 --> 00:02:39.887
-Keep the app device within about ten meters of its bridge.
+00:04:23.152 --> 00:04:28.034
+Keep the device that runs RID2Caltopo within about ten meters of its bridge.
 
-00:02:41.437 --> 00:02:44.069
-Confirm that Remote ID monitoring is active.
+00:04:30.034 --> 00:04:31.906
+Now test the setup in the field.
 
-00:02:44.119 --> 00:02:46.385
+00:04:33.156 --> 00:04:35.525
 Launch a known Remote ID drone safely.
 
-00:02:46.435 --> 00:02:49.676
+00:04:36.775 --> 00:04:39.385
 The bridge light should flash when it detects a drone.
 
-00:02:49.726 --> 00:02:53.699
-In RID2Caltopo, open the main menu and choose the reception panel.
+00:04:41.335 --> 00:04:47.738
+Then, in RID2Caltopo on your tablet or phone, open the main menu and choose the reception panel.
 
-00:02:53.749 --> 00:02:58.392
-Confirm that the drone appears, that the bridge signal meter shows reception,
+00:04:48.988 --> 00:04:52.838
+Confirm that Remote ID monitoring is active, that the drone appears,
 
-00:02:58.442 --> 00:03:05.036
-that its position and timestamp keep updating, and, when configured, that its track reaches the incident map.
+00:04:52.888 --> 00:04:55.648
+and that the bridge signal meter shows reception.
 
-00:03:11.437 --> 00:03:14.403
+00:04:56.898 --> 00:05:00.647
+Also confirm that the drone's position and timestamp keep updating.
+
+00:05:01.897 --> 00:05:06.493
+When the team is connected to a map, confirm that the track reaches the incident map.
+
+00:05:08.493 --> 00:05:11.087
 A taller mast cannot see through a mountain ridge.
 
-00:03:14.453 --> 00:03:16.393
-For rough or mountainous terrain,
+00:05:12.337 --> 00:05:16.572
+For rough or mountainous terrain, deploy multiple R2C stations,
 
-00:03:16.443 --> 00:03:21.521
-deploy multiple R2C stations where each station has a bridge and the RID2Caltopo app.
+00:05:16.622 --> 00:05:20.380
+where each station has a bridge and the RID2Caltopo app.
 
-00:03:21.571 --> 00:03:27.312
+00:05:21.630 --> 00:05:27.450
 Network the stations through R2C Tracker so observations can be coordinated across the incident.
 
-00:03:27.362 --> 00:03:32.137
+00:05:28.700 --> 00:05:33.083
 Place each station where it has a useful radio view of its assigned flight area.
 
-00:03:39.437 --> 00:03:46.051
-Before operations begin, confirm power, the antenna is vertical, useful line of sight, scanner status,
+00:05:36.493 --> 00:05:40.325
+Before operations begin, confirm each item on this checklist.
 
-00:03:46.101 --> 00:03:49.318
-live drone updates, and tracker or map publishing.
+00:05:41.575 --> 00:05:47.525
+Power, the antenna is vertical, useful line of sight, scanner status, live drone updates,
 
-00:03:49.368 --> 00:03:52.128
+00:05:47.575 --> 00:05:49.547
+and tracker or map publishing.
+
+00:05:51.497 --> 00:05:54.157
 RID2Caltopo supports situational awareness,
 
-00:03:52.178 --> 00:03:57.812
+00:05:54.207 --> 00:05:59.640
 but always visually verify that a received track corresponds to the drone in the field.

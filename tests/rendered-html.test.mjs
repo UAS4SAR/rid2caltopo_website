@@ -100,7 +100,7 @@ test("renders the RID2Caltopo landing page and app-icon metadata", async () => {
   assert.match(html, /Read the tutorial/);
   assert.match(html, /check the confirmation box and tap Sync Account/);
   assert.match(html, /Download and share maps before the mission/);
-  assert.match(html, /src="\/download-share-offline-maps\.mp4"/);
+  assert.match(html, /src="\/download-share-offline-maps\.mp4(\?rev=[^"]*)?"/);
   assert.match(html, /kind="captions"[^>]*src="\/download-share-offline-maps\.vtt"/);
   assert.match(html, /packages include available cached USGS and USFS basemaps/);
   assert.match(html, /Map Management &gt; Export Map Package/);
@@ -791,7 +791,8 @@ test("shows a written tutorial for every video, reflecting the 2.6.1 narration",
   assert.equal((html.match(/<summary>Read the tutorial<\/summary>/g) ?? []).length, 6);
   // bridge: DS100 and DS110, and no bridge for DJI Enterprise drones on Pilot 2
   assert.match(html, /DS100 or DS110 bridge and antenna/);
-  assert.match(html, /not required for DJI Enterprise drones running the DJI Pilot 2 app/);
+  assert.match(html, /interleaved with the video frames/);
+  assert.match(html, /a bridge is not required for these drones/);
   assert.match(html, /known Remote ID drone for the preflight check/);
   // stream: recording indicators, Mine / Not Mine, clue capture, IC coordination
   assert.match(html, /Controller RTMP setup/);

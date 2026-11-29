@@ -1,238 +1,256 @@
 WEBVTT
 
-00:00:00.550 --> 00:00:08.495
+00:00:00.550 --> 00:00:08.103
 This field guide introduces an organization's R2C Tracker administration site and the setup process for a new site administrator.
 
-00:00:08.545 --> 00:00:15.313
+00:00:09.353 --> 00:00:16.894
 It covers account activation, organization configuration, privacy and retention, service status, member roles,
 
-00:00:15.363 --> 00:00:17.668
+00:00:16.944 --> 00:00:19.517
 device enrollment, and flight records.
 
-00:00:17.718 --> 00:00:23.928
-Use demonstration information during training and keep real credentials and invitation links private.
+00:00:21.467 --> 00:00:27.342
+Use demonstration information during training, and keep real credentials and invitation links private.
 
-00:00:25.478 --> 00:00:32.365
+00:00:29.342 --> 00:00:36.431
 The R2C Tracker platform administrator creates the organization and identifies its primary site administrator.
 
-00:00:32.415 --> 00:00:37.663
+00:00:37.681 --> 00:00:42.459
 The administrator receives an activation email at the approved organization address.
 
-00:00:37.713 --> 00:00:39.492
-Open the invitation promptly.
+00:00:44.409 --> 00:00:46.988
+Open the invitation in your email promptly.
 
-00:00:39.542 --> 00:00:43.843
+00:00:47.838 --> 00:00:51.964
 Activation links are single use and normally expire after seven days.
 
-00:00:43.893 --> 00:00:47.880
+00:00:53.214 --> 00:00:57.320
 If the name, organization designator, or email address is wrong,
 
-00:00:47.930 --> 00:00:51.790
+00:00:57.370 --> 00:01:01.346
 stop and contact the platform administrator before activating.
 
-00:00:53.340 --> 00:00:58.941
-The activation page displays the organization designator and the exact invited email address.
+00:01:03.346 --> 00:01:07.618
+Selecting the link in the email opens the activation page in your web browser.
 
-00:00:58.991 --> 00:01:03.317
+00:01:09.568 --> 00:01:14.394
+The page displays the organization designator and the exact invited email address.
+
+00:01:15.644 --> 00:01:20.182
 Verify that address with Google or Microsoft, whichever the page offers,
 
-00:01:03.367 --> 00:01:07.206
+00:01:20.232 --> 00:01:24.260
 or create an R2C Tracker password of at least twelve characters.
 
-00:01:07.256 --> 00:01:12.128
+00:01:25.510 --> 00:01:30.019
 Activation confirms that you are authorized to enable the organization's account.
 
-00:01:17.340 --> 00:01:20.702
-After activation, sign in at r2c-tracker.com.
+00:01:32.019 --> 00:01:37.341
+After activation, use a web browser to sign in at r2c-tracker.com.
 
-00:01:20.752 --> 00:01:23.546
+00:01:38.191 --> 00:01:40.738
 Add a slash and your organization designator.
 
-00:01:23.596 --> 00:01:26.769
+00:01:41.988 --> 00:01:44.886
 The organization directory can also take you there.
 
-00:01:26.819 --> 00:01:31.383
+00:01:46.136 --> 00:01:51.047
 Use the same approved Google or Microsoft identity, or your R2C password.
 
-00:01:31.433 --> 00:01:37.260
+00:01:52.997 --> 00:01:58.457
 The administration page shows the organization name, designator, and signed-in administrator,
 
-00:01:37.310 --> 00:01:42.884
+00:01:58.507 --> 00:02:03.731
 so you can verify that you are working in the correct organization before making changes.
 
-00:01:42.934 --> 00:01:49.204
-From Administration home you can open Organization Configuration, Flight Records, Members and roles,
+00:02:04.981 --> 00:02:11.484
+From Administration home, you can open Organization Configuration, Flight Records, Members and roles,
 
-00:01:49.254 --> 00:01:52.174
+00:02:11.534 --> 00:02:14.534
 Enrollment authorizations, and the Audit trail.
 
-00:01:53.724 --> 00:01:59.934
-On Administration home, the Service Status panel shows the organization's account state, provisioning,
+00:02:16.534 --> 00:02:18.999
+Now, stay on Administration home.
 
-00:01:59.984 --> 00:02:00.486
-and plan.
+00:02:20.949 --> 00:02:26.240
+The Service Status panel shows the organization's account state, provisioning, and plan.
 
-00:02:00.536 --> 00:02:08.464
+00:02:27.490 --> 00:02:34.527
 Organization owners and billing administrators also see streaming utilization in viewer-hours and the historical account activity.
 
-00:02:08.514 --> 00:02:11.656
-Review them before and during an operational period,
+00:02:35.777 --> 00:02:38.625
+Review them before and during an operational period.
 
-00:02:11.706 --> 00:02:18.345
-then decide who receives the video requester role and coordinate when streaming serves the team's priorities.
+00:02:39.475 --> 00:02:45.635
+Then decide who receives the video requester role, and coordinate when streaming serves the team's priorities.
 
-00:02:18.395 --> 00:02:24.850
+00:02:47.585 --> 00:02:55.837
 For plan and billing questions, see the managed pilot page on the RID2Caltopo website, or contact UAS4SAR.
 
-00:02:27.724 --> 00:02:29.597
-Open Organization Configuration.
+00:02:57.837 --> 00:03:02.101
+Next, open Organization Configuration from Administration home.
 
-00:02:29.647 --> 00:02:36.568
+00:03:04.051 --> 00:03:11.684
 A config administrator can pull the verified CalTopo credentials and drone list from a connected RID2Caltopo device.
 
-00:02:36.618 --> 00:02:39.873
+00:03:12.934 --> 00:03:15.781
 Nothing is distributed until you review and approve it.
 
-00:02:39.923 --> 00:02:46.183
-Check the added, removed, and changed drones and the Drone Ownership setting, add optional release notes,
+00:03:17.731 --> 00:03:21.905
+Check the added, removed, and changed drones and the Drone Ownership setting.
 
-00:02:46.233 --> 00:02:48.046
-and select Approve and publish.
+00:03:22.755 --> 00:03:26.185
+Add optional release notes, and select Approve and publish.
 
-00:02:48.096 --> 00:02:51.652
+00:03:27.435 --> 00:03:30.740
 Published history lets you restore an earlier configuration.
 
-00:02:57.724 --> 00:02:58.672
-On the same page,
+00:03:32.740 --> 00:03:35.889
+On the same page, find Privacy and Retention.
 
-00:02:58.722 --> 00:03:06.769
-Privacy and Retention lets the organization owner choose whether flight records are restricted to authenticated users or publicly visible,
+00:03:37.839 --> 00:03:43.941
+The organization owner chooses whether flight records are restricted to authenticated users or publicly visible.
 
-00:03:06.819 --> 00:03:11.992
-set the notification email, and define retention periods for flight records and raw logs.
+00:03:45.191 --> 00:03:50.863
+The owner also sets the notification email and the retention periods for flight records and raw logs.
 
-00:03:12.042 --> 00:03:14.515
+00:03:52.113 --> 00:03:54.717
 Restricted visibility is the safer default.
 
-00:03:14.565 --> 00:03:16.744
+00:03:56.667 --> 00:03:58.812
 These are organization-owned policies,
 
-00:03:16.794 --> 00:03:21.732
+00:03:58.862 --> 00:04:03.721
 and the platform administrator cannot view the organization's flight records or logs.
 
-00:03:23.724 --> 00:03:26.738
-Open Members and roles to add approved personnel.
+00:04:05.721 --> 00:04:08.708
+Now open Members and roles to add approved personnel.
 
-00:03:26.788 --> 00:03:32.740
+00:04:10.658 --> 00:04:16.166
 Enter the member's name and exact email address, then grant only the roles required for the job.
 
-00:03:32.790 --> 00:03:36.241
+00:04:18.116 --> 00:04:21.379
 Billing administrators monitor usage and service status.
 
-00:03:36.291 --> 00:03:39.742
+00:04:22.629 --> 00:04:26.247
 Config administrators manage organization configuration.
 
-00:03:39.792 --> 00:03:42.868
+00:04:27.497 --> 00:04:30.412
 User administrators manage members and enrollment.
 
-00:03:42.918 --> 00:03:47.807
-Records administrators manage flight records, records viewers have read access,
+00:04:31.662 --> 00:04:36.774
+Records administrators manage flight records, and records viewers have read access.
 
-00:03:47.857 --> 00:03:51.434
-and video requesters may request pilot-authorized streams.
+00:04:38.024 --> 00:04:41.438
+Video requesters may request pilot-authorized streams.
 
-00:03:51.484 --> 00:03:57.498
+00:04:43.388 --> 00:04:49.314
 Pending members activate by signing in with the exact invited address, using Google or Microsoft.
 
-00:03:57.548 --> 00:04:02.500
+00:04:50.564 --> 00:04:56.293
 A member record can also hold pilot qualifications, including the RPIC callsign.
 
-00:04:04.050 --> 00:04:09.243
-On Administration home, create the drone-team enrollment QR code for field devices.
+00:04:58.293 --> 00:05:03.672
+Return to Administration home to create the drone-team enrollment QR code for field devices.
 
-00:04:09.293 --> 00:04:15.812
-Choose an access mode: closed, where a newly enrolled device also needs an authorized member to sign in,
+00:05:05.622 --> 00:05:06.975
+Choose an access mode.
 
-00:04:15.862 --> 00:04:19.475
-or open, where anyone holding the current code can enroll.
+00:05:08.225 --> 00:05:12.643
+Closed means a newly enrolled device also needs an authorized member to sign in.
 
-00:04:19.525 --> 00:04:24.402
+00:05:13.893 --> 00:05:16.901
+Open means anyone holding the current code can enroll.
+
+00:05:18.851 --> 00:05:23.692
 Set a clear label, a short validity period, and a limit on device enrollments.
 
-00:04:24.452 --> 00:04:29.077
+00:05:24.942 --> 00:05:29.815
 The code contains a signed, expiring, and revocable enrollment capability.
 
-00:04:29.127 --> 00:04:35.583
+00:05:31.065 --> 00:05:37.873
 It does not contain administrator passwords, FAA credentials, or an unrestricted tracker upload secret.
 
-00:04:35.633 --> 00:04:40.447
+00:05:39.823 --> 00:05:44.898
 Only one code is active at a time, so replacing it supersedes earlier copies.
 
-00:04:40.497 --> 00:04:43.731
+00:05:46.148 --> 00:05:48.938
 Revoke the code if it may have escaped your control.
 
-00:04:43.781 --> 00:04:48.469
+00:05:50.188 --> 00:05:54.803
 Enrollment authorizations manages tablets and lost-device reauthentication.
 
-00:04:50.019 --> 00:04:54.351
-Organization owners and records administrators can open Flight Records.
+00:05:56.802 --> 00:05:58.570
+Now open Flight Records.
 
-00:04:54.401 --> 00:05:00.585
+00:05:59.420 --> 00:06:02.787
+Organization owners and records administrators can use it.
+
+00:06:04.737 --> 00:06:11.149
 Use it to review incident and training flights, export organization records, import a legacy archive,
 
-00:05:00.635 --> 00:05:02.499
+00:06:11.199 --> 00:06:13.132
 and archive or restore records.
 
-00:05:02.549 --> 00:05:06.819
-Treat exports as organization records, store them according to policy,
+00:06:14.382 --> 00:06:18.953
+Treat exports as organization records, and store them according to policy.
 
-00:05:06.869 --> 00:05:11.510
-and verify the organization and date range before importing or sharing them.
+00:06:20.203 --> 00:06:24.279
+Verify the organization and date range before importing or sharing them.
 
-00:05:13.060 --> 00:05:16.771
+00:06:26.279 --> 00:06:30.143
+Finally, think about how the site fits into field operations.
+
+00:06:32.093 --> 00:06:35.822
 The administration site controls who can manage the organization,
 
-00:05:16.821 --> 00:05:19.432
+00:06:35.872 --> 00:06:38.496
 but field authority stays with the field team.
 
-00:05:19.482 --> 00:05:26.549
-Site administrators decide who receives the video requester role and should coordinate when streaming serves the operation.
+00:06:39.746 --> 00:06:43.428
+Site administrators decide who receives the video requester role,
 
-00:05:26.599 --> 00:05:29.153
-A requester may ask to view an active stream,
+00:06:43.478 --> 00:06:46.758
+and should coordinate when streaming serves the operation.
 
-00:05:29.203 --> 00:05:34.649
-but video does not leave the field device until the pilot approves that request in RID2Caltopo.
+00:06:48.708 --> 00:06:51.360
+A requester may ask to view an active stream.
 
-00:05:34.699 --> 00:05:39.683
-Review roles before each operational period and remove access that is no longer needed.
+00:06:52.610 --> 00:06:58.427
+But video does not leave the field device until the pilot approves that request in RID2Caltopo.
 
-00:05:39.733 --> 00:05:43.270
+00:07:00.377 --> 00:07:05.443
+Review roles before each operational period, and remove access that is no longer needed.
+
+00:07:06.693 --> 00:07:10.263
 The audit trail records administrative and operational events.
 
-00:05:44.820 --> 00:05:49.932
-Before the first operation, confirm the organization identity and notification email.
+00:07:12.263 --> 00:07:15.712
+Before the first operation, confirm each of these items.
 
-00:05:49.982 --> 00:05:51.693
+00:07:17.662 --> 00:07:21.187
+Confirm the organization identity and notification email.
+
+00:07:22.437 --> 00:07:24.368
 Review privacy and retention.
 
-00:05:51.743 --> 00:05:56.370
+00:07:25.618 --> 00:07:30.431
 Check the service status, streaming utilization, and recent account activity.
 
-00:05:56.420 --> 00:05:59.892
+00:07:31.681 --> 00:07:35.021
 Publish the organization configuration after reviewing it.
 
-00:05:59.942 --> 00:06:02.625
+00:07:36.971 --> 00:07:39.477
 Add named members with least-privilege roles,
 
-00:06:02.675 --> 00:06:07.848
+00:07:39.527 --> 00:07:44.360
 and give the video requester role only to people responsible for coordinating streams.
 
-00:06:07.898 --> 00:06:14.225
+00:07:45.610 --> 00:07:51.339
 Create a short-lived enrollment code for the correct devices, then revoke it when enrollment is complete.
 
-00:06:14.275 --> 00:06:19.387
+00:07:52.589 --> 00:07:57.974
 Finally, verify that flight-record and video access match your organization's policy.
 
-00:06:19.437 --> 00:06:23.031
+00:07:59.924 --> 00:08:03.779
 Your R2C Tracker site is now ready for controlled field use.
