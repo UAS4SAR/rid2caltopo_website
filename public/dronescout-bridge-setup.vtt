@@ -156,44 +156,47 @@ The bridge light should flash when it detects a drone.
 00:04:41.335 --> 00:04:47.738
 Then, in RID2Caltopo on your tablet or phone, open the main menu and choose the reception panel.
 
-00:04:48.988 --> 00:04:52.838
+00:04:48.988 --> 00:04:53.080
 Confirm that Remote ID monitoring is active, that the drone appears,
 
-00:04:52.888 --> 00:04:55.648
-and that the bridge signal meter shows reception.
+00:04:53.130 --> 00:04:56.368
+and that the bridge RSSI signal meter shows reception.
 
-00:04:56.898 --> 00:05:00.647
+00:04:57.618 --> 00:05:01.367
 Also confirm that the drone's position and timestamp keep updating.
 
-00:05:01.897 --> 00:05:06.493
+00:05:02.617 --> 00:05:07.213
 When the team is connected to a map, confirm that the track reaches the incident map.
 
-00:05:08.493 --> 00:05:11.087
+00:05:09.213 --> 00:05:11.807
 A taller mast cannot see through a mountain ridge.
 
-00:05:12.337 --> 00:05:16.572
+00:05:13.057 --> 00:05:17.292
 For rough or mountainous terrain, deploy multiple R2C stations,
 
-00:05:16.622 --> 00:05:20.380
+00:05:17.342 --> 00:05:21.100
 where each station has a bridge and the RID2Caltopo app.
 
-00:05:21.630 --> 00:05:27.450
+00:05:22.350 --> 00:05:28.170
 Network the stations through R2C Tracker so observations can be coordinated across the incident.
 
-00:05:28.700 --> 00:05:33.083
+00:05:29.420 --> 00:05:33.803
 Place each station where it has a useful radio view of its assigned flight area.
 
-00:05:36.493 --> 00:05:40.325
-Before operations begin, confirm each item on this checklist.
+00:05:37.213 --> 00:05:40.325
+Before operations begin, review this checklist.
 
-00:05:41.575 --> 00:05:47.525
-Power, the antenna is vertical, useful line of sight, scanner status, live drone updates,
+00:05:41.575 --> 00:05:48.456
+Confirm power, that the antenna is vertical, useful line of sight, scanner status, and live drone updates.
 
-00:05:47.575 --> 00:05:49.547
-and tracker or map publishing.
+00:05:49.706 --> 00:05:53.659
+In RID2Caltopo, verify the bridge RSSI.
 
-00:05:51.497 --> 00:05:54.157
+00:05:54.909 --> 00:05:57.272
+Then confirm tracker or map publishing.
+
+00:05:59.222 --> 00:06:01.882
 RID2Caltopo supports situational awareness,
 
-00:05:54.207 --> 00:05:59.640
+00:06:01.932 --> 00:06:07.364
 but always visually verify that a received track corresponds to the drone in the field.

@@ -21,68 +21,68 @@ Now, in RID2Caltopo, open the main menu and select Settings.
 00:00:28.523 --> 00:00:32.173
 In Settings, find the section called Personal Login Support.
 
-00:00:33.423 --> 00:00:36.139
-Select Credentials, then tap Sign in.
+00:00:33.423 --> 00:00:34.464
+Tap Sign in.
 
-00:00:37.389 --> 00:00:40.329
-New personal logins use Credentials by default.
-
-00:00:41.179 --> 00:00:45.375
-If you previously used Session Cookies, choose Credentials to switch.
-
-00:00:47.450 --> 00:00:51.076
+00:00:36.550 --> 00:00:40.176
 RID2Caltopo now shows a CalTopo sign-in prompt.
 
-00:00:51.926 --> 00:00:54.182
+00:00:41.026 --> 00:00:43.282
 Read the prompt, then tap Continue.
 
-00:00:56.132 --> 00:00:57.680
+00:00:45.232 --> 00:00:46.780
 A sign-in window opens.
 
-00:00:58.530 --> 00:01:03.051
+00:00:47.630 --> 00:00:52.151
 In that window, sign in to the CalTopo account that has access to your maps.
 
-00:01:04.301 --> 00:01:07.797
+00:00:53.401 --> 00:00:56.897
 Use the same sign-in provider you normally use for that account.
 
-00:01:09.850 --> 00:01:13.133
+00:00:58.950 --> 00:01:02.233
 The sign-in takes you to the CalTopo activation page.
 
-00:01:13.983 --> 00:01:18.351
+00:01:03.083 --> 00:01:07.451
 On that page, check the confirmation box, then tap Sync Account.
 
-00:01:19.601 --> 00:01:23.361
+00:01:08.701 --> 00:01:12.461
 Wait for RID2Caltopo to return and finish loading your account.
 
-00:01:24.611 --> 00:01:28.145
+00:01:13.711 --> 00:01:17.245
 If you do not want to approve the sign-in, you can cancel it.
 
-00:01:30.150 --> 00:01:32.468
+00:01:19.250 --> 00:01:21.568
 Connecting the account does not choose a map.
 
-00:01:33.318 --> 00:01:37.652
-Next, in RID2Caltopo, open Settings and choose the incident.
+00:01:22.418 --> 00:01:26.961
+Next, in RID2Caltopo, find the chip at the top of the display.
 
-00:01:38.502 --> 00:01:40.192
-Then select Connect to a map.
+00:01:27.811 --> 00:01:30.359
+If no map is open, it reads No Map.
 
-00:01:41.442 --> 00:01:45.663
-Choose your personal credentials if needed, then browse to a map and select it.
+00:01:31.609 --> 00:01:33.716
+Click the No Map chip to open a map.
 
-00:01:47.613 --> 00:01:52.102
+00:01:35.666 --> 00:01:38.982
+If you need to switch between Teams and Personal credentials,
+
+00:01:39.032 --> 00:01:41.906
+click the Credentials link at the top of the display.
+
+00:01:43.156 --> 00:01:45.798
+Then browse to the map you want, and select it.
+
+00:01:47.748 --> 00:01:52.237
 To publish tracks to a map, choose a map where your account has update permission.
 
-00:01:53.352 --> 00:01:57.538
-Then, in Settings, turn on Enable live CalTopo publishing.
-
-00:01:59.550 --> 00:02:06.578
+00:01:54.250 --> 00:02:01.278
 To remove the personal credential from this device, open Settings in RID2Caltopo, find Personal Login Support,
 
-00:02:06.628 --> 00:02:07.801
+00:02:01.328 --> 00:02:02.501
 and choose Log out.
 
-00:02:09.051 --> 00:02:15.201
+00:02:03.751 --> 00:02:09.901
 The credential may still appear in your CalTopo account on the CalTopo website, until you remove it there.
 
-00:02:16.451 --> 00:02:19.285
+00:02:11.151 --> 00:02:13.985
 Organization Teams credentials remain separate.

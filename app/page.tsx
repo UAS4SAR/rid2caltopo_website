@@ -60,7 +60,7 @@ const tutorials = [
     duration: "Getting started",
     title: "Connect your CalTopo account",
     copy: "Sign in with your personal CalTopo account to work with maps you can access. Teams credentials remain an option for organizations.",
-    videoSrc: "/connect-personal-caltopo-account.mp4?rev=20261129b-paced-context",
+    videoSrc: "/connect-personal-caltopo-account.mp4?rev=20261129c-feedback",
     captionsSrc: "/connect-personal-caltopo-account.vtt",
     posterSrc: "/connect-personal-caltopo-account-poster.jpg",
   },
@@ -68,15 +68,15 @@ const tutorials = [
     duration: "6 min • Field setup",
     title: "Set up the DroneScout Bridge",
     copy: "Choose a DS100 or DS110 bridge (DJI Enterprise drones on Pilot 2 don’t need one), enable Relay ping, place it for useful line of sight, and verify reception before operations.",
-    videoSrc: "/dronescout-bridge-setup.mp4?rev=20261129b-paced-dji-scene",
+    videoSrc: "/dronescout-bridge-setup.mp4?rev=20261129c-feedback",
     captionsSrc: "/dronescout-bridge-setup.vtt",
     posterSrc: "/dronescout-bridge-setup-poster.jpg",
   },
   {
-    duration: "7 min • Teams configuration",
+    duration: "8 min • Teams configuration",
     title: "Configure team drones and organization access",
-    copy: "Create a CalTopo tracking Access URL and Connect Key, add your organization’s drones and API tuple, verify Shared Locations and a team map, set Drone Ownership, protect ORG access with the device screen lock, and distribute the configuration from System Admin.",
-    videoSrc: "/configure-team-drones-caltopo-teams.mp4?rev=20261129b-paced-context",
+    copy: "Create a CalTopo tracking Access URL and Connect Key, add your organization’s drones and API tuple, verify Shared Locations and a team map, set Drone Ownership, and protect ORG access with the device screen lock. This is a one-time setup; organizations with an r2c-tracker account can optionally distribute the configuration from System Admin.",
+    videoSrc: "/configure-team-drones-caltopo-teams.mp4?rev=20261129c-feedback",
     captionsSrc: "/configure-team-drones-caltopo-teams.vtt",
     posterSrc: "/configure-team-drones-caltopo-teams-poster.jpg",
   },
@@ -429,10 +429,10 @@ export default function Home() {
                   <summary>Read the tutorial</summary>
                   <ol>
                     <li>Connect to the internet. In RID2Caltopo, open the main menu and choose Settings.</li>
-                    <li>Under Personal Login Support, select Credentials and tap Sign in. If you previously used Session Cookies, choose Credentials to switch.</li>
+                    <li>Under Personal Login Support, tap Sign in.</li>
                     <li>Read the sign-in prompt and tap Continue. Sign in to the <CalTopoLink /> account that has access to your maps, using your usual sign-in provider.</li>
                     <li>On the activation page, check the confirmation box and tap Sync Account. Wait for the app to return and load your account.</li>
-                    <li>Open Settings, choose the incident, and select Connect to a map. Choose your Personal credentials if needed, then browse to a map and select it. To publish, choose a map where your account has update permission and turn on Enable live <CalTopoLink /> publishing in Settings.</li>
+                    <li>In RID2Caltopo, click the No Map chip at the top of the display to open a map. To switch between Teams and Personal credentials, click the Credentials link. Browse to a map and select it. To publish tracks, choose a map where your account has update permission.</li>
                   </ol>
                   <p>To remove the personal credential from this device, choose Log out under Personal Login Support in Settings. It may still appear in your <CalTopoLink /> account until you remove it there. Organization Teams credentials remain separate.</p>
                 </details>

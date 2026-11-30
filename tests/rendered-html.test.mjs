@@ -869,3 +869,20 @@ test("every download link goes straight to the store listings", async () => {
   for (const link of storeLinks) assert.ok([play, apple].includes(link), `unexpected store link ${link}`);
   assert.ok(storeLinks.includes(play) && storeLinks.includes(apple));
 });
+
+test("tutorials do not mention session cookies, Settings-based incident selection, or a live-publishing toggle", async () => {
+  const files = [
+    "app/tutorialTranscripts.ts",
+    "public/connect-personal-caltopo-account.vtt",
+    "public/configure-team-drones-caltopo-teams.vtt",
+    "public/dronescout-bridge-setup.vtt",
+  ];
+  const texts = await Promise.all(files.map((f) => readFile(new URL(`../${f}`, import.meta.url), "utf8")));
+  const html = await (await render()).text();
+  for (const text of [...texts, html]) {
+    assert.doesNotMatch(text, /session cookies?/i);
+    assert.doesNotMatch(text, /enable live (CalTopo )?publishing/i);
+    assert.doesNotMatch(text, /(open|in) settings, (choose|select) the incident/i);
+    assert.doesNotMatch(text, /open the incident setting/i);
+  }
+});
