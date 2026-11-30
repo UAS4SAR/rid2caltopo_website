@@ -44,7 +44,7 @@ SCENES = [
     b.Scene(
         "title",
         "Configure Team Drones and CalTopo Teams",
-        "This guide shows an organization administrator how to configure team drones and connect R I D Two Cal Topo to a Cal Topo Teams account. | The steps happen in three places: the Cal Topo website, the R I D Two Cal Topo app, and your organization's administration site.",
+        "This guide shows an organization administrator how to configure team drones and connect R I D Two Cal Topo to a Cal Topo Teams account. | This is a one-time configuration process. || It uses up to three places: the Cal Topo website, the R I D Two Cal Topo app, and, optionally, your organization's administration website.",
         10.0,
     ),
     b.Scene(
@@ -98,13 +98,13 @@ SCENES = [
     b.Scene(
         "select_map",
         "Select the incident map",
-        "Now choose the incident, in R I D Two Cal Topo. || Open the Incident setting, choose Connect to a map, and pick your organization's Teams credentials. | If the team map browser loads, the service-account tuple was entered correctly. | Browse the maps available to the service account and select one of your team's maps. | Confirm that the chosen map name is displayed. | The Connect Key is verified separately, by the live position test.",
+        "Now choose the incident map, in R I D Two Cal Topo. || At the top of the display, click the No Map chip to open a map. | If you need to switch between Teams and Personal credentials, click the Credentials link. Pick your organization's Teams credentials. | If the team map browser loads, the service-account tuple was entered correctly. | Browse the maps available to the service account and select one of your team's maps. | Confirm that the chosen map name is displayed at the top of the display. | The Connect Key is verified separately, by the live position test.",
         25.0,
     ),
     b.Scene(
         "verify",
         "Verify with a known drone",
-        "Before a mission, test the whole setup. || First, on the Cal Topo website, enable the Shared Locations layer on the map. | Then power on a known team drone in a safe test area. || In R I D Two Cal Topo, confirm that the expected callsign and model appear, and that the position and timestamp continue updating. | On the Cal Topo map, confirm that a shared location appears through the Connect Key, and that a test track reaches the correct incident map and track folder. | Confirm the drone as Mine when the app asks. | If any identity is wrong, stop and correct the mapping before operations.",
+        "Before a mission, test the whole setup. || First, on the Cal Topo website, enable the Shared Locations layer on the map. | Then take a known team drone to a safe test area. Powering it on is usually not enough to start its Remote I D broadcast. The pilot usually needs to start the propellers spinning. || In R I D Two Cal Topo, confirm that the expected callsign and model appear, and that the position and timestamp continue updating. | Next, confirm the drone as Mine when the app asks. Nothing is sent to Cal Topo until you do. || Then, on the Cal Topo map, confirm that a shared location appears through the Connect Key, and that a test track reaches the correct incident map and track folder. | If any identity is wrong, stop and correct the mapping before operations.",
         35.0,
     ),
     b.Scene(
@@ -116,7 +116,7 @@ SCENES = [
     b.Scene(
         "share",
         "Make the configuration available to your team",
-        "Finally, put this configuration on the rest of the team. || On your organization's administration site, a config administrator signs in and opens Organization Configuration. | The administrator pulls the verified Cal Topo credentials and drone list from a connected R I D Two Cal Topo device. | Review what changed, including added, removed, and changed drones and the Drone Ownership setting, then approve and publish it. || New devices join with the organization's enrollment Q R code, scanned on each device with Import Config in the main menu. | Share that code only through your approved secure channel, and enable a secure screen lock on every authorized phone or tablet.",
+        "Finally, here is an optional step. | It is available to organizations that have an R Two C Tracker account. If your organization does not, skip this step and configure each device as shown earlier. || On your organization's administration website, a config administrator signs in and opens Organization Configuration. | The administrator pulls the verified Cal Topo credentials and drone list from a connected R I D Two Cal Topo device. | Review what changed, including added, removed, and changed drones and the Drone Ownership setting, then approve and publish it. || New devices join with the organization's enrollment Q R code, scanned on each device with Import Config in the main menu. | Share that code only through your approved secure channel, and enable a secure screen lock on every authorized phone or tablet.",
         34.0,
     ),
 ]
@@ -168,7 +168,7 @@ def scene_title(t, duration, map_image):
     d = ImageDraw.Draw(bg, "RGBA")
     rise = 25 * (1 - b.ease(t / 1.1))
     b.round_rect(d, (55, 348 + rise, 970, 620 + rise), 24, (10, 31, 47, 226))
-    d.text((90, 382 + rise), "ADMIN TUTORIAL", font=F_SMALL_B, fill=ORANGE)
+    d.text((90, 382 + rise), "ADMIN TUTORIAL  •  ONE-TIME SETUP", font=F_SMALL_B, fill=ORANGE)
     d.text((90, 425 + rise), "Configure Team Drones", font=F_TITLE, fill=WHITE)
     d.text((90, 500 + rise), "and CalTopo Teams", font=F_H1, fill=CREAM)
     d.text((90, 572 + rise), "IDENTIFY  •  CONNECT  •  VERIFY", font=F_SMALL_B, fill=MUTED)
@@ -193,7 +193,8 @@ def scene_overview(t, duration, _asset):
             cy = yy + 125 + j * 72
             check(d, (x + 54, cy), True, 18)
             d.text((x + 88, cy), line, font=F_BODY_B, fill=CREAM, anchor="lm")
-    d.text((640, 620), "Known broadcasts become recognizable operational tracks", font=F_BODY_B, fill=WHITE, anchor="mm")
+    d.text((640, 612), "One-time setup in up to three places", font=F_BODY_B, fill=WHITE, anchor="mm")
+    d.text((640, 648), "CalTopo website   •   RID2Caltopo app   •   Optional: organization administration website", font=F_SMALL_B, fill=MUTED, anchor="mm")
     progress(d, 1, t / duration)
     return im
 
@@ -402,9 +403,9 @@ def scene_credentials(t, duration, _asset):
 def scene_select_map(t, duration, _asset):
     im = b.base_frame(CREAM)
     d = ImageDraw.Draw(im, "RGBA")
-    header(d, 9, "Select the incident map", dark=False)
+    header(d, 9, "Open the incident map", dark=False)
     b.round_rect(d, (55, 150, 750, 645), 22, WHITE, "#D8D1C7", 2)
-    d.text((90, 182), "INCIDENT  >  CONNECT TO A MAP  >  TEAMS CREDENTIALS", font=F_TINY, fill=ORANGE)
+    d.text((90, 182), "RID2CALTOPO:  NO MAP CHIP  >  CREDENTIALS LINK  >  TEAMS", font=F_TINY, fill=ORANGE)
     rows = [
         ("▸", "NCSSAR Team", "Team"),
         ("▾", "Active Incidents", "Folder"),
@@ -422,7 +423,7 @@ def scene_select_map(t, duration, _asset):
     b.round_rect(d, (805, 165, 1210, 590), 22, NAVY)
     d.text((845, 202), "CONNECTED MAP", font=F_TINY, fill=ORANGE)
     d.text((845, 245), "Bowman SAR 2026", font=F_H2, fill=WHITE)
-    d.text((845, 292), "Map name shown in Settings", font=F_SMALL_B, fill=MUTED)
+    d.text((845, 292), "Map name shown at the top of the display", font=F_SMALL_B, fill=MUTED)
     d.line((845, 330, 1170, 330), fill="#35546B", width=2)
     checks = ["Correct incident", "Correct operational period", "Map name displayed"]
     for i, label in enumerate(checks):
@@ -444,29 +445,18 @@ def scene_verify(t, duration, map_image):
     crop = b.fit_cover(map_image, (618, 468), zoom=1.0, pan=(.5, .42))
     im.alpha_composite(crop.convert("RGBA"), (71, 166))
     d = ImageDraw.Draw(im, "RGBA")
-    # Accumulating track: each completed update leaves a vertex behind.
-    path = [(225, 475), (280, 438), (338, 454), (397, 396), (455, 420), (518, 350), (575, 382)]
-    cycle = (t * .17) % 1.0
-    scaled = cycle * (len(path) - 1)
-    segment = min(len(path) - 2, int(scaled))
-    local = scaled - segment
-    completed = path[: segment + 1]
-    tx = path[segment][0] + (path[segment + 1][0] - path[segment][0]) * local
-    ty = path[segment][1] + (path[segment + 1][1] - path[segment][1]) * local
-    line_points = completed + [(tx, ty)]
-    if len(line_points) > 1:
-        d.line(line_points, fill=ORANGE, width=7, joint="curve")
-    for vx, vy in completed:
-        d.ellipse((vx - 7, vy - 7, vx + 7, vy + 7), fill=WHITE, outline=ORANGE, width=4)
-    d.ellipse((tx - 14, ty - 14, tx + 14, ty + 14), fill=ORANGE, outline=WHITE, width=3)
-    checks = ["Expected callsign + model", "Position and time update", "Shared Locations enabled", "Connect Key location appears", "Track folder receives test", "Confirmed with Mine"]
+    b.draw_flight_track(d, t)
+    checks = ["Shared Locations layer on", "Expected callsign + model", "Position and time update", "Confirmed as Mine", "Connect Key location appears", "Track folder receives test"]
     for i, label in enumerate(checks):
-        y = 200 + i * 65
+        y = 185 + i * 56
         on = t > .4 + i * .42
         check(d, (785, y), on, 18)
         d.text((825, y), label, font=F_BODY_B, fill=WHITE, anchor="lm")
-    b.round_rect(d, (760, 585, 1195, 640), 12, ORANGE)
-    d.text((977, 612), "STOP IF THE IDENTITY IS WRONG", font=F_TINY, fill=WHITE, anchor="mm")
+    b.round_rect(d, (760, 520, 1195, 580), 12, NAVY_2, b.AMBER, 2)
+    d.text((977, 540), "START THE PROPELLERS SPINNING", font=F_SMALL_B, fill=b.AMBER, anchor="mm")
+    d.text((977, 564), "Powering on usually doesn't start the Remote ID broadcast", font=F_TINY, fill=WHITE, anchor="mm")
+    b.round_rect(d, (760, 592, 1195, 645), 12, ORANGE)
+    d.text((977, 618), "STOP IF THE IDENTITY IS WRONG", font=F_TINY, fill=WHITE, anchor="mm")
     progress(d, 10, t / duration)
     return im
 
@@ -496,6 +486,7 @@ def scene_share(t, duration, _asset):
     im = b.base_frame()
     d = ImageDraw.Draw(im, "RGBA")
     header(d, 12, "Make the configuration available to your team")
+    d.text((60, 143), "OPTIONAL  •  FOR ORGANIZATIONS WITH AN R2C-TRACKER ACCOUNT", font=F_SMALL_B, fill=b.AMBER)
     steps = ["Org Configuration", "Pull from a device", "Review + approve"]
     for i, label in enumerate(steps):
         x = 60 + i * 255
