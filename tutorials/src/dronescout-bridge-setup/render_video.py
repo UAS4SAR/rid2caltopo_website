@@ -138,7 +138,7 @@ SCENES = [
     Scene(
         "verify",
         "Verify before flight operations",
-        "Now test the setup in the field. | Launch a known Remote I D drone safely. | The bridge light should flash when it detects a drone. || Then, in R I D Two Cal Topo on your tablet or phone, open the main menu and choose the reception panel. | Confirm that Remote I D monitoring is active, that the drone appears, and that the bridge signal meter shows reception. | Also confirm that the drone's position and timestamp keep updating. | When the team is connected to a map, confirm that the track reaches the incident map.",
+        "Now test the setup in the field. | Launch a known Remote I D drone safely. | The bridge light should flash when it detects a drone. || Then, in R I D Two Cal Topo on your tablet or phone, open the main menu and choose the reception panel. | Confirm that Remote I D monitoring is active, that the drone appears, and that the bridge R S S I signal meter shows reception. | Also confirm that the drone's position and timestamp keep updating. | When the team is connected to a map, confirm that the track reaches the incident map.",
         30.0,
     ),
     Scene(
@@ -149,8 +149,8 @@ SCENES = [
     ),
     Scene(
         "checklist",
-        "Ready for operations",
-        "Before operations begin, confirm each item on this checklist. | Power, the antenna is vertical, useful line of sight, scanner status, live drone updates, and tracker or map publishing. || R I D Two Cal Topo supports situational awareness, but always visually verify that a received track corresponds to the drone in the field.",
+        "Review Checklist:",
+        "Before operations begin, review this checklist. | Confirm power, that the antenna is vertical, useful line of sight, scanner status, and live drone updates. | In R I D Two Cal Topo, verify the bridge R S S I. | Then confirm tracker or map publishing. || R I D Two Cal Topo supports situational awareness, but always visually verify that a received track corresponds to the drone in the field.",
         20.0,
     ),
 ]
@@ -541,6 +541,25 @@ def scene_pairing(t, duration, _photo):
     return im
 
 
+def draw_flight_track(d, t, path=None):
+    """Flight path on the map, as RID2Caltopo draws it: each update adds a vertex, the line grows
+    along the path, and the live position dot leads it. Shared by the bridge and team tutorials."""
+    path = path or [(225, 475), (280, 438), (338, 454), (397, 396), (455, 420), (518, 350), (575, 382)]
+    cycle = (t * .17) % 1.0
+    scaled = cycle * (len(path) - 1)
+    segment = min(len(path) - 2, int(scaled))
+    local = scaled - segment
+    completed = path[: segment + 1]
+    tx = path[segment][0] + (path[segment + 1][0] - path[segment][0]) * local
+    ty = path[segment][1] + (path[segment + 1][1] - path[segment][1]) * local
+    line_points = completed + [(tx, ty)]
+    if len(line_points) > 1:
+        d.line(line_points, fill=ORANGE, width=7, joint="curve")
+    for vx, vy in completed:
+        d.ellipse((vx - 7, vy - 7, vx + 7, vy + 7), fill=WHITE, outline=ORANGE, width=4)
+    d.ellipse((tx - 14, ty - 14, tx + 14, ty + 14), fill=ORANGE, outline=WHITE, width=3)
+
+
 def scene_verify(t, duration, map_image):
     im = base_frame()
     d = ImageDraw.Draw(im, "RGBA")
@@ -552,12 +571,7 @@ def scene_verify(t, duration, map_image):
     crop = crop.resize((593, 466), Image.Resampling.LANCZOS)
     im.alpha_composite(crop.convert("RGBA"), (81, 166))
     d = ImageDraw.Draw(im, "RGBA")
-    # Animated track marker to reinforce live updates.
-    p = (t * .08) % 1
-    tx = 250 + 240 * p
-    ty = 430 - 80 * math.sin(p * math.pi)
-    d.line((240, 455, tx, ty), fill=ORANGE, width=6)
-    d.ellipse((tx - 13, ty - 13, tx + 13, ty + 13), fill=ORANGE, outline=WHITE, width=3)
+    draw_flight_track(d, t)
     checks = ["Monitoring active", "Drone appears", "Position and time update", "Incident map receives track"]
     for i, label in enumerate(checks):
         yy = 220 + i * 86
@@ -614,8 +628,8 @@ def scene_zones(t, duration, _photo):
 def scene_checklist(t, duration, _photo):
     im = base_frame()
     d = ImageDraw.Draw(im, "RGBA")
-    add_header(d, 10, "Ready for operations")
-    items = ["Bridge powered", "Antenna vertical", "Useful line of sight", "Drone updates live", "Tracker / map verified"]
+    add_header(d, 10, "Review Checklist:")
+    items = ["Bridge powered", "Antenna vertical", "Useful line of sight", "Drone updates live", "Verify Bridge RSSI", "Tracker / map verified"]
     for i, label in enumerate(items):
         x = 95 + (i % 3) * 390
         y = 170 + (i // 3) * 145
