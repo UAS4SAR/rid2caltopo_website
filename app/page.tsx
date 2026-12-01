@@ -27,8 +27,8 @@ export const metadata: Metadata = pageMetadata({
 const freeCapabilities = [
   "Receive and display ASTM F3411 Remote ID broadcasts",
   "Record drone tracks locally on the phone or tablet",
-  "Publish tracks to CalTopo maps you can edit",
-  "Stream controller video locally for squinter review",
+  "Publish tracks to CalTopo maps in real time",
+  "Review controller video in real time as a squinter, and coordinate clues with IC",
   "Capture potential clues and use on-device anomaly assist",
 ];
 
@@ -83,7 +83,7 @@ const tutorials = [
   {
     duration: "5 min • Field video",
     title: "Stream drone video to RID2Caltopo",
-    copy: "Give a squinter a larger live view, bind video to Remote ID telemetry with the drone designator, and submit picture waypoints to the incident map.",
+    copy: "Give a squinter a larger live view to review in real time, bind video to Remote ID telemetry with the drone designator, and submit picture waypoints to the incident map.",
     videoSrc: "/stream-drone-video-to-rid2caltopo.mp4",
     captionsSrc: "/stream-drone-video-to-rid2caltopo.vtt",
     posterSrc: "/stream-drone-video-to-rid2caltopo-poster.jpg",
@@ -91,7 +91,7 @@ const tutorials = [
   {
     duration: "Offline maps",
     title: "Download and share maps before the mission",
-    copy: "Download USGS and USFS basemaps for offline use, then share available cached maps, terrain, and mapping layers in a map package. Sharing the USGS and USFS basemaps themselves is coming in an upcoming release (2.6.1).",
+    copy: "Download USGS and USFS basemaps for offline use, then share available cached maps, terrain, and mapping layers in a map package. Sharing the USGS and USFS basemaps themselves is available in the current release (2.6.1).",
     videoSrc: "/download-share-offline-maps.mp4",
     captionsSrc: "/download-share-offline-maps.vtt",
     posterSrc: "/download-share-offline-maps-poster.jpg",
@@ -136,16 +136,7 @@ export default function Home() {
             helping search teams see drones, preserve coverage, and coordinate
             operations from Android, iPhone, and iPad.
           </p>
-          <div className="hero-actions">
-            <a
-              className="button button-secondary"
-              href="https://github.com/UAS4SAR/RID2Caltopo"
-            >
-              Explore the source <ArrowIcon />
-            </a>
-          </div>
           <p className="availability-note">
-            <span className="availability-label">Download:</span>
             <a
               className="store-badge"
               href={playStoreUrl}
@@ -227,8 +218,8 @@ export default function Home() {
             <p className="step">STEP 03</p>
             <h3>RID2Caltopo records</h3>
             <p>
-              RID2Caltopo records tracks locally and directly to{" "}
-              <CalTopoLink /> maps you can edit.
+              RID2Caltopo records tracks locally and can write tracks to{" "}
+              <CalTopoLink /> incident maps in real time.
             </p>
           </article>
           <div className="flow-line" aria-hidden="true"><span>LOCAL VIDEO</span></div>
@@ -237,8 +228,10 @@ export default function Home() {
             <p className="step">STEP 04</p>
             <h3>Squinters review video</h3>
             <p>
-              Stream video locally from a drone to a tablet to engage squinters
-              in reviewing the live feed.
+              Stream video locally from a drone to a tablet so squinters can
+              review the drone&rsquo;s video stream in real time. Squinters
+              coordinate clue placement and reporting with Incident Command
+              (IC).
             </p>
           </article>
         </div>
@@ -447,7 +440,6 @@ export default function Home() {
               {tutorial.videoSrc === "/download-share-offline-maps.mp4" && (
                 <details className="tutorial-transcript">
                   <summary>Read the tutorial</summary>
-                  <p>Sharing USGS and USFS basemaps in a map package is coming in an upcoming release (2.6.1); the video and steps below include that workflow.</p>
                   <ol>
                     <li>While connected to the internet, open the operational map and frame the area you need. Open the map settings gear and choose Download Map.</li>
                     <li>Choose Current Visible Map or an available boundary. Select USGS Scanned Topo or USFS Topo and the zoom levels you need. You can also select Contours, DEM elevation data, and AOL obstacle tiles.</li>
@@ -575,8 +567,8 @@ export default function Home() {
         <div className="footer-links">
           <div>
             <strong>PROJECT</strong>
-            <a href="https://github.com/UAS4SAR/RID2Caltopo">App source</a>
-            <a href="https://github.com/UAS4SAR/r2c-tracker">Tracker source</a>
+            <a href="https://github.com/UAS4SAR/RID2Caltopo">App source code</a>
+            <a href="https://github.com/UAS4SAR/r2c-tracker">Tracker source code</a>
             <Link href="/tips">Tips &amp; tricks</Link>
           </div>
           <div>

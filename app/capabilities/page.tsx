@@ -13,8 +13,8 @@ export const metadata: Metadata = pageMetadata({
 const fieldCapabilities = [
   "Reliable ASTM F3411 Remote ID reception through a DroneScout Bridge",
   "Android or iOS devices",
-  "Direct track publishing to CalTopo maps you can edit",
-  "Local controller-video streaming for squinter review",
+  "Real-time track publishing to CalTopo maps",
+  "Real-time controller-video review by squinters, who coordinate clue placement and reporting with Incident Command (IC)",
   "Potential-clue capture and on-device anomaly assistance",
 ];
 
@@ -49,7 +49,7 @@ export default function CapabilitiesPage() {
           <p>
             A DroneScout Bridge is required for reliable Remote ID
             reception. The RID2Caltopo app records what it receives and can
-            publish to <CalTopoLink /> maps you can edit.
+            publish tracks to <CalTopoLink /> maps in real time.
           </p>
           <ul className="info-list">
             {fieldCapabilities.map((capability) => (
