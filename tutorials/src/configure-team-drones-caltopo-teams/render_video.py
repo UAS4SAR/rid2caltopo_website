@@ -98,7 +98,7 @@ SCENES = [
     b.Scene(
         "select_map",
         "Select the incident map",
-        "Now choose the incident map, in R I D Two Cal Topo. || At the top of the display, click the No Map chip to open a map. | If you need to switch between Teams and Personal credentials, click the Credentials link. Pick your organization's Teams credentials. | If the team map browser loads, the service-account tuple was entered correctly. | Browse the maps available to the service account and select one of your team's maps. | Confirm that the chosen map name is displayed at the top of the display. | The Connect Key is verified separately, by the live position test.",
+        "Now choose the incident map, in R I D Two Cal Topo. || At the top of the display, click the No map chip to open a map. | If you need to switch between Teams and Personal credentials, click the Credentials link. Pick your organization's Teams credentials. | If the team map browser loads, the service-account tuple was entered correctly. | Browse the maps available to the service account and select one of your team's maps. | Confirm that the chosen map name is displayed at the top of the display. | The Connect Key is verified separately, by the live position test.",
         25.0,
     ),
     b.Scene(
