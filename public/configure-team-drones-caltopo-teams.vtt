@@ -1,158 +1,280 @@
 WEBVTT
 
-00:00:00.200 --> 00:00:04.300
-This guide shows an organization administrator how to configure team drones
+00:00:00.550 --> 00:00:08.660
+This guide shows an organization administrator how to configure team drones and connect RID2Caltopo to a CalTopo Teams account.
 
-00:00:04.300 --> 00:00:08.500
-and connect RID2Caltopo to a CalTopo Teams account.
+00:00:09.910 --> 00:00:12.506
+This is a one-time configuration process.
 
-00:00:10.400 --> 00:00:16.600
-First, identify each team drone with its exact Remote ID, pilot call sign, and model.
+00:00:14.456 --> 00:00:20.921
+It uses up to three places: the CalTopo website, the RID2Caltopo app, and, optionally,
 
-00:00:16.800 --> 00:00:24.000
-Second, connect an authorized CalTopo Teams service account, add its tracking Connect Key, and choose the incident map.
+00:00:20.971 --> 00:00:24.178
+your organization's administration website.
 
-00:00:24.300 --> 00:00:30.100
+00:00:26.178 --> 00:00:27.984
+There are two parts to this setup.
+
+00:00:29.234 --> 00:00:34.780
+First, identify each team drone with its exact Remote ID, pilot callsign, and model,
+
+00:00:34.830 --> 00:00:37.045
+and choose how drones are claimed.
+
+00:00:38.295 --> 00:00:43.879
+Second, connect an authorized CalTopo Teams service account, add its tracking Connect Key,
+
+00:00:43.929 --> 00:00:45.632
+and choose the incident map.
+
+00:00:47.582 --> 00:00:53.639
 Together, these settings turn anonymous broadcasts into useful operational tracks and shared locations.
 
-00:00:31.600 --> 00:00:35.600
-A CalTopo team administrator starts in team admin and details.
+00:00:54.889 --> 00:00:58.459
+Personal CalTopo sign-in is covered in a separate tutorial.
 
-00:00:36.000 --> 00:00:41.600
-Create a service account with at least update permission for the team maps RID2Caltopo will use.
+00:00:59.309 --> 00:01:02.162
+Teams credentials remain the organization option.
 
-00:00:41.800 --> 00:00:46.200
-Record the team ID, credential ID, and one-time credential secret.
+00:01:04.162 --> 00:01:09.408
+First, on the CalTopo website, sign in as a CalTopo Team administrator.
 
-00:00:46.500 --> 00:00:52.100
-These three values authorize map browsing and track updates, but they do not create shared locations.
+00:01:11.358 --> 00:01:13.634
+Open Team Admin, then Details.
 
-00:01:01.600 --> 00:01:05.511
-Next, the CalTopo team administrator opens trackable devices.
+00:01:14.884 --> 00:01:20.719
+Create a service account with at least Update permission for the team maps RID2Caltopo will use.
 
-00:01:05.511 --> 00:01:09.102
-In the Access URL section, select Create New Access URL.
+00:01:21.969 --> 00:01:26.721
+Record the team ID, the credential ID, and the one-time credential secret.
 
-00:01:09.102 --> 00:01:16.540
-CalTopo displays a default Connect Key. Keep that unique default unless the team has a specific reason to change it.
+00:01:27.971 --> 00:01:33.863
+These three values authorize map browsing and track updates, but they do not create Shared Locations.
 
-00:01:16.540 --> 00:01:20.900
-Then select Create. The new key now appears in the Connect Key list.
+00:01:35.863 --> 00:01:41.260
+Still on the CalTopo website, the Team administrator now opens Trackable Devices.
 
-00:01:21.000 --> 00:01:26.800
-Select its information icon to view the Access URL details and the custom system reporting address.
+00:01:43.210 --> 00:01:47.499
+In the Access UR Ls section, select Create New Access URL.
 
-00:01:40.200 --> 00:01:45.500
-The credential secret appears only once when the CalTopo service account is created.
+00:01:48.749 --> 00:01:51.404
+CalTopo displays a default Connect Key.
 
-00:01:45.800 --> 00:01:51.700
+00:01:52.254 --> 00:01:57.647
+Keep that unique default unless the team has a specific reason to change it, then select Create.
+
+00:01:58.897 --> 00:02:01.390
+The new key now appears in the Connect Key list.
+
+00:02:02.640 --> 00:02:08.665
+Select its information icon to view the Access URL Details and the custom-system reporting address.
+
+00:02:12.165 --> 00:02:16.345
+Before leaving the CalTopo website, protect what you just created.
+
+00:02:17.595 --> 00:02:22.062
+The credential secret appears only once, when the service account is created.
+
+00:02:23.312 --> 00:02:29.322
 Copy it immediately and store the complete team configuration in your organization's approved password manager.
 
-00:01:52.000 --> 00:01:56.200
-Treat both the credential secret and Connect Key as sensitive integration values.
+00:02:30.572 --> 00:02:35.201
+Treat both the credential secret and the Connect Key as sensitive integration values.
 
-00:01:56.300 --> 00:02:00.900
-The Connect Key is separate from the service account tuple and does not replace it.
+00:02:36.451 --> 00:02:40.465
+The Connect Key is separate from the service-account tuple and does not replace it.
 
-00:02:04.700 --> 00:02:07.900
-Open Settings in your RID2Caltopo app.
+00:02:42.466 --> 00:02:46.451
+Now switch to the RID2Caltopo app on your phone or tablet.
 
-00:02:08.100 --> 00:02:13.400
-In Organization and RID Map, select the View or Edit RID map entries button.
+00:02:48.401 --> 00:02:50.686
+From the main menu, open Settings.
 
-00:02:19.700 --> 00:02:22.100
-Enter the organization's designator.
+00:02:51.936 --> 00:02:55.191
+Under Administration, open RID Map Entries.
 
-00:02:22.200 --> 00:02:28.200
-Add each team drone by specifying its exact Remote ID, pilot call sign, and drone description.
+00:02:56.041 --> 00:02:59.863
+On Android, the button reads View or Edit RID Map Entries.
 
-00:02:28.500 --> 00:02:32.700
-The drone designator is created automatically from the call sign and drone description.
+00:03:01.113 --> 00:03:02.912
+Settings use Save and Cancel.
 
-00:02:33.100 --> 00:02:35.500
-When every entry validates, select Save.
+00:03:03.762 --> 00:03:07.693
+Changes apply only when you save, and Cancel discards your edits.
 
-00:02:35.800 --> 00:02:38.300
-Then scroll down to CalTopo Teams Account.
+00:03:09.692 --> 00:03:12.588
+In RID Map Entries, add each team drone.
 
-00:02:46.800 --> 00:02:56.400
-In CalTopo Teams Account, enter the Team ID, Credential ID, Credential Secret, and the exact Connect Key from CalTopo's Connect Key list.
+00:03:14.538 --> 00:03:19.094
+Enter its exact Remote ID, the pilot callsign, and the drone model.
 
-00:02:56.600 --> 00:03:02.300
-Copy only the key itself, without fleet, a device ID, or the surrounding Access URL.
+00:03:19.944 --> 00:03:21.483
+The owner name is optional.
 
-00:03:02.500 --> 00:03:10.200
-RID2Caltopo places this key in each position report address so CalTopo associates the drone with the team's shared locations.
+00:03:22.733 --> 00:03:26.660
+The drone designator is created automatically from the callsign and model,
 
-00:03:10.600 --> 00:03:14.400
-Leave the normal domain as caltopo.com, then select Save.
+00:03:26.710 --> 00:03:30.636
+and the organization designator is stored once and applied to every entry.
 
-00:03:22.000 --> 00:03:25.800
-Choose Connect to CalTopo Map. If the team map browser loads,
+00:03:31.886 --> 00:03:37.359
+For an organization device, saving requires an account with the config administrator role,
 
-00:03:25.800 --> 00:03:28.500
-the service account tuple was entered correctly.
+00:03:37.409 --> 00:03:40.243
+so refresh access if the app reports read-only.
 
-00:03:28.600 --> 00:03:32.900
-Browse the maps available to the service account, then select one of your team's maps.
+00:03:42.193 --> 00:03:44.700
+Select Save, or Cancel to discard.
 
-00:03:33.200 --> 00:03:36.300
-Confirm that the chosen map name and map ID are displayed.
+00:03:45.950 --> 00:03:49.765
+This callsign is filled in for the pilot when they choose Mine or Not Mine.
 
-00:03:36.600 --> 00:03:40.200
-The Connect Key is verified separately by the live position test.
+00:03:51.765 --> 00:03:57.945
+Next, still in Settings, find Organization and operational defaults, and set Drone Ownership.
 
-00:03:46.900 --> 00:03:50.000
-Before a mission, enable the shared locations layer
+00:03:59.895 --> 00:04:03.534
+It decides which detected drones prompt the pilot to claim them.
 
-00:03:50.100 --> 00:03:53.100
-and power on a known team aircraft in a safe test area.
+00:04:04.784 --> 00:04:08.140
+Choose All detected drones, Drones streaming to this device,
 
-00:03:53.300 --> 00:03:57.600
-Confirm that RID2Caltopo shows the expected call sign and model.
+00:04:08.190 --> 00:04:11.547
+or Drones streaming to this device within the same incident.
 
-00:03:57.900 --> 00:04:00.200
-The position and timestamp continue updating.
+00:04:12.797 --> 00:04:16.126
+The choice is saved on the device and takes effect immediately.
 
-00:04:00.500 --> 00:04:02.900
-A shared location appears through the Connect Key,
+00:04:17.376 --> 00:04:22.566
+For an organization device, a config administrator then distributes it from System Admin,
 
-00:04:02.900 --> 00:04:06.700
-and a test track reaches the correct incident map and track folder.
+00:04:22.616 --> 00:04:24.804
+as described at the end of this guide.
 
-00:04:07.000 --> 00:04:11.300
+00:04:26.804 --> 00:04:30.256
+Now, scroll to CalTopo Teams Account in Settings.
+
+00:04:32.206 --> 00:04:35.539
+Enter the team ID, credential ID, credential secret,
+
+00:04:35.589 --> 00:04:40.419
+and the exact Connect Key from the Connect Key list on the CalTopo website.
+
+00:04:41.669 --> 00:04:47.853
+Copy only the key itself, without FLEET, a device ID, or the surrounding Access URL.
+
+00:04:49.103 --> 00:04:53.130
+RID2Caltopo places this key in each position-report address,
+
+00:04:53.180 --> 00:04:57.547
+so CalTopo associates the drone with the team's Shared Locations.
+
+00:04:58.797 --> 00:05:03.964
+Leave the normal domain as caltopo.com, then select Save at the bottom of Settings.
+
+00:05:05.964 --> 00:05:09.576
+Now choose the incident map, in RID2Caltopo.
+
+00:05:11.526 --> 00:05:15.314
+At the top of the display, click the No map chip to open a map.
+
+00:05:16.564 --> 00:05:21.538
+If you need to switch between Teams and Personal credentials, click the Credentials link.
+
+00:05:22.388 --> 00:05:24.936
+Pick your organization's Teams credentials.
+
+00:05:26.186 --> 00:05:30.591
+If the team map browser loads, the service-account tuple was entered correctly.
+
+00:05:31.841 --> 00:05:36.207
+Browse the maps available to the service account and select one of your team's maps.
+
+00:05:37.457 --> 00:05:41.273
+Confirm that the chosen map name is displayed at the top of the display.
+
+00:05:42.523 --> 00:05:46.537
+The Connect Key is verified separately, by the live position test.
+
+00:05:48.537 --> 00:05:50.976
+Before a mission, test the whole setup.
+
+00:05:52.926 --> 00:05:58.055
+First, on the CalTopo website, enable the Shared Locations layer on the map.
+
+00:05:59.305 --> 00:06:02.098
+Then take a known team drone to a safe test area.
+
+00:06:02.948 --> 00:06:07.066
+Powering it on is usually not enough to start its Remote ID broadcast.
+
+00:06:07.916 --> 00:06:10.920
+The pilot usually needs to start the propellers spinning.
+
+00:06:12.870 --> 00:06:17.225
+In RID2Caltopo, confirm that the expected callsign and model appear,
+
+00:06:17.275 --> 00:06:20.723
+and that the position and timestamp continue updating.
+
+00:06:21.973 --> 00:06:25.158
+Next, confirm the drone as Mine when the app asks.
+
+00:06:26.008 --> 00:06:28.553
+Nothing is sent to CalTopo until you do.
+
+00:06:30.503 --> 00:06:35.593
+Then, on the CalTopo map, confirm that a shared location appears through the Connect Key,
+
+00:06:35.643 --> 00:06:39.751
+and that a test track reaches the correct incident map and track folder.
+
+00:06:41.001 --> 00:06:45.476
 If any identity is wrong, stop and correct the mapping before operations.
 
-00:04:21.800 --> 00:04:25.100
-Your setup is ready when the team drones are identified.
+00:06:47.477 --> 00:06:52.810
+Your setup is ready when the team drones are identified, the credential secret is protected,
 
-00:04:25.400 --> 00:04:27.300
-The credential secret is protected.
+00:06:52.860 --> 00:06:57.550
+the Connect Key produces a shared location, the correct incident map is selected,
 
-00:04:27.600 --> 00:04:29.900
-The Connect Key produces a shared location.
+00:06:57.600 --> 00:06:59.540
+and a known-drone test has passed.
 
-00:04:30.200 --> 00:04:34.400
-The correct incident map is selected, and a known aircraft test has passed.
+00:07:01.490 --> 00:07:05.104
+Recheck the selected map at the start of every operational period.
 
-00:04:34.700 --> 00:04:38.100
-Re-check the selected map at the start of every operational period.
+00:07:08.604 --> 00:07:10.924
+Finally, here is an optional step.
 
-00:04:43.900 --> 00:04:49.300
-Before installing an organization configuration, enable a secure screen lock on every
+00:07:12.174 --> 00:07:16.184
+It is available to organizations that have an R2C Tracker account.
 
-00:04:49.800 --> 00:04:53.400
-authorized phone or tablet. Then open Settings, Developer Tools,
+00:07:17.034 --> 00:07:22.136
+If your organization does not, skip this step and configure each device as shown earlier.
 
-00:04:53.700 --> 00:04:57.400
-and export ORG config. Share the generated QR code or token
+00:07:24.086 --> 00:07:26.871
+On your organization's administration website,
 
-00:04:57.500 --> 00:05:01.500
-only through your organization's approved secure channel. After import,
+00:07:26.921 --> 00:07:31.124
+a config administrator signs in and opens Organization Configuration.
 
-00:05:01.800 --> 00:05:05.400
-RID2Caltopo requires the device owner to authenticate
+00:07:32.374 --> 00:07:39.463
+The administrator pulls the verified CalTopo credentials and drone list from a connected RID2Caltopo device.
 
-00:05:05.500 --> 00:05:11.800
-with a biometric, passcode, PIN, pattern, or password whenever organization access is locked.
+00:07:40.713 --> 00:07:46.303
+Review what changed, including added, removed, and changed drones and the Drone Ownership setting,
 
+00:07:46.353 --> 00:07:47.915
+then approve and publish it.
+
+00:07:49.865 --> 00:07:53.401
+New devices join with the organization's enrollment QR code,
+
+00:07:53.451 --> 00:07:56.927
+scanned on each device with Import Config in the main menu.
+
+00:07:58.177 --> 00:08:01.300
+Share that code only through your approved secure channel,
+
+00:08:01.350 --> 00:08:05.021
+and enable a secure screen lock on every authorized phone or tablet.

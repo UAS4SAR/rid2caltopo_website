@@ -1,0 +1,8 @@
+# Rendered output of the tutorial scripts (see README.md). Final videos are
+# published from ../public/, not from here.
+build/
+__pycache__/
+*.pyc
+*.aiff
+*.wav
+.DS_Store
