@@ -886,3 +886,13 @@ test("tutorials do not mention session cookies, Settings-based incident selectio
     assert.doesNotMatch(text, /open the incident setting/i);
   }
 });
+
+test("stream tutorial carries the controller notes: USB-C microphone dongle and the Autel EVO 640T subnet", async () => {
+  const html = await (await render()).text();
+  assert.match(html, /lower-end DJI controller/);
+  assert.match(html, /USB-C microphone dongle/);
+  assert.match(html, /Autel EVO 640T/);
+  assert.match(html, /192\.168\.1\.x/);
+  assert.match(html, /192\.168\.50\.x/);
+  assert.match(html, /https:\/\/a\.co\/d\/0i6BR9Sq/);
+});
