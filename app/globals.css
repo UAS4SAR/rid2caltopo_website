@@ -2324,6 +2324,18 @@ footer {
   margin: 0.5em 0;
 }
 
+.tutorial-transcript a {
+  color: var(--accent-text);
+  font-weight: 600;
+  overflow-wrap: anywhere;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.tutorial-transcript a:hover {
+  color: var(--orange);
+}
+
 /* Accessibility: palette tokens re-pointed on dark sections so accents,
    muted text and focus rings keep AA contrast there too. */
 .trust-strip,

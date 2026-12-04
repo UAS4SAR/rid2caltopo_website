@@ -460,7 +460,7 @@ export default function Home() {
                   {tutorial.videoSrc?.startsWith("/stream-drone-video-to-rid2caltopo.mp4") && (
                     <p>
                       Example USB-C microphone dongle for lower-end DJI controllers (an example only, not an endorsement):{" "}
-                      <a href="https://a.co/d/0i6BR9Sq" target="_blank" rel="noreferrer">
+                      <a className="transcript-link" href="https://a.co/d/0i6BR9Sq" target="_blank" rel="noopener">
                         USB-C mini microphone on Amazon
                       </a>
                     </p>

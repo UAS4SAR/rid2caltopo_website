@@ -25,7 +25,7 @@ _PHRASES = [
     (r"\bCal Topo\b", "CalTopo"),
     (r"\bD S one hundred\b", "DS100"),
     (r"\bD S one ten\b", "DS110"),
-    (r"\bAutel Evo six forty T\b", "Autel EVO 640T"),
+    (r"\bAutel Evo two Dual six forty T\b", "Autel EVO 2 Dual 640T"),
     (r"\bone nine two dot one six eight dot one dot X\b", "192.168.1.x"),
     (r"\bone nine two dot one six eight dot fifty dot X\b", "192.168.50.x"),
     (r"\bU S B C\b", "USB-C"),
