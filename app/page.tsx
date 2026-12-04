@@ -81,10 +81,10 @@ const tutorials = [
     posterSrc: "/configure-team-drones-caltopo-teams-poster.jpg",
   },
   {
-    duration: "7 min • Field video",
+    duration: "8 min • Field video",
     title: "Stream drone video to RID2Caltopo",
     copy: "Give a squinter a live view to review in real time, pair video with the drone’s position, confirm recording, mark the drone Mine or Not Mine, and capture clues to coordinate with Incident Command.",
-    videoSrc: "/stream-drone-video-to-rid2caltopo.mp4?rev=20261129b-paced-context",
+    videoSrc: "/stream-drone-video-to-rid2caltopo.mp4?rev=20261204a-autel-name",
     captionsSrc: "/stream-drone-video-to-rid2caltopo.vtt",
     posterSrc: "/stream-drone-video-to-rid2caltopo-poster.jpg",
   },
@@ -457,6 +457,14 @@ export default function Home() {
                   {tutorialTranscripts[tutorial.captionsSrc].map((paragraph) => (
                     <p key={paragraph}><CalTopoText text={paragraph} /></p>
                   ))}
+                  {tutorial.videoSrc?.startsWith("/stream-drone-video-to-rid2caltopo.mp4") && (
+                    <p>
+                      Example USB-C microphone dongle for lower-end DJI controllers (an example only, not an endorsement):{" "}
+                      <a className="transcript-link" href="https://a.co/d/0i6BR9Sq" target="_blank" rel="noopener">
+                        USB-C mini microphone on Amazon
+                      </a>
+                    </p>
+                  )}
                 </details>
               )}
               {tutorial.videoSrc ? (

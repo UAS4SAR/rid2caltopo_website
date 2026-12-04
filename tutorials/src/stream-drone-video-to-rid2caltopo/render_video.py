@@ -56,7 +56,7 @@ SCENES = [
     b.Scene(
         "network",
         "Put both devices on one network",
-        "First, set up the network. This involves two devices: the drone controller, and the device running R I D Two Cal Topo. || Connect the drone controller and the R I D Two Cal Topo device to the same local Wi-Fi network. | The controller must be able to reach the address that R I D Two Cal Topo displays. | Avoid guest networks or access points that isolate connected devices. | Keep the network local and operationally controlled.",
+        "First, set up the network. This involves two devices: the drone controller, and the device running R I D Two Cal Topo. || Connect the drone controller and the R I D Two Cal Topo device to the same local Wi-Fi network. | The controller must be able to reach the address that R I D Two Cal Topo displays. | Avoid guest networks or access points that isolate connected devices. | Keep the network local and operationally controlled. || One note for Autel controllers. | If you fly an Autel Evo two Dual six forty T, its controller sends any one nine two dot one six eight dot one dot X address to the drone, instead of to your network. | So set your hotspot or access point to a different network range, such as one nine two dot one six eight dot fifty dot X. | Otherwise, the video stream can't reach R I D Two Cal Topo.",
         24.0,
     ),
     b.Scene(
@@ -74,7 +74,7 @@ SCENES = [
     b.Scene(
         "controller",
         "Enter the address in the controller",
-        "Now switch to the drone controller. || In the drone controller, open its video streaming or custom R T M P settings. | Menu names vary by manufacturer. | Enter the complete address from R I D Two Cal Topo, including the drone designator at the end. || Start the controller's video stream after the drone and the R I D Two Cal Topo device are ready.",
+        "Now switch to the drone controller. || First, if you use a lower-end D J I controller, plug in a U S B C microphone dongle. These controllers will not stream video without one. | An example is linked on the tutorial page. || In the drone controller, open its video streaming or custom R T M P settings. | Menu names vary by manufacturer. | Enter the complete address from R I D Two Cal Topo, including the drone designator at the end. || Start the controller's video stream after the drone and the R I D Two Cal Topo device are ready.",
         25.0,
     ),
     b.Scene(
@@ -234,6 +234,9 @@ def scene_network(t, duration, _asset):
     b.round_rect(d, (420, 545, 860, 625), 16, NAVY)
     d.text((640, 570), "SAME LOCAL WI-FI", font=F_SMALL_B, fill=WHITE, anchor="mm")
     d.text((640, 600), "No guest or client isolation", font=F_SMALL, fill=MUTED, anchor="mm")
+    b.round_rect(d, (85, 138, 1195, 205), 14, WHITE, ORANGE, 3)
+    d.text((640, 160), "AUTEL EVO 2 DUAL 640T", font=F_TINY, fill=ORANGE, anchor="mm")
+    d.text((640, 186), "Use a hotspot range other than 192.168.1.x, such as 192.168.50.x", font=F_SMALL_B, fill=INK, anchor="mm")
     progress(d, 2, t / duration, dark=False)
     return im
 
@@ -299,9 +302,9 @@ def scene_controller(t, duration, _asset):
         d.text((140, y + 50), value, font=F_SMALL_B, fill=INK)
     b.round_rect(d, (115, 565, 755, 620), 12, ORANGE)
     d.text((435, 592), "START LIVE STREAM", font=F_SMALL_B, fill=WHITE, anchor="mm")
-    notes = ["Menu names vary", "Use the complete address", "Keep the designator at the end"]
+    notes = ["Lower-end DJI controllers: plug in a USB-C microphone dongle (example on the tutorial page)", "Menu names vary", "Use the complete address", "Keep the designator at the end"]
     for i, value in enumerate(notes):
-        y = 245 + i * 92
+        y = 225 + i * 100
         check(d, (865, y), t > .4 + i * .35, 17)
         b.draw_wrapped(d, value, (900, y - 14), 285, F_SMALL_B, INK, 4)
     progress(d, 5, t / duration, dark=False)
