@@ -84,7 +84,7 @@ const tutorials = [
     duration: "8 min • Field video",
     title: "Stream drone video to RID2Caltopo",
     copy: "Give a squinter a live view to review in real time, pair video with the drone’s position, confirm recording, mark the drone Mine or Not Mine, and capture clues to coordinate with Incident Command.",
-    videoSrc: "/stream-drone-video-to-rid2caltopo.mp4?rev=20261202a-controller-notes",
+    videoSrc: "/stream-drone-video-to-rid2caltopo.mp4?rev=20261204a-autel-name",
     captionsSrc: "/stream-drone-video-to-rid2caltopo.vtt",
     posterSrc: "/stream-drone-video-to-rid2caltopo-poster.jpg",
   },

@@ -45,233 +45,233 @@ Keep the network local and operationally controlled.
 00:01:17.904 --> 00:01:19.771
 One note for Autel controllers.
 
-00:01:21.021 --> 00:01:28.183
-If you fly an Autel EVO 640T, its controller sends any 192.168.1.x address to the drone,
+00:01:21.021 --> 00:01:28.753
+If you fly an Autel EVO 2 Dual 640T, its controller sends any 192.168.1.x address to the drone,
 
-00:01:28.233 --> 00:01:30.396
+00:01:28.803 --> 00:01:30.965
 instead of to your network.
 
-00:01:31.646 --> 00:01:39.168
+00:01:32.215 --> 00:01:39.737
 So set your hotspot or access point to a different network range, such as 192.168.50.x.
 
-00:01:40.418 --> 00:01:44.531
+00:01:40.987 --> 00:01:45.100
 Otherwise, the video stream can't reach RID2Caltopo.
 
-00:01:46.530 --> 00:01:50.167
+00:01:47.099 --> 00:01:50.736
 Next, switch to the RID2Caltopo device.
 
-00:01:51.417 --> 00:01:53.474
+00:01:51.986 --> 00:01:54.043
 Open RID2Caltopo.
 
-00:01:54.324 --> 00:01:56.677
+00:01:54.893 --> 00:01:57.246
 The map and video share one workspace.
 
-00:01:58.627 --> 00:02:03.357
+00:01:59.196 --> 00:02:03.926
 Until a stream arrives, the video pane shows Controller RTMP setup.
 
-00:02:04.607 --> 00:02:10.173
+00:02:05.176 --> 00:02:10.742
 It lists this device's Wi-Fi address and, when connected by cable, its Ethernet address.
 
-00:02:11.423 --> 00:02:15.197
+00:02:11.992 --> 00:02:15.766
 Use the address for the network that connects this device and the controller.
 
-00:02:16.447 --> 00:02:21.494
+00:02:17.016 --> 00:02:22.063
 Tapping the placeholder at the end of the address lists the designators of your registered drones.
 
-00:02:23.494 --> 00:02:25.498
+00:02:24.063 --> 00:02:26.067
 The address ends with a placeholder.
 
-00:02:26.748 --> 00:02:30.687
+00:02:27.317 --> 00:02:31.256
 Replace the placeholder with the exact drone designator for this drone.
 
-00:02:31.937 --> 00:02:35.479
+00:02:32.506 --> 00:02:36.048
 You can find the designator for each drone in your team drone setup.
 
-00:02:36.729 --> 00:02:43.391
+00:02:37.298 --> 00:02:43.960
 For example, the designator 1SAR7min4p becomes the final part of the RTMP address.
 
-00:02:44.641 --> 00:02:48.064
+00:02:45.210 --> 00:02:48.633
 Spelling matters, although matching is not case sensitive.
 
-00:02:50.064 --> 00:02:52.006
+00:02:50.633 --> 00:02:52.575
 Now switch to the drone controller.
 
-00:02:53.956 --> 00:02:59.701
+00:02:54.525 --> 00:03:00.270
 First, if you use a lower-end DJI controller, plug in a USB-C microphone dongle.
 
-00:03:00.551 --> 00:03:03.506
+00:03:01.120 --> 00:03:04.075
 These controllers will not stream video without one.
 
-00:03:04.756 --> 00:03:07.443
+00:03:05.325 --> 00:03:08.012
 An example is linked on the tutorial page.
 
-00:03:09.393 --> 00:03:14.193
+00:03:09.962 --> 00:03:14.762
 In the drone controller, open its video streaming or custom RTMP settings.
 
-00:03:15.443 --> 00:03:17.765
+00:03:16.012 --> 00:03:18.334
 Menu names vary by manufacturer.
 
-00:03:19.015 --> 00:03:24.569
+00:03:19.584 --> 00:03:25.138
 Enter the complete address from RID2Caltopo, including the drone designator at the end.
 
-00:03:26.519 --> 00:03:31.952
+00:03:27.088 --> 00:03:32.521
 Start the controller's video stream after the drone and the RID2Caltopo device are ready.
 
-00:03:33.952 --> 00:03:36.707
+00:03:34.521 --> 00:03:37.276
 Now let's see where the drone's position comes from.
 
-00:03:38.657 --> 00:03:39.975
+00:03:39.226 --> 00:03:40.544
 There are two sources.
 
-00:03:41.225 --> 00:03:44.932
+00:03:41.794 --> 00:03:45.501
 For DJI Enterprise drones running the DJI Pilot 2 app,
 
-00:03:44.982 --> 00:03:49.664
+00:03:45.551 --> 00:03:50.233
 RID2Caltopo takes the drone's position from the video stream itself.
 
-00:03:50.914 --> 00:03:57.529
+00:03:51.483 --> 00:03:58.098
 For other drones, RID2Caltopo uses the drone's Remote ID broadcast, received through a bridge.
 
-00:03:58.779 --> 00:04:04.752
+00:03:59.348 --> 00:04:05.321
 The designator matches the stream to the configured team drone, so position, heading, altitude,
 
-00:04:04.802 --> 00:04:07.542
+00:04:05.371 --> 00:04:08.111
 and identity land on the correct video tile.
 
-00:04:09.541 --> 00:04:13.132
+00:04:10.110 --> 00:04:13.701
 Now check the result on the RID2Caltopo device.
 
-00:04:15.082 --> 00:04:21.475
+00:04:15.651 --> 00:04:22.044
 Confirm that the video tile turns healthy, shows the expected drone label, and displays updating position.
 
-00:04:22.725 --> 00:04:26.654
+00:04:23.294 --> 00:04:27.223
 If the designator does not match, the app offers to pair the stream.
 
-00:04:27.904 --> 00:04:33.587
+00:04:28.473 --> 00:04:34.156
 Choose Save mapping to keep the pairing for future streams, or Pair for this session to use it only now.
 
-00:04:34.837 --> 00:04:37.410
+00:04:35.406 --> 00:04:37.979
 Correcting the controller address is preferred,
 
-00:04:37.460 --> 00:04:41.705
+00:04:38.029 --> 00:04:42.274
 because the configured designator then works on every authorized team device.
 
-00:04:43.706 --> 00:04:46.600
+00:04:44.274 --> 00:04:47.168
 Next, check that the video is being recorded.
 
-00:04:48.550 --> 00:04:54.406
+00:04:49.118 --> 00:04:54.974
 Every live video view shows whether it is being recorded, including the small picture-in-picture over the map.
 
-00:04:55.656 --> 00:04:58.831
+00:04:56.224 --> 00:04:59.399
 A red REC marker means the stream is being recorded.
 
-00:05:00.081 --> 00:05:02.709
+00:05:00.649 --> 00:05:03.277
 An amber Not Recording marker means it is not.
 
-00:05:03.959 --> 00:05:09.763
+00:05:04.527 --> 00:05:10.331
 When a stream connects without being recorded, the app also speaks a warning: Video not recording.
 
-00:05:11.713 --> 00:05:15.328
+00:05:12.281 --> 00:05:15.896
 A prompt titled Video is not being recorded explains why.
 
-00:05:16.578 --> 00:05:22.284
+00:05:17.146 --> 00:05:22.852
 If Capture Streams is off, choose Turn on, or tap the amber marker, to start recording.
 
-00:05:23.534 --> 00:05:26.913
+00:05:24.102 --> 00:05:27.481
 Not now leaves capture off, and the marker stays amber.
 
-00:05:28.913 --> 00:05:33.253
+00:05:29.481 --> 00:05:33.821
 When the drone appears, the pilot confirms it in RID2Caltopo.
 
-00:05:35.203 --> 00:05:37.663
+00:05:35.771 --> 00:05:38.231
 First, enter the pilot callsign.
 
-00:05:38.513 --> 00:05:40.228
+00:05:39.081 --> 00:05:40.796
 The callsign is required.
 
-00:05:41.478 --> 00:05:45.349
+00:05:42.046 --> 00:05:45.917
 If the team drone entry includes a callsign, the app fills it in.
 
-00:05:46.599 --> 00:05:52.885
+00:05:47.167 --> 00:05:53.453
 Until a callsign is entered, the panel shows Pilot callsign required, and the drone cannot be confirmed.
 
-00:05:54.835 --> 00:05:56.525
+00:05:55.403 --> 00:05:57.093
 Then choose Mine or Not Mine.
 
-00:05:57.375 --> 00:05:59.465
+00:05:57.943 --> 00:06:00.033
 Both buttons sit at the top of the panel.
 
-00:06:00.715 --> 00:06:05.929
+00:06:01.283 --> 00:06:06.497
 Mine confirms the flight as yours, so its track can publish to the selected incident map.
 
-00:06:07.179 --> 00:06:08.946
+00:06:07.747 --> 00:06:09.514
 Not Mine leaves it unconfirmed.
 
-00:06:10.946 --> 00:06:12.668
+00:06:11.515 --> 00:06:13.237
 Now, the squinter's view.
 
-00:06:14.618 --> 00:06:21.116
+00:06:15.187 --> 00:06:21.685
 The squinter can use the split video and map view, focus one stream, or enter full screen for a larger image.
 
-00:06:22.366 --> 00:06:24.951
+00:06:22.935 --> 00:06:25.520
 The incident map also shows search assignments,
 
-00:06:25.001 --> 00:06:28.875
+00:06:25.570 --> 00:06:29.444
 so the squinter can see where the drone is relative to its assignment.
 
-00:06:30.825 --> 00:06:34.293
+00:06:31.394 --> 00:06:34.862
 The pilot remains responsible for flight safety and control.
 
-00:06:35.543 --> 00:06:40.008
+00:06:36.112 --> 00:06:40.577
 The squinter reviews the video stream in real time, communicates observations,
 
-00:06:40.058 --> 00:06:43.887
+00:06:40.627 --> 00:06:44.456
 and coordinates clue placement and reporting with Incident Command.
 
-00:06:45.137 --> 00:06:49.279
+00:06:45.706 --> 00:06:49.848
 The squinter does this without distracting the pilot during critical maneuvers.
 
-00:06:51.279 --> 00:06:56.170
+00:06:51.848 --> 00:06:56.739
 Now, capture a clue from the video, on the RID2Caltopo device.
 
-00:06:58.120 --> 00:07:01.519
+00:06:58.689 --> 00:07:02.088
 Tap the camera button on the video to capture the current frame.
 
-00:07:03.469 --> 00:07:06.805
+00:07:04.038 --> 00:07:07.374
 In Submit Clue, enter a useful title and description.
 
-00:07:08.055 --> 00:07:12.952
+00:07:08.624 --> 00:07:13.521
 RID2Caltopo combines the frame with the drone's position, heading, altitude,
 
-00:07:13.002 --> 00:07:16.012
+00:07:13.571 --> 00:07:16.581
 and gimbal pitch to estimate the clue location.
 
-00:07:17.262 --> 00:07:20.453
+00:07:17.831 --> 00:07:21.022
 When the video includes gimbal pitch, the app uses it.
 
-00:07:21.303 --> 00:07:23.721
+00:07:21.872 --> 00:07:24.290
 Otherwise, enter the pitch as a number.
 
-00:07:25.671 --> 00:07:29.097
+00:07:26.240 --> 00:07:29.666
 Select Submit to send the picture waypoint to the incident map,
 
-00:07:29.147 --> 00:07:32.740
+00:07:29.716 --> 00:07:33.309
 or Mark Local Only to save it on this device without uploading it.
 
-00:07:33.990 --> 00:07:38.692
+00:07:34.559 --> 00:07:39.261
 Submitted clues are saved on the device first, and retried if the connection drops.
 
-00:07:40.691 --> 00:07:43.977
+00:07:41.260 --> 00:07:44.546
 Before launch, verify each item on this checklist.
 
-00:07:45.227 --> 00:07:52.162
+00:07:45.796 --> 00:07:52.731
 The shared network, the exact RTMP address, the drone designator, streaming video, the position source,
 
-00:07:52.212 --> 00:07:56.230
+00:07:52.781 --> 00:07:56.799
 the recording marker, and the selected CalTopo incident map.
 
-00:07:58.180 --> 00:08:00.514
+00:07:58.749 --> 00:08:01.083
 Test one picture waypoint in a safe area,
 
-00:08:00.564 --> 00:08:05.398
+00:08:01.133 --> 00:08:05.967
 so the pilot and squinter both understand the workflow before an operational search.
