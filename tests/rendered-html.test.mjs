@@ -96,12 +96,12 @@ test("renders the RID2Caltopo landing page and app-icon metadata", async () => {
   assert.doesNotMatch(html, /prepare-mutual-aid-package\.mp4/);
   assert.match(html, /Connect your [\s\S]*?CalTopo[\s\S]*? account/);
   assert.match(html, /src="\/connect-personal-caltopo-account\.mp4(\?rev=[^"]*)?"/);
-  assert.match(html, /kind="captions"[^>]*src="\/connect-personal-caltopo-account\.vtt"/);
+  assert.match(html, /kind="captions"[^>]*src="\/connect-personal-caltopo-account\.vtt(\?rev=[^"]*)?"/);
   assert.match(html, /Read the tutorial/);
   assert.match(html, /check the confirmation box and tap Sync Account/);
   assert.match(html, /Download and share maps before the mission/);
   assert.match(html, /src="\/download-share-offline-maps\.mp4(\?rev=[^"]*)?"/);
-  assert.match(html, /kind="captions"[^>]*src="\/download-share-offline-maps\.vtt"/);
+  assert.match(html, /kind="captions"[^>]*src="\/download-share-offline-maps\.vtt(\?rev=[^"]*)?"/);
   assert.match(html, /packages include available cached USGS and USFS basemaps/);
   assert.match(html, /Map Management &gt; Export Map Package/);
   assert.doesNotMatch(html, /cost-sharing/i);
@@ -763,13 +763,17 @@ test("README documents this site rather than the starter template", async () => 
 
 test("every tutorial video has an English WebVTT caption track and well-formed cues", async () => {
   const html = await (await render("rid2caltopo.com")).text();
-  const videos = [...html.matchAll(/<source src="\/([a-z0-9-]+)\.mp4/g)].map((m) => m[1]);
+  const videos = [...html.matchAll(/<source src="\/([a-z0-9-]+)\.mp4(\?rev=[^"]*)?"/g)].map((m) => [m[1], m[2] ?? ""]);
   assert.equal(videos.length, 6);
-  for (const name of videos) {
+  for (const [name, rev] of videos) {
+    assert.match(rev, /^\?rev=/, `${name} video is cache-busted`);
     assert.match(
       html,
-      new RegExp(`<track[^>]*src="/${name}\\.vtt"[^>]*srcLang="en"|<track[^>]*src="/${name}\\.vtt"[^>]*srclang="en"`, "i"),
-      `${name} has a caption track`,
+      new RegExp(
+        `<track[^>]*src="/${name}\\.vtt${rev.replace(/[?]/g, "\\?")}"[^>]*srcLang="en"|<track[^>]*src="/${name}\\.vtt${rev.replace(/[?]/g, "\\?")}"[^>]*srclang="en"`,
+        "i",
+      ),
+      `${name} has a caption track with the same rev as its video`,
     );
     const vtt = await readFile(new URL(`../public/${name}.vtt`, import.meta.url), "utf8");
     assert.ok(vtt.startsWith("WEBVTT\n"), `${name}.vtt header`);

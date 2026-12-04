@@ -60,51 +60,60 @@ const tutorials = [
     duration: "Getting started",
     title: "Connect your CalTopo account",
     copy: "Sign in with your personal CalTopo account to work with maps you can access. Teams credentials remain an option for organizations.",
-    videoSrc: "/connect-personal-caltopo-account.mp4?rev=20261130a-nomap",
-    captionsSrc: "/connect-personal-caltopo-account.vtt",
+    slug: "connect-personal-caltopo-account",
+    rev: "20261130a-nomap",
     posterSrc: "/connect-personal-caltopo-account-poster.jpg",
   },
   {
     duration: "6 min • Field setup",
     title: "Set up the DroneScout Bridge",
     copy: "Choose a DS100 or DS110 bridge (DJI Enterprise drones on Pilot 2 don’t need one), enable Relay ping, place it for useful line of sight, and verify reception before operations.",
-    videoSrc: "/dronescout-bridge-setup.mp4?rev=20261129c-feedback",
-    captionsSrc: "/dronescout-bridge-setup.vtt",
+    slug: "dronescout-bridge-setup",
+    rev: "20261129c-feedback",
     posterSrc: "/dronescout-bridge-setup-poster.jpg",
   },
   {
     duration: "8 min • Teams configuration",
     title: "Configure team drones and organization access",
     copy: "Create a CalTopo tracking Access URL and Connect Key, add your organization’s drones and API tuple, verify Shared Locations and a team map, set Drone Ownership, and protect ORG access with the device screen lock. This is a one-time setup; organizations with an r2c-tracker account can optionally distribute the configuration from System Admin.",
-    videoSrc: "/configure-team-drones-caltopo-teams.mp4?rev=20261130a-nomap",
-    captionsSrc: "/configure-team-drones-caltopo-teams.vtt",
+    slug: "configure-team-drones-caltopo-teams",
+    rev: "20261130a-nomap",
     posterSrc: "/configure-team-drones-caltopo-teams-poster.jpg",
   },
   {
     duration: "8 min • Field video",
     title: "Stream drone video to RID2Caltopo",
     copy: "Give a squinter a live view to review in real time, pair video with the drone’s position, confirm recording, mark the drone Mine or Not Mine, and capture clues to coordinate with Incident Command.",
-    videoSrc: "/stream-drone-video-to-rid2caltopo.mp4?rev=20261204a-autel-name",
-    captionsSrc: "/stream-drone-video-to-rid2caltopo.vtt",
+    slug: "stream-drone-video-to-rid2caltopo",
+    rev: "20261204a-autel-name",
     posterSrc: "/stream-drone-video-to-rid2caltopo-poster.jpg",
   },
   {
     duration: "Offline maps",
     title: "Download and share maps before the mission",
     copy: "Download USGS and USFS basemaps for offline use, then share available cached maps, terrain, and mapping layers in a map package. Sharing the USGS and USFS basemaps themselves is available in the current release (2.6.1).",
-    videoSrc: "/download-share-offline-maps.mp4?rev=20261129b-paced",
-    captionsSrc: "/download-share-offline-maps.vtt",
+    slug: "download-share-offline-maps",
+    rev: "20261129b-paced",
     posterSrc: "/download-share-offline-maps-poster.jpg",
   },
   {
     duration: "8 min • Site administration",
     title: "Administer an organization site",
     copy: "Activate a new site administrator, publish the organization configuration, set privacy and retention, review service status, delegate member roles, enroll field devices, and manage flight records.",
-    videoSrc: "/organization-site-administration.mp4?rev=20261129b-paced-context",
-    captionsSrc: "/organization-site-administration.vtt",
+    slug: "organization-site-administration",
+    rev: "20261129b-paced-context",
     posterSrc: "/organization-site-administration-poster.jpg",
   },
 ];
+
+function tutorialMedia(tutorial: { slug: string; rev: string }) {
+  const query = `?rev=${tutorial.rev}`;
+  return {
+    videoSrc: `/${tutorial.slug}.mp4${query}`,
+    captionsSrc: `/${tutorial.slug}.vtt${query}`,
+    captionsFile: `/${tutorial.slug}.vtt`,
+  };
+}
 
 function BrandMark() {
   return (
@@ -397,9 +406,11 @@ export default function Home() {
           </p>
         </div>
         <div className="tutorial-grid">
-          {tutorials.map((tutorial, index) => (
+          {tutorials.map((tutorial, index) => {
+            const { videoSrc, captionsSrc, captionsFile } = tutorialMedia(tutorial);
+            return (
             <article key={tutorial.title}>
-              {tutorial.videoSrc ? (
+              {videoSrc ? (
                 <video
                   className="tutorial-video"
                   controls
@@ -408,10 +419,8 @@ export default function Home() {
                   poster={tutorial.posterSrc ?? undefined}
                   aria-label={`${tutorial.title} video`}
                 >
-                  <source src={tutorial.videoSrc} type="video/mp4" />
-                  {tutorial.captionsSrc && (
-                    <track kind="captions" src={tutorial.captionsSrc} srcLang="en" label="English" default />
-                  )}
+                  <source src={videoSrc} type="video/mp4" />
+                  <track kind="captions" src={captionsSrc} srcLang="en" label="English" default />
                   Your browser does not support embedded video. You can download
                   the tutorial from the video controls instead.
                 </video>
@@ -424,7 +433,7 @@ export default function Home() {
               <p className="step">{tutorial.duration}</p>
               <h3><CalTopoText text={tutorial.title} /></h3>
               <p><CalTopoText text={tutorial.copy} /></p>
-              {tutorial.videoSrc.startsWith("/connect-personal-caltopo-account.mp4") && (
+              {videoSrc.startsWith("/connect-personal-caltopo-account.mp4") && (
                 <details className="tutorial-transcript">
                   <summary>Read the tutorial</summary>
                   <ol>
@@ -437,7 +446,7 @@ export default function Home() {
                   <p>To remove the personal credential from this device, choose Log out under Personal Login Support in Settings. It may still appear in your <CalTopoLink /> account until you remove it there. Organization Teams credentials remain separate.</p>
                 </details>
               )}
-              {tutorial.videoSrc.startsWith("/download-share-offline-maps.mp4") && (
+              {videoSrc.startsWith("/download-share-offline-maps.mp4") && (
                 <details className="tutorial-transcript">
                   <summary>Read the tutorial</summary>
                   <ol>
@@ -451,13 +460,13 @@ export default function Home() {
                   </ol>
                 </details>
               )}
-              {tutorial.captionsSrc && tutorialTranscripts[tutorial.captionsSrc] && (
+              {tutorialTranscripts[captionsFile] && (
                 <details className="tutorial-transcript">
                   <summary>Read the tutorial</summary>
-                  {tutorialTranscripts[tutorial.captionsSrc].map((paragraph) => (
+                  {tutorialTranscripts[captionsFile].map((paragraph) => (
                     <p key={paragraph}><CalTopoText text={paragraph} /></p>
                   ))}
-                  {tutorial.videoSrc?.startsWith("/stream-drone-video-to-rid2caltopo.mp4") && (
+                  {videoSrc.startsWith("/stream-drone-video-to-rid2caltopo.mp4") && (
                     <p>
                       Example USB-C microphone dongle for lower-end DJI controllers (an example only, not an endorsement):{" "}
                       <a className="transcript-link" href="https://a.co/d/0i6BR9Sq" target="_blank" rel="noopener">
@@ -467,15 +476,16 @@ export default function Home() {
                   )}
                 </details>
               )}
-              {tutorial.videoSrc ? (
-                <a className="watch-now" href={tutorial.videoSrc}>
+              {videoSrc ? (
+                <a className="watch-now" href={videoSrc}>
                   Watch or download video <ArrowIcon />
                 </a>
               ) : (
                 <span className="coming-soon">Video coming soon</span>
               )}
             </article>
-          ))}
+            );
+          })}
         </div>
       </section>
 
